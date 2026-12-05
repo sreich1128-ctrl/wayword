@@ -96,5 +96,15 @@
     "motif": "stitch",
     "tts": true,
     "asr": "ro-RO"
+  },
+  "pt-BR": {
+    "bcp47": "pt-BR",
+    "glyph": "Br",
+    "accent": "#12945a",
+    "accent2": "#f2c200",
+    "motif": "tiles",
+    "tts": true,
+    "regional_label": "Portugal",
+    "asr": "pt-BR"
   }
 }

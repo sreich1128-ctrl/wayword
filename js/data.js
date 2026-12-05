@@ -52,7 +52,9 @@ export async function loadContent() {
   const conceptById = new Map(concepts.map((c, i) => [c.id, { ...c, order: i }]));
   const categoryById = new Map(categories.map((c) => [c.id, c]));
 
-  const langs = languages.map((l) => ({
+  // A language flagged "hidden" (still being drafted) only shows with ?preview in the address.
+  const preview = typeof location !== 'undefined' && new URLSearchParams(location.search).has('preview');
+  const langs = languages.filter((l) => !l.hidden || preview).map((l) => ({
     ...l,
     meta: { ...meta.default, ...(meta[l.code] || {}) },
     file: null, // loaded lazily
@@ -85,7 +87,7 @@ export async function loadLanguage(content, code) {
   const lang = content.languageByCode.get(code);
   if (!lang) throw new Error(`Unknown language ${code}`);
   const [file, guide, added] = await Promise.all([
-    getJSON(`lang/${code}.json`),
+    getJSON(`lang/${code}.json`).catch((err) => { if (lang.draft_only) return { entries: [], notes: {} }; throw err; }), // draft_only: all text is in added/
     loadSounds(code),
     getJSON(`added/${code}.json`).catch(() => null), // drafts, not yet checked (content/added/README.md)
     crosscheck(),

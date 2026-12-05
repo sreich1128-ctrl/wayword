@@ -21,7 +21,7 @@ mkdirSync(new URL('docs/review/', root), { recursive: true });
 let total = 0;
 for (const l of langs) {
   const a = read(`content/added/${l.code}.json`);
-  const vetted = read(`content/lang/${l.code}.json`);
+  let vetted; try { vetted = read(`content/lang/${l.code}.json`); } catch { vetted = { entries: [] }; } // draft_only languages have no vetted file
   const done = (key) => cross[l.code]?.[key]?.status === 'match';
   const rows = [];
   const add = (key, english, x, note = '') => { if (!done(key)) rows.push({ key, english, target: x.target, reading: x.reading, pron: x.pronunciation_easy, note: [note, x.qa].filter(Boolean).join(' ') }); };

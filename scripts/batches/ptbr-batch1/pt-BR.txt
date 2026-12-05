@@ -1,0 +1,157 @@
+hello | Olá. | oh-LAH
+good_morning | Bom dia | bohng JEE-ah
+how_are_you | Tudo bem? | TOO-doo bayng
+please | Por favor | pohr fah-VOHR
+thank_you | Obrigado | oh-bree-GAH-doo
+excuse_me | Com licença | kohng lee-SEN-sah
+yes | Sim | seeng
+no | Não | nowng
+speak_english | Você fala inglês? | voh-SAY FAH-lah een-GLAYS
+dont_speak_well | Não falo bem português. | nowng FAH-loo bayng pohr-too-GAYS
+dont_understand | Não entendo. | nowng en-TEN-doo
+say_again | Pode repetir? | POH-jee heh-peh-CHEER
+speak_slowly | Pode falar mais devagar? | POH-jee fah-LAR mys jeh-vah-GAR
+what_mean | O que isso quer dizer? | oo kee EE-soo kehr jee-ZEHR
+goodbye | Tchau. | CHOW
+sorry | Desculpe. | dehs-KOOL-pee
+youre_welcome | De nada. | jee NAH-dah
+no_thank_you | Não, obrigado. | nowng, oh-bree-GAH-doo
+okay | Tá bom. | tah BOHNG
+good_evening | Boa noite. | BOH-ah NOY-chee
+can_you | Pode ___, por favor? | POH-jee, pohr fah-VOHR
+i_need | Preciso ___, por favor. | preh-SEE-zoo, pohr fah-VOHR
+l2_didnt_catch | Não entendi a última parte. | nowng en-TEN-jee ah OOL-chee-mah PAR-chee
+l2_last_word | Pode repetir a última palavra? | POH-jee heh-peh-CHEER ah OOL-chee-mah pah-LAH-vrah
+l2_so_you_mean | Então você quer dizer ___, certo? | en-TOWNG voh-SAY kehr jee-ZEHR ___, SEHR-too
+l2_and_then | E depois? | ee jee-POYS
+l2_someone_english | Tem alguém que fale inglês? | tayng ow-GAYNG kee FAH-lee een-GLAYS
+l2_ask_them | Pode pedir ajuda a eles? | POH-jee peh-JEER ah-ZHOO-dah ah EH-leez
+l2_type_phone | Pode digitar no meu celular? | POH-jee jee-zhee-TAR noo MEH-oo seh-loo-LAR
+l2_another_way | Pode explicar de outra maneira? | POH-jee es-plee-KAR jee OH-trah mah-NAY-rah
+l2_show_me | Pode me mostrar? | POH-jee mee mohs-TRAR
+l2_check_again | Pode verificar de novo? | POH-jee veh-ree-fee-KAR jee NOH-voo
+l2_write_down | Pode escrever isso? | POH-jee es-kreh-VEHR EE-soo
+l2_translation_app | Podemos usar um aplicativo de tradução? | poh-DEH-mohs oo-ZAR oong ah-plee-kah-CHEE-voo jee trah-doo-SOWNG
+l2_come_back | Volto mais tarde. | VOHW-too mys TAR-jee
+l2_never_mind | Deixa pra lá, obrigado. | DAY-shah prah LAH, oh-bree-GAH-doo
+i_would_like | Queria ___, por favor. | keh-REE-ah, pohr fah-VOHR
+can_i_have | Posso pedir ___, por favor? | POH-soo peh-JEER, pohr fah-VOHR
+water | Água, por favor. | AH-gwah, pohr fah-VOHR
+recommend_food | O que você recomenda? | oo kee voh-SAY heh-koh-MEN-dah
+whats_in_this | O que tem nisso? | oo kee tayng NEE-soo
+dairy | Isso tem laticínios? | EE-soo tayng lah-chee-SEE-nee-oos
+bill | A conta, por favor. | ah KOHN-tah, pohr fah-VOHR
+pay_card | Posso pagar no cartão? | POH-soo pah-GAR noo kar-TOWNG
+apple_pay | Posso pagar com Apple Pay? | POH-soo pah-GAR kohng Apple Pay
+cash_or_card | Dinheiro ou cartão? | jee-NYAY-roo oh kar-TOWNG
+tip_included | A gorjeta está incluída? | ah gor-ZHEH-tah ehs-TAH een-kloo-EE-dah
+people_tip | Aqui se costuma dar gorjeta? | ah-KEE see koos-TOO-mah dar gor-ZHEH-tah
+bathroom | Onde fica o banheiro? | OHN-jee FEE-kah oo bah-NYAY-roo
+table_for | Uma mesa para ___, por favor. | OO-mah MEH-zah PAH-rah, pohr fah-VOHR
+menu_please | O cardápio, por favor. | oo kar-DAH-pee-oo, pohr fah-VOHR
+allergic_to | Sou alérgico ___. | soh ah-LEHR-zhee-koo
+vegetarian | Sou vegetariano. | soh veh-zheh-tah-ree-AH-noo
+without | Sem ___, por favor. | sayng, pohr fah-VOHR
+delicious | Estava delicioso. | ehs-TAH-vah deh-lee-see-OH-zoo
+do_you_have | Tem ___? | tayng
+pay_with | Posso pagar com ___? | POH-soo pah-GAR kohng
+like_without | Queria ___ sem ___. | keh-REE-ah sayng
+is_included | ___ está incluído/a? | ehs-TAH een-kloo-EE-doo/dah
+l2_wait_table | Quanto tempo de espera para uma mesa? | KWAN-too TEM-poo jee ehs-PEH-rah PAH-rah OO-mah MEH-zah
+l2_name_down | Pode anotar nosso nome na lista? | POH-jee ah-noh-TAR NOH-soo NOH-mee nah LEES-tah
+l2_contain | Isso tem ___? | EE-soo tayng ___
+l2_make_without | Pode fazer sem ___? | POH-jee fah-ZEHR sayng ___
+l2_cant_eat_dairy | Não posso comer laticínios. | nowng POH-soo koh-MEHR lah-chee-SEE-nee-oos
+l2_popular_dish | Qual é o prato mais pedido? | kwow eh oo PRAH-too mys peh-JEE-doo
+l2_is_it_spicy | É picante? | eh pee-KAN-chee
+l2_bill_mistake | Acho que tem um erro na conta. | AH-shoo kee tayng oong EH-hoo nah KOHN-tah
+l2_didnt_order | Não pedimos isso. | nowng peh-JEE-moos EE-soo
+r:l2_which_part | Qual parte? | kwow PAR-chee
+r:l2_thats_right | Sim, isso mesmo. | seeng, EE-soo MEHZ-moo
+r:l2_let_me_ask | Vou perguntar. | voh pehr-goon-TAR
+r:for_here_or_to_go | É para comer aqui ou para levar? | eh PAH-rah koh-MEHR ah-KEE oh PAH-rah leh-VAR
+r:anything_else | Mais alguma coisa? | mys ow-GOO-mah KOY-zah
+r:here_you_go | Aqui está. | ah-KEE ehs-TAH
+r:inside_or_outside | Dentro ou fora? | DEN-troo oh FOH-rah
+r:how_many_people | Quantas pessoas? | KWAN-tahs peh-SOH-ahs
+r:one_moment | Um momento, por favor. | oong moh-MEN-too, pohr fah-VOHR
+r:receipt_question | Quer nota fiscal? | kehr NOH-tah fees-KOW
+r:l2_about_twenty | Uns vinte minutos. | oons VEEN-chee mee-NOO-toos
+r:l2_yes_it_does | Sim, tem. | seeng, tayng
+r:l2_very_popular | Esse é muito pedido. | EH-see eh MWEEN-too peh-JEE-doo
+r:l2_which_item | Qual deles? | kwow DEH-leez
+x:can_you~write | Pode escrever isso, por favor? | POH-jee es-kreh-VEHR EE-soo, pohr fah-VOHR
+x:i_need~help | Preciso de ajuda, por favor. | preh-SEE-zoo jee ah-ZHOO-dah, pohr fah-VOHR
+x:i_need~water | Preciso de água, por favor. | preh-SEE-zoo jee AH-gwah, pohr fah-VOHR
+x:i_need~taxi | Preciso de um táxi, por favor. | preh-SEE-zoo jee oong TAK-see, pohr fah-VOHR
+x:i_would_like~word_tea | Queria um chá, por favor. | keh-REE-ah oong SHAH, pohr fah-VOHR
+x:i_would_like~word_beer | Queria uma cerveja, por favor. | keh-REE-ah OO-mah sehr-VAY-zhah, pohr fah-VOHR
+x:i_would_like~word_orange_juice | Queria um suco de laranja, por favor. | keh-REE-ah oong SOO-koo jee lah-RAN-zhah, pohr fah-VOHR
+x:i_would_like~word_bread | Queria pão, por favor. | keh-REE-ah POWNG, pohr fah-VOHR
+x:i_would_like~word_water | Queria uma água, por favor. | keh-REE-ah OO-mah AH-gwah, pohr fah-VOHR
+x:i_would_like~red_wine | Queria uma taça de vinho tinto, por favor. | keh-REE-ah OO-mah TAH-sah jee VEE-nyoo CHEEN-too, pohr fah-VOHR
+x:i_would_like~white_wine | Queria uma taça de vinho branco, por favor. | keh-REE-ah OO-mah TAH-sah jee VEE-nyoo BRAN-koo, pohr fah-VOHR
+x:can_i_have~word_tea | Posso pedir um chá, por favor? | POH-soo peh-JEER oong SHAH, pohr fah-VOHR
+x:can_i_have~word_beer | Posso pedir uma cerveja, por favor? | POH-soo peh-JEER OO-mah sehr-VAY-zhah, pohr fah-VOHR
+x:can_i_have~word_glass_of_wine | Posso pedir uma taça de vinho, por favor? | POH-soo peh-JEER OO-mah TAH-sah jee VEE-nyoo, pohr fah-VOHR
+x:can_i_have~word_menu | Posso pedir o cardápio, por favor? | POH-soo peh-JEER oo kar-DAH-pee-oo, pohr fah-VOHR
+x:can_i_have~word_receipt | Posso pedir o recibo, por favor? | POH-soo peh-JEER oo heh-SEE-boo, pohr fah-VOHR
+x:table_for~word_one | Uma mesa para uma pessoa, por favor. | OO-mah MEH-zah PAH-rah OO-mah peh-SOH-ah, pohr fah-VOHR
+x:table_for~word_two | Uma mesa para duas pessoas, por favor. | OO-mah MEH-zah PAH-rah DOO-ahs peh-SOH-ahs, pohr fah-VOHR
+x:table_for~word_three | Uma mesa para três pessoas, por favor. | OO-mah MEH-zah PAH-rah trays peh-SOH-ahs, pohr fah-VOHR
+x:table_for~word_four | Uma mesa para quatro pessoas, por favor. | OO-mah MEH-zah PAH-rah KWAH-troo peh-SOH-ahs, pohr fah-VOHR
+x:allergic_to~word_nuts | Sou alérgico a castanhas. | soh ah-LEHR-zhee-koo ah kahs-TAH-nyahs
+x:allergic_to~word_peanuts | Sou alérgico a amendoim. | soh ah-LEHR-zhee-koo ah ah-men-doo-EENG
+x:allergic_to~word_gluten | Sou alérgico a glúten. | soh ah-LEHR-zhee-koo ah GLOO-ten
+x:allergic_to~word_shellfish | Sou alérgico a frutos do mar. | soh ah-LEHR-zhee-koo ah FROO-toos doo MAR
+x:allergic_to~word_milk | Sou alérgico a leite. | soh ah-LEHR-zhee-koo ah LAY-chee
+x:without~word_meat | Sem carne, por favor. | sayng KAR-nee, pohr fah-VOHR
+x:without~word_milk | Sem leite, por favor. | sayng LAY-chee, pohr fah-VOHR
+x:without~word_gluten | Sem glúten, por favor. | sayng GLOO-ten, pohr fah-VOHR
+x:without~word_ice | Sem gelo, por favor. | sayng ZHEH-loo, pohr fah-VOHR
+x:without~word_nuts | Sem castanhas, por favor. | sayng kahs-TAH-nyahs, pohr fah-VOHR
+x:do_you_have~wifi | Tem Wi-Fi? | tayng WY-fy
+x:do_you_have~vegetarian_food | Tem comida vegetariana? | tayng koh-MEE-dah veh-zheh-tah-ree-AH-nah
+x:do_you_have~charger | Tem carregador de celular? | tayng kah-heh-gah-DOHR jee seh-loo-LAR
+x:do_you_have~map | Tem um mapa? | tayng oong MAH-pah
+x:pay_with~cash | Posso pagar em dinheiro? | POH-soo pah-GAR ayng jee-NYAY-roo
+x:pay_with~phone | Posso pagar com o celular? | POH-soo pah-GAR kohng oo seh-loo-LAR
+x:like_without~coffee_milk | Queria um café sem leite. | keh-REE-ah oong kah-FEH sayng LAY-chee
+x:like_without~tea_sugar | Queria um chá sem açúcar. | keh-REE-ah oong SHAH sayng ah-SOO-kar
+x:like_without~water_ice | Queria água sem gelo. | keh-REE-ah AH-gwah sayng ZHEH-loo
+x:is_included~breakfast | O café da manhã está incluído? | oo kah-FEH dah mah-NYAH ehs-TAH een-kloo-EE-doo
+x:is_included~tax | Os impostos estão incluídos? | oos eem-POHS-toos ehs-TOWNG een-kloo-EE-doos
+x:is_included~wifi | O Wi-Fi está incluído? | oo WY-fy ehs-TAH een-kloo-EE-doo
+x:is_included~luggage | A bagagem está incluída? | ah bah-GAH-zhayng ehs-TAH een-kloo-EE-dah
+x:l2_so_you_mean~today | Então você quer dizer hoje, certo? | en-TOWNG voh-SAY kehr jee-ZEHR OH-zhee, SEHR-too
+x:l2_so_you_mean~tomorrow | Então você quer dizer amanhã, certo? | en-TOWNG voh-SAY kehr jee-ZEHR ah-mah-NYAH, SEHR-too
+x:l2_so_you_mean~next_street | Então você quer dizer a próxima rua, certo? | en-TOWNG voh-SAY kehr jee-ZEHR ah PROH-see-mah HOO-ah, SEHR-too
+x:l2_so_you_mean~second_stop | Então você quer dizer a segunda parada, certo? | en-TOWNG voh-SAY kehr jee-ZEHR ah seh-GOON-dah pah-RAH-dah, SEHR-too
+x:l2_contain~nuts | Isso tem castanhas? | EE-soo tayng kahs-TAH-nyahs
+x:l2_contain~milk | Isso tem leite? | EE-soo tayng LAY-chee
+x:l2_contain~egg | Isso tem ovo? | EE-soo tayng OH-voo
+x:l2_contain~shellfish | Isso tem frutos do mar? | EE-soo tayng FROO-toos doo MAR
+x:l2_contain~gluten | Isso tem glúten? | EE-soo tayng GLOO-ten
+x:l2_make_without~milk | Pode fazer sem leite? | POH-jee fah-ZEHR sayng LAY-chee
+x:l2_make_without~butter | Pode fazer sem manteiga? | POH-jee fah-ZEHR sayng man-TAY-gah
+x:l2_make_without~cheese | Pode fazer sem queijo? | POH-jee fah-ZEHR sayng KAY-zhoo
+x:l2_make_without~nuts | Pode fazer sem castanhas? | POH-jee fah-ZEHR sayng kahs-TAH-nyahs
+w:word_tea | um chá | oong SHAH
+w:word_beer | uma cerveja | OO-mah sehr-VAY-zhah
+w:word_orange_juice | um suco de laranja | oong SOO-koo jee lah-RAN-zhah
+w:word_bread | o pão | oo POWNG
+w:word_water | a água | ah AH-gwah
+w:word_glass_of_wine | uma taça de vinho | OO-mah TAH-sah jee VEE-nyoo
+w:word_menu | o cardápio | oo kar-DAH-pee-oo
+w:word_receipt | o recibo | oo heh-SEE-boo
+w:word_one | um | oong
+w:word_two | dois | doys
+w:word_three | três | trays
+w:word_four | quatro | KWAH-troo
+w:word_nuts | as castanhas | ahs kahs-TAH-nyahs
+w:word_peanuts | os amendoins | oos ah-men-doo-EENS
+w:word_gluten | o glúten | oo GLOO-ten
+w:word_shellfish | os frutos do mar | oos FROO-toos doo MAR
+w:word_milk | o leite | oo LAY-chee
+w:word_meat | a carne | ah KAR-nee
+w:word_ice | o gelo | oo ZHEH-loo

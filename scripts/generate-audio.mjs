@@ -231,7 +231,7 @@ async function main() {
 
   let chars = 0; let made = 0; let skipped = 0;
   for (const code of langs) {
-    const entries = read(`content/lang/${code}.json`).entries;
+    let entries; try { entries = read(`content/lang/${code}.json`).entries; } catch { entries = []; } // draft_only languages (pt-BR) have no vetted file
     // --swaps: also the Swap it material: draft pattern frames and every variant sentence
     // (saved under the id the app plays it by, e.g. where_is~word_pharmacy).
     if (args.swaps || args.all) entries.push(...swapEntries(code, new Set(entries.map((e) => e.id))));

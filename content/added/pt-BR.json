@@ -1,0 +1,815 @@
+{
+  "language_code": "pt-BR",
+  "review": "draft",
+  "partial": true,
+  "source": "Claude draft, 2026-12-05. Not yet checked by a native speaker. Adapted from the European Portuguese drafts for Brazil (docs/PTBR_NOTES.md).",
+  "entries": [
+    {
+      "id": "hello",
+      "target": "Olá.",
+      "pronunciation_easy": "oh-LAH",
+      "qa": "Olá is correct but a little formal; 'Oi' is the everyday hello in Brazil."
+    },
+    {
+      "id": "good_morning",
+      "target": "Bom dia",
+      "pronunciation_easy": "bohng JEE-ah"
+    },
+    {
+      "id": "how_are_you",
+      "target": "Tudo bem?",
+      "pronunciation_easy": "TOO-doo bayng",
+      "qa": "'Tudo bem?' is the usual greeting and the usual answer ('Tudo bem!'). 'Como vai?' is the more formal option."
+    },
+    {
+      "id": "please",
+      "target": "Por favor",
+      "pronunciation_easy": "pohr fah-VOHR"
+    },
+    {
+      "id": "thank_you",
+      "target": "Obrigado",
+      "pronunciation_easy": "oh-bree-GAH-doo",
+      "qa": "The dataset's convention is the masculine form. A woman says 'Obrigada'."
+    },
+    {
+      "id": "excuse_me",
+      "target": "Com licença",
+      "pronunciation_easy": "kohng lee-SEN-sah"
+    },
+    {
+      "id": "yes",
+      "target": "Sim",
+      "pronunciation_easy": "seeng"
+    },
+    {
+      "id": "no",
+      "target": "Não",
+      "pronunciation_easy": "nowng"
+    },
+    {
+      "id": "speak_english",
+      "target": "Você fala inglês?",
+      "pronunciation_easy": "voh-SAY FAH-lah een-GLAYS"
+    },
+    {
+      "id": "dont_speak_well",
+      "target": "Não falo bem português.",
+      "pronunciation_easy": "nowng FAH-loo bayng pohr-too-GAYS"
+    },
+    {
+      "id": "dont_understand",
+      "target": "Não entendo.",
+      "pronunciation_easy": "nowng en-TEN-doo",
+      "qa": "Brazilians say 'entender'; 'perceber' (used in Portugal) sounds odd here."
+    },
+    {
+      "id": "say_again",
+      "target": "Pode repetir?",
+      "pronunciation_easy": "POH-jee heh-peh-CHEER"
+    },
+    {
+      "id": "speak_slowly",
+      "target": "Pode falar mais devagar?",
+      "pronunciation_easy": "POH-jee fah-LAR mys jeh-vah-GAR"
+    },
+    {
+      "id": "what_mean",
+      "target": "O que isso quer dizer?",
+      "pronunciation_easy": "oo kee EE-soo kehr jee-ZEHR"
+    },
+    {
+      "id": "goodbye",
+      "target": "Tchau.",
+      "pronunciation_easy": "CHOW",
+      "qa": "'Tchau' is the everyday goodbye; 'Até logo' also works."
+    },
+    {
+      "id": "sorry",
+      "target": "Desculpe.",
+      "pronunciation_easy": "dehs-KOOL-pee"
+    },
+    {
+      "id": "youre_welcome",
+      "target": "De nada.",
+      "pronunciation_easy": "jee NAH-dah"
+    },
+    {
+      "id": "no_thank_you",
+      "target": "Não, obrigado.",
+      "pronunciation_easy": "nowng, oh-bree-GAH-doo"
+    },
+    {
+      "id": "okay",
+      "target": "Tá bom.",
+      "pronunciation_easy": "tah BOHNG",
+      "qa": "'Tá bom' is the spoken form of 'está bem'; both are fine."
+    },
+    {
+      "id": "good_evening",
+      "target": "Boa noite.",
+      "pronunciation_easy": "BOH-ah NOY-chee"
+    },
+    {
+      "id": "can_you",
+      "target": "Pode ___, por favor?",
+      "pronunciation_easy": "POH-jee, pohr fah-VOHR"
+    },
+    {
+      "id": "i_need",
+      "target": "Preciso ___, por favor.",
+      "pronunciation_easy": "preh-SEE-zoo, pohr fah-VOHR"
+    },
+    {
+      "id": "l2_didnt_catch",
+      "target": "Não entendi a última parte.",
+      "pronunciation_easy": "nowng en-TEN-jee ah OOL-chee-mah PAR-chee"
+    },
+    {
+      "id": "l2_last_word",
+      "target": "Pode repetir a última palavra?",
+      "pronunciation_easy": "POH-jee heh-peh-CHEER ah OOL-chee-mah pah-LAH-vrah"
+    },
+    {
+      "id": "l2_so_you_mean",
+      "target": "Então você quer dizer ___, certo?",
+      "pronunciation_easy": "en-TOWNG voh-SAY kehr jee-ZEHR ___, SEHR-too"
+    },
+    {
+      "id": "l2_and_then",
+      "target": "E depois?",
+      "pronunciation_easy": "ee jee-POYS"
+    },
+    {
+      "id": "l2_someone_english",
+      "target": "Tem alguém que fale inglês?",
+      "pronunciation_easy": "tayng ow-GAYNG kee FAH-lee een-GLAYS"
+    },
+    {
+      "id": "l2_ask_them",
+      "target": "Pode pedir ajuda a eles?",
+      "pronunciation_easy": "POH-jee peh-JEER ah-ZHOO-dah ah EH-leez"
+    },
+    {
+      "id": "l2_type_phone",
+      "target": "Pode digitar no meu celular?",
+      "pronunciation_easy": "POH-jee jee-zhee-TAR noo MEH-oo seh-loo-LAR",
+      "qa": "'Celular' is the Brazilian word for mobile phone (Portugal: telemóvel)."
+    },
+    {
+      "id": "l2_another_way",
+      "target": "Pode explicar de outra maneira?",
+      "pronunciation_easy": "POH-jee es-plee-KAR jee OH-trah mah-NAY-rah"
+    },
+    {
+      "id": "l2_show_me",
+      "target": "Pode me mostrar?",
+      "pronunciation_easy": "POH-jee mee mohs-TRAR"
+    },
+    {
+      "id": "l2_check_again",
+      "target": "Pode verificar de novo?",
+      "pronunciation_easy": "POH-jee veh-ree-fee-KAR jee NOH-voo"
+    },
+    {
+      "id": "l2_write_down",
+      "target": "Pode escrever isso?",
+      "pronunciation_easy": "POH-jee es-kreh-VEHR EE-soo"
+    },
+    {
+      "id": "l2_translation_app",
+      "target": "Podemos usar um aplicativo de tradução?",
+      "pronunciation_easy": "poh-DEH-mohs oo-ZAR oong ah-plee-kah-CHEE-voo jee trah-doo-SOWNG"
+    },
+    {
+      "id": "l2_come_back",
+      "target": "Volto mais tarde.",
+      "pronunciation_easy": "VOHW-too mys TAR-jee"
+    },
+    {
+      "id": "l2_never_mind",
+      "target": "Deixa pra lá, obrigado.",
+      "pronunciation_easy": "DAY-shah prah LAH, oh-bree-GAH-doo",
+      "qa": "'Deixa pra lá' is informal. 'Não tem problema' is the safe polite alternative."
+    },
+    {
+      "id": "i_would_like",
+      "target": "Queria ___, por favor.",
+      "pronunciation_easy": "keh-REE-ah, pohr fah-VOHR"
+    },
+    {
+      "id": "can_i_have",
+      "target": "Posso pedir ___, por favor?",
+      "pronunciation_easy": "POH-soo peh-JEER, pohr fah-VOHR"
+    },
+    {
+      "id": "water",
+      "target": "Água, por favor.",
+      "pronunciation_easy": "AH-gwah, pohr fah-VOHR"
+    },
+    {
+      "id": "recommend_food",
+      "target": "O que você recomenda?",
+      "pronunciation_easy": "oo kee voh-SAY heh-koh-MEN-dah"
+    },
+    {
+      "id": "whats_in_this",
+      "target": "O que tem nisso?",
+      "pronunciation_easy": "oo kee tayng NEE-soo"
+    },
+    {
+      "id": "dairy",
+      "target": "Isso tem laticínios?",
+      "pronunciation_easy": "EE-soo tayng lah-chee-SEE-nee-oos"
+    },
+    {
+      "id": "bill",
+      "target": "A conta, por favor.",
+      "pronunciation_easy": "ah KOHN-tah, pohr fah-VOHR"
+    },
+    {
+      "id": "pay_card",
+      "target": "Posso pagar no cartão?",
+      "pronunciation_easy": "POH-soo pah-GAR noo kar-TOWNG"
+    },
+    {
+      "id": "apple_pay",
+      "target": "Posso pagar com Apple Pay?",
+      "pronunciation_easy": "POH-soo pah-GAR kohng Apple Pay"
+    },
+    {
+      "id": "cash_or_card",
+      "target": "Dinheiro ou cartão?",
+      "pronunciation_easy": "jee-NYAY-roo oh kar-TOWNG"
+    },
+    {
+      "id": "tip_included",
+      "target": "A gorjeta está incluída?",
+      "pronunciation_easy": "ah gor-ZHEH-tah ehs-TAH een-kloo-EE-dah",
+      "qa": "Many Brazilian restaurants add a 10% service charge ('taxa de serviço' or 'dez por cento'); this asks whether it is already on the bill."
+    },
+    {
+      "id": "people_tip",
+      "target": "Aqui se costuma dar gorjeta?",
+      "pronunciation_easy": "ah-KEE see koos-TOO-mah dar gor-ZHEH-tah"
+    },
+    {
+      "id": "bathroom",
+      "target": "Onde fica o banheiro?",
+      "pronunciation_easy": "OHN-jee FEE-kah oo bah-NYAY-roo",
+      "qa": "Brazil: banheiro. Portugal: casa de banho."
+    },
+    {
+      "id": "table_for",
+      "target": "Uma mesa para ___, por favor.",
+      "pronunciation_easy": "OO-mah MEH-zah PAH-rah, pohr fah-VOHR"
+    },
+    {
+      "id": "menu_please",
+      "target": "O cardápio, por favor.",
+      "pronunciation_easy": "oo kar-DAH-pee-oo, pohr fah-VOHR",
+      "qa": "Brazil: cardápio (also 'menu'). Portugal: ementa."
+    },
+    {
+      "id": "allergic_to",
+      "target": "Sou alérgico ___.",
+      "pronunciation_easy": "soh ah-LEHR-zhee-koo",
+      "qa": "PRIORITY REVIEW: allergy line. Native check needed before anyone relies on it."
+    },
+    {
+      "id": "vegetarian",
+      "target": "Sou vegetariano.",
+      "pronunciation_easy": "soh veh-zheh-tah-ree-AH-noo"
+    },
+    {
+      "id": "without",
+      "target": "Sem ___, por favor.",
+      "pronunciation_easy": "sayng, pohr fah-VOHR"
+    },
+    {
+      "id": "delicious",
+      "target": "Estava delicioso.",
+      "pronunciation_easy": "ehs-TAH-vah deh-lee-see-OH-zoo"
+    },
+    {
+      "id": "do_you_have",
+      "target": "Tem ___?",
+      "pronunciation_easy": "tayng"
+    },
+    {
+      "id": "pay_with",
+      "target": "Posso pagar com ___?",
+      "pronunciation_easy": "POH-soo pah-GAR kohng"
+    },
+    {
+      "id": "like_without",
+      "target": "Queria ___ sem ___.",
+      "pronunciation_easy": "keh-REE-ah sayng"
+    },
+    {
+      "id": "is_included",
+      "target": "___ está incluído/a?",
+      "pronunciation_easy": "ehs-TAH een-kloo-EE-doo/dah"
+    },
+    {
+      "id": "l2_wait_table",
+      "target": "Quanto tempo de espera para uma mesa?",
+      "pronunciation_easy": "KWAN-too TEM-poo jee ehs-PEH-rah PAH-rah OO-mah MEH-zah"
+    },
+    {
+      "id": "l2_name_down",
+      "target": "Pode anotar nosso nome na lista?",
+      "pronunciation_easy": "POH-jee ah-noh-TAR NOH-soo NOH-mee nah LEES-tah"
+    },
+    {
+      "id": "l2_contain",
+      "target": "Isso tem ___?",
+      "pronunciation_easy": "EE-soo tayng ___"
+    },
+    {
+      "id": "l2_make_without",
+      "target": "Pode fazer sem ___?",
+      "pronunciation_easy": "POH-jee fah-ZEHR sayng ___"
+    },
+    {
+      "id": "l2_cant_eat_dairy",
+      "target": "Não posso comer laticínios.",
+      "pronunciation_easy": "nowng POH-soo koh-MEHR lah-chee-SEE-nee-oos",
+      "qa": "PRIORITY REVIEW: allergy and diet line."
+    },
+    {
+      "id": "l2_popular_dish",
+      "target": "Qual é o prato mais pedido?",
+      "pronunciation_easy": "kwow eh oo PRAH-too mys peh-JEE-doo"
+    },
+    {
+      "id": "l2_is_it_spicy",
+      "target": "É picante?",
+      "pronunciation_easy": "eh pee-KAN-chee",
+      "qa": "'Picante' is understood; 'apimentado' is also common for hot with pepper."
+    },
+    {
+      "id": "l2_bill_mistake",
+      "target": "Acho que tem um erro na conta.",
+      "pronunciation_easy": "AH-shoo kee tayng oong EH-hoo nah KOHN-tah"
+    },
+    {
+      "id": "l2_didnt_order",
+      "target": "Não pedimos isso.",
+      "pronunciation_easy": "nowng peh-JEE-moos EE-soo"
+    }
+  ],
+  "vocab": {
+    "word_tea": {
+      "target": "um chá",
+      "pronunciation_easy": "oong SHAH"
+    },
+    "word_beer": {
+      "target": "uma cerveja",
+      "pronunciation_easy": "OO-mah sehr-VAY-zhah"
+    },
+    "word_orange_juice": {
+      "target": "um suco de laranja",
+      "pronunciation_easy": "oong SOO-koo jee lah-RAN-zhah"
+    },
+    "word_bread": {
+      "target": "o pão",
+      "pronunciation_easy": "oo POWNG"
+    },
+    "word_water": {
+      "target": "a água",
+      "pronunciation_easy": "ah AH-gwah"
+    },
+    "word_glass_of_wine": {
+      "target": "uma taça de vinho",
+      "pronunciation_easy": "OO-mah TAH-sah jee VEE-nyoo"
+    },
+    "word_menu": {
+      "target": "o cardápio",
+      "pronunciation_easy": "oo kar-DAH-pee-oo"
+    },
+    "word_receipt": {
+      "target": "o recibo",
+      "pronunciation_easy": "oo heh-SEE-boo"
+    },
+    "word_one": {
+      "target": "um",
+      "pronunciation_easy": "oong"
+    },
+    "word_two": {
+      "target": "dois",
+      "pronunciation_easy": "doys"
+    },
+    "word_three": {
+      "target": "três",
+      "pronunciation_easy": "trays"
+    },
+    "word_four": {
+      "target": "quatro",
+      "pronunciation_easy": "KWAH-troo"
+    },
+    "word_nuts": {
+      "target": "as castanhas",
+      "pronunciation_easy": "ahs kahs-TAH-nyahs"
+    },
+    "word_peanuts": {
+      "target": "os amendoins",
+      "pronunciation_easy": "oos ah-men-doo-EENS"
+    },
+    "word_gluten": {
+      "target": "o glúten",
+      "pronunciation_easy": "oo GLOO-ten"
+    },
+    "word_shellfish": {
+      "target": "os frutos do mar",
+      "pronunciation_easy": "oos FROO-toos doo MAR"
+    },
+    "word_milk": {
+      "target": "o leite",
+      "pronunciation_easy": "oo LAY-chee"
+    },
+    "word_meat": {
+      "target": "a carne",
+      "pronunciation_easy": "ah KAR-nee"
+    },
+    "word_ice": {
+      "target": "o gelo",
+      "pronunciation_easy": "oo ZHEH-loo"
+    }
+  },
+  "examples": {
+    "can_you": [
+      {
+        "word": "write",
+        "target": "Pode escrever isso, por favor?",
+        "pronunciation_easy": "POH-jee es-kreh-VEHR EE-soo, pohr fah-VOHR"
+      }
+    ],
+    "i_need": [
+      {
+        "word": "help",
+        "target": "Preciso de ajuda, por favor.",
+        "pronunciation_easy": "preh-SEE-zoo jee ah-ZHOO-dah, pohr fah-VOHR"
+      },
+      {
+        "word": "water",
+        "target": "Preciso de água, por favor.",
+        "pronunciation_easy": "preh-SEE-zoo jee AH-gwah, pohr fah-VOHR"
+      },
+      {
+        "word": "taxi",
+        "target": "Preciso de um táxi, por favor.",
+        "pronunciation_easy": "preh-SEE-zoo jee oong TAK-see, pohr fah-VOHR"
+      }
+    ],
+    "i_would_like": [
+      {
+        "word": "word_tea",
+        "target": "Queria um chá, por favor.",
+        "pronunciation_easy": "keh-REE-ah oong SHAH, pohr fah-VOHR"
+      },
+      {
+        "word": "word_beer",
+        "target": "Queria uma cerveja, por favor.",
+        "pronunciation_easy": "keh-REE-ah OO-mah sehr-VAY-zhah, pohr fah-VOHR"
+      },
+      {
+        "word": "word_orange_juice",
+        "target": "Queria um suco de laranja, por favor.",
+        "pronunciation_easy": "keh-REE-ah oong SOO-koo jee lah-RAN-zhah, pohr fah-VOHR",
+        "qa": "Brazil: suco. Portugal: sumo."
+      },
+      {
+        "word": "word_bread",
+        "target": "Queria pão, por favor.",
+        "pronunciation_easy": "keh-REE-ah POWNG, pohr fah-VOHR"
+      },
+      {
+        "word": "word_water",
+        "target": "Queria uma água, por favor.",
+        "pronunciation_easy": "keh-REE-ah OO-mah AH-gwah, pohr fah-VOHR"
+      },
+      {
+        "word": "red_wine",
+        "target": "Queria uma taça de vinho tinto, por favor.",
+        "pronunciation_easy": "keh-REE-ah OO-mah TAH-sah jee VEE-nyoo CHEEN-too, pohr fah-VOHR"
+      },
+      {
+        "word": "white_wine",
+        "target": "Queria uma taça de vinho branco, por favor.",
+        "pronunciation_easy": "keh-REE-ah OO-mah TAH-sah jee VEE-nyoo BRAN-koo, pohr fah-VOHR"
+      }
+    ],
+    "can_i_have": [
+      {
+        "word": "word_tea",
+        "target": "Posso pedir um chá, por favor?",
+        "pronunciation_easy": "POH-soo peh-JEER oong SHAH, pohr fah-VOHR"
+      },
+      {
+        "word": "word_beer",
+        "target": "Posso pedir uma cerveja, por favor?",
+        "pronunciation_easy": "POH-soo peh-JEER OO-mah sehr-VAY-zhah, pohr fah-VOHR"
+      },
+      {
+        "word": "word_glass_of_wine",
+        "target": "Posso pedir uma taça de vinho, por favor?",
+        "pronunciation_easy": "POH-soo peh-JEER OO-mah TAH-sah jee VEE-nyoo, pohr fah-VOHR"
+      },
+      {
+        "word": "word_menu",
+        "target": "Posso pedir o cardápio, por favor?",
+        "pronunciation_easy": "POH-soo peh-JEER oo kar-DAH-pee-oo, pohr fah-VOHR"
+      },
+      {
+        "word": "word_receipt",
+        "target": "Posso pedir o recibo, por favor?",
+        "pronunciation_easy": "POH-soo peh-JEER oo heh-SEE-boo, pohr fah-VOHR"
+      }
+    ],
+    "table_for": [
+      {
+        "word": "word_one",
+        "target": "Uma mesa para uma pessoa, por favor.",
+        "pronunciation_easy": "OO-mah MEH-zah PAH-rah OO-mah peh-SOH-ah, pohr fah-VOHR"
+      },
+      {
+        "word": "word_two",
+        "target": "Uma mesa para duas pessoas, por favor.",
+        "pronunciation_easy": "OO-mah MEH-zah PAH-rah DOO-ahs peh-SOH-ahs, pohr fah-VOHR"
+      },
+      {
+        "word": "word_three",
+        "target": "Uma mesa para três pessoas, por favor.",
+        "pronunciation_easy": "OO-mah MEH-zah PAH-rah trays peh-SOH-ahs, pohr fah-VOHR"
+      },
+      {
+        "word": "word_four",
+        "target": "Uma mesa para quatro pessoas, por favor.",
+        "pronunciation_easy": "OO-mah MEH-zah PAH-rah KWAH-troo peh-SOH-ahs, pohr fah-VOHR"
+      }
+    ],
+    "allergic_to": [
+      {
+        "word": "word_nuts",
+        "target": "Sou alérgico a castanhas.",
+        "pronunciation_easy": "soh ah-LEHR-zhee-koo ah kahs-TAH-nyahs",
+        "qa": "PRIORITY REVIEW: allergy line. 'Castanhas' covers cashews, Brazil nuts and similar; 'nozes' is walnuts."
+      },
+      {
+        "word": "word_peanuts",
+        "target": "Sou alérgico a amendoim.",
+        "pronunciation_easy": "soh ah-LEHR-zhee-koo ah ah-men-doo-EENG",
+        "qa": "PRIORITY REVIEW: allergy line."
+      },
+      {
+        "word": "word_gluten",
+        "target": "Sou alérgico a glúten.",
+        "pronunciation_easy": "soh ah-LEHR-zhee-koo ah GLOO-ten",
+        "qa": "PRIORITY REVIEW: allergy line."
+      },
+      {
+        "word": "word_shellfish",
+        "target": "Sou alérgico a frutos do mar.",
+        "pronunciation_easy": "soh ah-LEHR-zhee-koo ah FROO-toos doo MAR",
+        "qa": "PRIORITY REVIEW: allergy line. 'Frutos do mar' is seafood generally; 'mariscos' is also used."
+      },
+      {
+        "word": "word_milk",
+        "target": "Sou alérgico a leite.",
+        "pronunciation_easy": "soh ah-LEHR-zhee-koo ah LAY-chee",
+        "qa": "PRIORITY REVIEW: allergy line. In Brazil people often say 'lactose' for dairy trouble, but an allergy is 'leite'."
+      }
+    ],
+    "without": [
+      {
+        "word": "word_meat",
+        "target": "Sem carne, por favor.",
+        "pronunciation_easy": "sayng KAR-nee, pohr fah-VOHR"
+      },
+      {
+        "word": "word_milk",
+        "target": "Sem leite, por favor.",
+        "pronunciation_easy": "sayng LAY-chee, pohr fah-VOHR"
+      },
+      {
+        "word": "word_gluten",
+        "target": "Sem glúten, por favor.",
+        "pronunciation_easy": "sayng GLOO-ten, pohr fah-VOHR"
+      },
+      {
+        "word": "word_ice",
+        "target": "Sem gelo, por favor.",
+        "pronunciation_easy": "sayng ZHEH-loo, pohr fah-VOHR"
+      },
+      {
+        "word": "word_nuts",
+        "target": "Sem castanhas, por favor.",
+        "pronunciation_easy": "sayng kahs-TAH-nyahs, pohr fah-VOHR"
+      }
+    ],
+    "do_you_have": [
+      {
+        "word": "wifi",
+        "target": "Tem Wi-Fi?",
+        "pronunciation_easy": "tayng WY-fy"
+      },
+      {
+        "word": "vegetarian_food",
+        "target": "Tem comida vegetariana?",
+        "pronunciation_easy": "tayng koh-MEE-dah veh-zheh-tah-ree-AH-nah"
+      },
+      {
+        "word": "charger",
+        "target": "Tem carregador de celular?",
+        "pronunciation_easy": "tayng kah-heh-gah-DOHR jee seh-loo-LAR"
+      },
+      {
+        "word": "map",
+        "target": "Tem um mapa?",
+        "pronunciation_easy": "tayng oong MAH-pah"
+      }
+    ],
+    "pay_with": [
+      {
+        "word": "cash",
+        "target": "Posso pagar em dinheiro?",
+        "pronunciation_easy": "POH-soo pah-GAR ayng jee-NYAY-roo"
+      },
+      {
+        "word": "phone",
+        "target": "Posso pagar com o celular?",
+        "pronunciation_easy": "POH-soo pah-GAR kohng oo seh-loo-LAR"
+      }
+    ],
+    "like_without": [
+      {
+        "word": "coffee_milk",
+        "target": "Queria um café sem leite.",
+        "pronunciation_easy": "keh-REE-ah oong kah-FEH sayng LAY-chee"
+      },
+      {
+        "word": "tea_sugar",
+        "target": "Queria um chá sem açúcar.",
+        "pronunciation_easy": "keh-REE-ah oong SHAH sayng ah-SOO-kar"
+      },
+      {
+        "word": "water_ice",
+        "target": "Queria água sem gelo.",
+        "pronunciation_easy": "keh-REE-ah AH-gwah sayng ZHEH-loo"
+      }
+    ],
+    "is_included": [
+      {
+        "word": "breakfast",
+        "target": "O café da manhã está incluído?",
+        "pronunciation_easy": "oo kah-FEH dah mah-NYAH ehs-TAH een-kloo-EE-doo"
+      },
+      {
+        "word": "tax",
+        "target": "Os impostos estão incluídos?",
+        "pronunciation_easy": "oos eem-POHS-toos ehs-TOWNG een-kloo-EE-doos"
+      },
+      {
+        "word": "wifi",
+        "target": "O Wi-Fi está incluído?",
+        "pronunciation_easy": "oo WY-fy ehs-TAH een-kloo-EE-doo"
+      },
+      {
+        "word": "luggage",
+        "target": "A bagagem está incluída?",
+        "pronunciation_easy": "ah bah-GAH-zhayng ehs-TAH een-kloo-EE-dah"
+      }
+    ],
+    "l2_so_you_mean": [
+      {
+        "word": "today",
+        "target": "Então você quer dizer hoje, certo?",
+        "pronunciation_easy": "en-TOWNG voh-SAY kehr jee-ZEHR OH-zhee, SEHR-too"
+      },
+      {
+        "word": "tomorrow",
+        "target": "Então você quer dizer amanhã, certo?",
+        "pronunciation_easy": "en-TOWNG voh-SAY kehr jee-ZEHR ah-mah-NYAH, SEHR-too"
+      },
+      {
+        "word": "next_street",
+        "target": "Então você quer dizer a próxima rua, certo?",
+        "pronunciation_easy": "en-TOWNG voh-SAY kehr jee-ZEHR ah PROH-see-mah HOO-ah, SEHR-too"
+      },
+      {
+        "word": "second_stop",
+        "target": "Então você quer dizer a segunda parada, certo?",
+        "pronunciation_easy": "en-TOWNG voh-SAY kehr jee-ZEHR ah seh-GOON-dah pah-RAH-dah, SEHR-too"
+      }
+    ],
+    "l2_contain": [
+      {
+        "word": "nuts",
+        "target": "Isso tem castanhas?",
+        "pronunciation_easy": "EE-soo tayng kahs-TAH-nyahs"
+      },
+      {
+        "word": "milk",
+        "target": "Isso tem leite?",
+        "pronunciation_easy": "EE-soo tayng LAY-chee"
+      },
+      {
+        "word": "egg",
+        "target": "Isso tem ovo?",
+        "pronunciation_easy": "EE-soo tayng OH-voo"
+      },
+      {
+        "word": "shellfish",
+        "target": "Isso tem frutos do mar?",
+        "pronunciation_easy": "EE-soo tayng FROO-toos doo MAR"
+      },
+      {
+        "word": "gluten",
+        "target": "Isso tem glúten?",
+        "pronunciation_easy": "EE-soo tayng GLOO-ten"
+      }
+    ],
+    "l2_make_without": [
+      {
+        "word": "milk",
+        "target": "Pode fazer sem leite?",
+        "pronunciation_easy": "POH-jee fah-ZEHR sayng LAY-chee"
+      },
+      {
+        "word": "butter",
+        "target": "Pode fazer sem manteiga?",
+        "pronunciation_easy": "POH-jee fah-ZEHR sayng man-TAY-gah"
+      },
+      {
+        "word": "cheese",
+        "target": "Pode fazer sem queijo?",
+        "pronunciation_easy": "POH-jee fah-ZEHR sayng KAY-zhoo"
+      },
+      {
+        "word": "nuts",
+        "target": "Pode fazer sem castanhas?",
+        "pronunciation_easy": "POH-jee fah-ZEHR sayng kahs-TAH-nyahs"
+      }
+    ]
+  },
+  "replies": {
+    "l2_which_part": {
+      "target": "Qual parte?",
+      "pronunciation_easy": "kwow PAR-chee"
+    },
+    "l2_thats_right": {
+      "target": "Sim, isso mesmo.",
+      "pronunciation_easy": "seeng, EE-soo MEHZ-moo"
+    },
+    "l2_let_me_ask": {
+      "target": "Vou perguntar.",
+      "pronunciation_easy": "voh pehr-goon-TAR"
+    },
+    "for_here_or_to_go": {
+      "target": "É para comer aqui ou para levar?",
+      "pronunciation_easy": "eh PAH-rah koh-MEHR ah-KEE oh PAH-rah leh-VAR"
+    },
+    "anything_else": {
+      "target": "Mais alguma coisa?",
+      "pronunciation_easy": "mys ow-GOO-mah KOY-zah"
+    },
+    "here_you_go": {
+      "target": "Aqui está.",
+      "pronunciation_easy": "ah-KEE ehs-TAH"
+    },
+    "inside_or_outside": {
+      "target": "Dentro ou fora?",
+      "pronunciation_easy": "DEN-troo oh FOH-rah"
+    },
+    "how_many_people": {
+      "target": "Quantas pessoas?",
+      "pronunciation_easy": "KWAN-tahs peh-SOH-ahs"
+    },
+    "one_moment": {
+      "target": "Um momento, por favor.",
+      "pronunciation_easy": "oong moh-MEN-too, pohr fah-VOHR"
+    },
+    "receipt_question": {
+      "target": "Quer nota fiscal?",
+      "pronunciation_easy": "kehr NOH-tah fees-KOW",
+      "qa": "In Brazil the receipt is the 'nota fiscal'; staff may also ask 'CPF na nota?' (a tax number, which tourists can decline)."
+    },
+    "l2_about_twenty": {
+      "target": "Uns vinte minutos.",
+      "pronunciation_easy": "oons VEEN-chee mee-NOO-toos"
+    },
+    "l2_yes_it_does": {
+      "target": "Sim, tem.",
+      "pronunciation_easy": "seeng, tayng"
+    },
+    "l2_very_popular": {
+      "target": "Esse é muito pedido.",
+      "pronunciation_easy": "EH-see eh MWEEN-too peh-JEE-doo"
+    },
+    "l2_which_item": {
+      "target": "Qual deles?",
+      "pronunciation_easy": "kwow DEH-leez"
+    }
+  }
+}

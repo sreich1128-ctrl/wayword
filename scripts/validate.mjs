@@ -35,7 +35,7 @@ for (const l of languages) {
   if (!meta[l.code]) warn.push(`${l.code}: no entry in language-meta.json (default theme used)`);
   if (!['ltr', 'rtl'].includes(l.direction)) errors.push(`${l.code}: direction must be ltr or rtl`);
   let file;
-  try { file = read(`lang/${l.code}.json`); } catch (e) { errors.push(`${l.code}: cannot read lang/${l.code}.json`); continue; }
+  try { file = read(`lang/${l.code}.json`); } catch (e) { if (l.draft_only) file = { entries: [] }; else { errors.push(`${l.code}: cannot read lang/${l.code}.json`); continue; } }
   const seen = new Set();
   for (const e of file.entries) {
     if (seen.has(e.id)) errors.push(`${l.code}: duplicate id ${e.id}`);
@@ -53,6 +53,8 @@ for (const l of languages) {
   }
   // Drafts (content/added/<code>.json) cover what the vetted file doesn't have yet.
   const added = readAdded(l.code);
+  // "partial": true = a language still being drafted: missing words, variations and replies are warnings, not errors.
+  const need = added?.partial ? (m) => warn.push(`${m} (partial draft)`) : (m) => errors.push(m);
   const draftIds = new Set();
   if (added) {
     if (added.review !== 'draft') errors.push(`added/${l.code}: top-level "review" must be "draft"`);
@@ -68,7 +70,7 @@ for (const l of languages) {
     }
     for (const w of wordIds) {
       const v = added.vocab?.[w];
-      if (!v?.target || !v?.pronunciation_easy) errors.push(`added/${l.code}: word ${w} missing or incomplete`);
+      if (!v?.target || !v?.pronunciation_easy) need(`added/${l.code}: word ${w} missing or incomplete`);
       else if (l.code === 'ja' && !v.reading) errors.push(`added/ja: word ${w} has no reading`);
     }
     for (const k of Object.keys(added.vocab || {})) if (!wordIds.has(k)) errors.push(`added/${l.code}: unknown word ${k}`);
@@ -77,7 +79,7 @@ for (const l of languages) {
         if (def.same_as) continue; // reuses an existing phrase
         const w = def.id;
         const x = (added.examples?.[pid] || []).find((e) => e.word === w);
-        if (!x?.target || !x?.pronunciation_easy) errors.push(`added/${l.code}: example ${pid} + ${w} missing`);
+        if (!x?.target || !x?.pronunciation_easy) need(`added/${l.code}: example ${pid} + ${w} missing`);
         else if (x.target.includes('___')) errors.push(`added/${l.code}: example ${pid} + ${w} still has a blank`);
         else if (l.code === 'ja' && !x.reading) errors.push(`added/ja: example ${pid} + ${w} has no reading`);
       }
@@ -85,7 +87,7 @@ for (const l of languages) {
     for (const r of replies) {
       if (r.same_as) continue;
       const x = added.replies?.[r.id];
-      if (!x?.target || !x?.pronunciation_easy) errors.push(`added/${l.code}: reply ${r.id} missing`);
+      if (!x?.target || !x?.pronunciation_easy) need(`added/${l.code}: reply ${r.id} missing`);
       else if (l.code === 'ja' && !x.reading) errors.push(`added/ja: reply ${r.id} has no reading`);
     }
   }
@@ -116,8 +118,9 @@ for (const [pid, p] of Object.entries(patterns)) {
 for (const l of languages) {
   let guide;
   try { guide = read(`sounds/${l.code}.json`); } catch { warn.push(`${l.code}: no sound guide`); continue; }
-  const file = read(`lang/${l.code}.json`);
+  let file; try { file = read(`lang/${l.code}.json`); } catch { file = { entries: [] }; }
   const byId = new Map(file.entries.map((e) => [e.id, e]));
+  if (l.draft_only) for (const e of readAdded(l.code)?.entries || []) byId.set(e.id, e); // text lives in added/ only
   for (const id of Object.keys(guide.tips || {})) if (!byId.has(id)) errors.push(`sounds/${l.code}: tip for unknown phrase ${id}`);
   for (const snd of guide.sounds) for (const ex of snd.examples) {
     const e = byId.get(ex.id);
