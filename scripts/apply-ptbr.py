@@ -9,7 +9,7 @@ src = sys.argv[1]
 J = lambda p: json.load(open(p, encoding='utf-8'))
 path = 'content/added/pt-BR.json'
 a = J(path) if os.path.exists(path) else {
-    'language_code': 'pt-BR', 'review': 'draft', 'partial': True,
+    'language_code': 'pt-BR', 'review': 'draft',
     'source': 'Claude draft, 2026-12-05. Not yet checked by a native speaker. Adapted from the European Portuguese drafts for Brazil (docs/PTBR_NOTES.md).',
     'entries': [], 'vocab': {}, 'examples': {}, 'replies': {}}
 ids = {c['id'] for c in J('content/concepts.json')}

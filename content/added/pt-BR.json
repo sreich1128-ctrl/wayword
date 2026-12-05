@@ -1,7 +1,6 @@
 {
   "language_code": "pt-BR",
   "review": "draft",
-  "partial": true,
   "source": "Claude draft, 2026-12-05. Not yet checked by a native speaker. Adapted from the European Portuguese drafts for Brazil (docs/PTBR_NOTES.md).",
   "entries": [
     {
@@ -357,6 +356,1118 @@
       "id": "l2_didnt_order",
       "target": "Não pedimos isso.",
       "pronunciation_easy": "nowng peh-JEE-moos EE-soo"
+    },
+    {
+      "id": "know_a_little",
+      "target": "Sei um pouco.",
+      "pronunciation_easy": "say oong POH-koo"
+    },
+    {
+      "id": "how_say",
+      "target": "Como se diz ___?",
+      "pronunciation_easy": "KOH-moo see JEEZ"
+    },
+    {
+      "id": "learning_language",
+      "target": "Estou aprendendo português.",
+      "pronunciation_easy": "ehs-TOH ah-pren-DEN-doo pohr-too-GAYS"
+    },
+    {
+      "id": "learning_by_trying",
+      "target": "Estou aprendendo tentando falar.",
+      "pronunciation_easy": "ehs-TOH ah-pren-DEN-doo ten-TAN-doo fah-LAR"
+    },
+    {
+      "id": "where_is",
+      "target": "Onde fica ___?",
+      "pronunciation_easy": "OHN-jee FEE-kah"
+    },
+    {
+      "id": "nearest",
+      "target": "Onde fica o/a ___ mais próximo/a?",
+      "pronunciation_easy": "OHN-jee FEE-kah oo/ah ___ mys PROH-see-moo/mah"
+    },
+    {
+      "id": "how_get",
+      "target": "Como faço para chegar a ___?",
+      "pronunciation_easy": "KOH-moo FAH-soo PAH-rah sheh-GAR ah",
+      "qa": "Pattern: variations use 'ao/à' (to the). 'Como chego a ___?' is also fine."
+    },
+    {
+      "id": "is_far",
+      "target": "É longe?",
+      "pronunciation_easy": "eh LOHN-zhee"
+    },
+    {
+      "id": "help_me",
+      "target": "Pode me ajudar?",
+      "pronunciation_easy": "POH-jee mee ah-zhoo-DAR"
+    },
+    {
+      "id": "coffee",
+      "target": "Um café, por favor.",
+      "pronunciation_easy": "oong kah-FEH, pohr fah-VOHR"
+    },
+    {
+      "id": "how_much",
+      "target": "Quanto custa isso?",
+      "pronunciation_easy": "KWAN-too KOOS-tah EE-soo"
+    },
+    {
+      "id": "your_name",
+      "target": "Como você se chama?",
+      "pronunciation_easy": "KOH-moo voh-SAY see SHAH-mah"
+    },
+    {
+      "id": "where_from",
+      "target": "De onde você é?",
+      "pronunciation_easy": "jee OHN-jee voh-SAY eh"
+    },
+    {
+      "id": "live_here",
+      "target": "Você mora aqui?",
+      "pronunciation_easy": "voh-SAY MOH-rah ah-KEE"
+    },
+    {
+      "id": "what_do_you_do",
+      "target": "O que você faz?",
+      "pronunciation_easy": "oo kee voh-SAY FAHZ"
+    },
+    {
+      "id": "been_america",
+      "target": "Você já esteve nos Estados Unidos?",
+      "pronunciation_easy": "voh-SAY zhah ehs-TEH-vee nohs ehs-TAH-doos oo-NEE-doos"
+    },
+    {
+      "id": "im_visiting",
+      "target": "Estou só visitando.",
+      "pronunciation_easy": "ehs-TOH soh vee-zee-TAN-doo"
+    },
+    {
+      "id": "im_new_here",
+      "target": "Sou novo aqui.",
+      "pronunciation_easy": "soh NOH-voo ah-KEE"
+    },
+    {
+      "id": "love_languages",
+      "target": "Adoro aprender idiomas.",
+      "pronunciation_easy": "ah-DOH-roo ah-pren-DEHR ee-jee-OH-mahs"
+    },
+    {
+      "id": "really",
+      "target": "É mesmo?",
+      "pronunciation_easy": "eh MEHZ-moo"
+    },
+    {
+      "id": "interesting",
+      "target": "Que interessante.",
+      "pronunciation_easy": "kee een-teh-heh-SAN-chee"
+    },
+    {
+      "id": "me_too",
+      "target": "Eu também.",
+      "pronunciation_easy": "EH-oo tahm-BAYNG"
+    },
+    {
+      "id": "and_you",
+      "target": "E você?",
+      "pronunciation_easy": "ee voh-SAY"
+    },
+    {
+      "id": "nice_meeting",
+      "target": "Prazer em conhecer você.",
+      "pronunciation_easy": "prah-ZEHR ayng koh-nyeh-SEHR voh-SAY"
+    },
+    {
+      "id": "youre_funny",
+      "target": "Você é engraçado.",
+      "pronunciation_easy": "voh-SAY eh en-grah-SAH-doo",
+      "qa": "Masculine form 'engraçado'; to a woman: 'engraçada'."
+    },
+    {
+      "id": "like_talking",
+      "target": "Gosto de conversar com você.",
+      "pronunciation_easy": "GOHS-too jee kohn-vehr-SAR kohng voh-SAY"
+    },
+    {
+      "id": "instagram",
+      "target": "Posso pegar seu Instagram?",
+      "pronunciation_easy": "POH-soo peh-GAR SEH-oo eens-tah-GRAHM"
+    },
+    {
+      "id": "very_helpful",
+      "target": "Você é muito prestativo.",
+      "pronunciation_easy": "voh-SAY eh MWEEN-too prehs-tah-CHEE-voo",
+      "qa": "Masculine form 'prestativo'; to a woman: 'prestativa'."
+    },
+    {
+      "id": "thanks_help",
+      "target": "Obrigado pela ajuda.",
+      "pronunciation_easy": "oh-bree-GAH-doo PEH-lah ah-ZHOO-dah"
+    },
+    {
+      "id": "to_go",
+      "target": "Para viagem, por favor.",
+      "pronunciation_easy": "PAH-rah vee-AH-zhayng, pohr fah-VOHR",
+      "qa": "'Para viagem' is the usual 'to go'; 'para levar' also works."
+    },
+    {
+      "id": "for_here",
+      "target": "Para comer aqui, por favor.",
+      "pronunciation_easy": "PAH-rah koh-MEHR ah-KEE, pohr fah-VOHR"
+    },
+    {
+      "id": "another_one",
+      "target": "Mais um, por favor.",
+      "pronunciation_easy": "mys oong, pohr fah-VOHR"
+    },
+    {
+      "id": "ticket_to",
+      "target": "Uma passagem para ___, por favor.",
+      "pronunciation_easy": "OO-mah pah-SAH-zhayng PAH-rah, pohr fah-VOHR",
+      "qa": "Brazil: 'passagem' for transport (pt-PT: bilhete)."
+    },
+    {
+      "id": "does_this_go_to",
+      "target": "Isso vai para ___?",
+      "pronunciation_easy": "EE-soo vy PAH-rah"
+    },
+    {
+      "id": "take_me_to",
+      "target": "Me leve a ___, por favor.",
+      "pronunciation_easy": "mee LEH-vee ah, pohr fah-VOHR"
+    },
+    {
+      "id": "stop_here",
+      "target": "Pare aqui, por favor.",
+      "pronunciation_easy": "PAH-ree ah-KEE, pohr fah-VOHR"
+    },
+    {
+      "id": "next_departure",
+      "target": "Quando sai o próximo?",
+      "pronunciation_easy": "KWAN-doo SY oo PROH-see-moo"
+    },
+    {
+      "id": "which_platform",
+      "target": "Qual é a plataforma?",
+      "pronunciation_easy": "kwow eh ah plah-tah-FOHR-mah"
+    },
+    {
+      "id": "how_long_trip",
+      "target": "Quanto tempo leva?",
+      "pronunciation_easy": "KWAN-too TEM-poo LEH-vah"
+    },
+    {
+      "id": "one_way_or_return",
+      "target": "Só ida ou ida e volta?",
+      "pronunciation_easy": "soh EE-dah oh EE-dah ee VOHL-tah"
+    },
+    {
+      "id": "left",
+      "target": "À esquerda.",
+      "pronunciation_easy": "ah ehs-KEHR-dah"
+    },
+    {
+      "id": "right",
+      "target": "À direita.",
+      "pronunciation_easy": "ah jee-RAY-tah"
+    },
+    {
+      "id": "straight_ahead",
+      "target": "Siga em frente.",
+      "pronunciation_easy": "SEE-gah ayng FREN-chee"
+    },
+    {
+      "id": "im_lost",
+      "target": "Estou perdido.",
+      "pronunciation_easy": "ehs-TOH pehr-JEE-doo"
+    },
+    {
+      "id": "show_on_map",
+      "target": "Pode me mostrar no mapa?",
+      "pronunciation_easy": "POH-jee mee mohs-TRAR noo MAH-pah"
+    },
+    {
+      "id": "near_here",
+      "target": "É perto daqui?",
+      "pronunciation_easy": "eh PEHR-too dah-KEE"
+    },
+    {
+      "id": "have_reservation",
+      "target": "Tenho uma reserva.",
+      "pronunciation_easy": "TAY-nyoo OO-mah heh-ZEHR-vah"
+    },
+    {
+      "id": "under_name",
+      "target": "No nome de ___.",
+      "pronunciation_easy": "noo NOH-mee jee"
+    },
+    {
+      "id": "wifi_password",
+      "target": "Qual é a senha do Wi-Fi?",
+      "pronunciation_easy": "kwow eh ah SEH-nyah doo WY-fy",
+      "qa": "'Senha' is password."
+    },
+    {
+      "id": "checkout_time",
+      "target": "Que horas é o check-out?",
+      "pronunciation_easy": "kee OH-rahs eh oo shek-OWT"
+    },
+    {
+      "id": "leave_bags",
+      "target": "Posso deixar minhas malas aqui?",
+      "pronunciation_easy": "POH-soo day-SHAR MEE-nyahs MAH-lahs ah-KEE"
+    },
+    {
+      "id": "doesnt_work",
+      "target": "___ não funciona.",
+      "pronunciation_easy": "nowng foon-see-OH-nah"
+    },
+    {
+      "id": "another_towel",
+      "target": "Pode me dar outra toalha?",
+      "pronunciation_easy": "POH-jee mee dar OH-trah too-AH-lyah"
+    },
+    {
+      "id": "just_looking",
+      "target": "Só estou olhando.",
+      "pronunciation_easy": "soh ehs-TOH oh-LYAN-doo"
+    },
+    {
+      "id": "ill_take_it",
+      "target": "Vou levar.",
+      "pronunciation_easy": "voh leh-VAR"
+    },
+    {
+      "id": "too_expensive",
+      "target": "Está muito caro.",
+      "pronunciation_easy": "ehs-TAH MWEEN-too KAH-roo"
+    },
+    {
+      "id": "try_it_on",
+      "target": "Posso provar?",
+      "pronunciation_easy": "POH-soo proh-VAR"
+    },
+    {
+      "id": "another_size",
+      "target": "Tem em outro tamanho?",
+      "pronunciation_easy": "tayng ayng OH-troo tah-MAH-nyoo"
+    },
+    {
+      "id": "bag_please",
+      "target": "Uma sacola, por favor.",
+      "pronunciation_easy": "OO-mah sah-KOH-lah, pohr fah-VOHR"
+    },
+    {
+      "id": "haircut",
+      "target": "Queria cortar o cabelo, por favor.",
+      "pronunciation_easy": "keh-REE-ah kor-TAR oo kah-BEH-loo, pohr fah-VOHR"
+    },
+    {
+      "id": "just_trim",
+      "target": "Só aparar as pontas.",
+      "pronunciation_easy": "soh ah-pah-RAR ahs POHN-tahs"
+    },
+    {
+      "id": "not_too_short",
+      "target": "Não muito curto.",
+      "pronunciation_easy": "nowng MWEEN-too KOOR-too"
+    },
+    {
+      "id": "shorter_sides",
+      "target": "Mais curto dos lados.",
+      "pronunciation_easy": "mys KOOR-too dohs LAH-doos"
+    },
+    {
+      "id": "like_this",
+      "target": "Assim.",
+      "pronunciation_easy": "ah-SEENG"
+    },
+    {
+      "id": "beard_trim",
+      "target": "Aparar a barba, por favor.",
+      "pronunciation_easy": "ah-pah-RAR ah BAR-bah, pohr fah-VOHR"
+    },
+    {
+      "id": "help_shout",
+      "target": "Socorro!",
+      "pronunciation_easy": "soh-KOH-hoo",
+      "qa": "PRIORITY REVIEW: emergency line."
+    },
+    {
+      "id": "call_police",
+      "target": "Chame a polícia!",
+      "pronunciation_easy": "SHAH-mee ah poh-LEE-see-ah",
+      "qa": "PRIORITY REVIEW: emergency line."
+    },
+    {
+      "id": "need_doctor",
+      "target": "Preciso de um médico.",
+      "pronunciation_easy": "preh-SEE-zoo jee oong MEH-jee-koo"
+    },
+    {
+      "id": "where_pharmacy",
+      "target": "Onde fica a farmácia?",
+      "pronunciation_easy": "OHN-jee FEE-kah ah far-MAH-see-ah"
+    },
+    {
+      "id": "its_emergency",
+      "target": "É uma emergência.",
+      "pronunciation_easy": "eh OO-mah ee-mer-ZHEN-see-ah"
+    },
+    {
+      "id": "lost_my",
+      "target": "Perdi ___.",
+      "pronunciation_easy": "pehr-JEE"
+    },
+    {
+      "id": "not_well",
+      "target": "Não estou me sentindo bem.",
+      "pronunciation_easy": "nowng ehs-TOH mee sen-CHEEN-doo bayng"
+    },
+    {
+      "id": "call_someone",
+      "target": "Preciso ligar para alguém.",
+      "pronunciation_easy": "preh-SEE-zoo lee-GAR PAH-rah ow-GAYNG"
+    },
+    {
+      "id": "how_much_is",
+      "target": "Quanto custa ___?",
+      "pronunciation_easy": "KWAN-too KOOS-tah"
+    },
+    {
+      "id": "is_there_nearby",
+      "target": "Tem ___ aqui perto?",
+      "pronunciation_easy": "tayng ... ah-KEE PEHR-too"
+    },
+    {
+      "id": "can_i_here",
+      "target": "Posso ___ aqui?",
+      "pronunciation_easy": "POH-soo ... ah-KEE"
+    },
+    {
+      "id": "looking_for",
+      "target": "Estou procurando ___.",
+      "pronunciation_easy": "ehs-TOH proh-koo-RAN-doo"
+    },
+    {
+      "id": "where_can_i",
+      "target": "Onde posso ___?",
+      "pronunciation_easy": "OHN-jee POH-soo",
+      "qa": "'chip de celular' for a SIM card; 'chip' is the everyday word."
+    },
+    {
+      "id": "look_beautiful",
+      "target": "Você está linda.",
+      "pronunciation_easy": "voh-SAY ehs-TAH LEEN-dah",
+      "qa": "Written to a woman ('linda'). A man would hear 'bonito' or 'bem arrumado'. Needs a decision on how the app handles addressee gender."
+    },
+    {
+      "id": "love_outfit",
+      "target": "Adorei sua roupa.",
+      "pronunciation_easy": "ah-doh-RAY SOO-ah HOH-pah"
+    },
+    {
+      "id": "beautiful_smile",
+      "target": "Você tem um sorriso lindo.",
+      "pronunciation_easy": "voh-SAY tayng oong soh-HEE-zoo LEEN-doo"
+    },
+    {
+      "id": "like_style",
+      "target": "Gosto do seu estilo.",
+      "pronunciation_easy": "GOHS-too doo SEH-oo ehs-CHEE-loo"
+    },
+    {
+      "id": "get_coffee",
+      "target": "Quer tomar um café?",
+      "pronunciation_easy": "kehr toh-MAR oong kah-FEH"
+    },
+    {
+      "id": "buy_drink",
+      "target": "Posso te oferecer uma bebida?",
+      "pronunciation_easy": "POH-soo chee oh-feh-reh-SEHR OO-mah beh-BEE-dah",
+      "qa": "'te' is the everyday Brazilian object pronoun, even with 'você'. Formal: 'lhe'."
+    },
+    {
+      "id": "see_again",
+      "target": "Queria te ver de novo.",
+      "pronunciation_easy": "keh-REE-ah chee VEHR jee NOH-voo",
+      "qa": "'te' (informal, everyday). Flirting register: check it is natural, not pushy."
+    },
+    {
+      "id": "free_tomorrow",
+      "target": "Você está livre amanhã?",
+      "pronunciation_easy": "voh-SAY ehs-TAH LEE-vree ah-mah-NYAH"
+    },
+    {
+      "id": "your_number",
+      "target": "Pode me passar seu número?",
+      "pronunciation_easy": "POH-jee mee pah-SAR SEH-oo NOO-meh-roo"
+    },
+    {
+      "id": "with_friends",
+      "target": "Você está aqui com amigos?",
+      "pronunciation_easy": "voh-SAY ehs-TAH ah-KEE kohng ah-MEE-goos"
+    },
+    {
+      "id": "great_time",
+      "target": "Me diverti muito.",
+      "pronunciation_easy": "mee jee-vehr-CHEE MWEEN-too"
+    },
+    {
+      "id": "not_interested",
+      "target": "Obrigado, mas não tenho interesse.",
+      "pronunciation_easy": "oh-bree-GAH-doo, mys nowng TAY-nyoo een-teh-REH-see",
+      "qa": "PRIORITY REVIEW: boundary line; check tone."
+    },
+    {
+      "id": "leave_me_alone",
+      "target": "Me deixe em paz, por favor.",
+      "pronunciation_easy": "mee DAY-shee ayng PAHZ, pohr fah-VOHR",
+      "qa": "PRIORITY REVIEW: boundary line; check tone."
+    },
+    {
+      "id": "my_name_is",
+      "target": "Meu nome é ___.",
+      "pronunciation_easy": "MEH-oo NOH-mee eh"
+    },
+    {
+      "id": "im_from",
+      "target": "Sou de ___.",
+      "pronunciation_easy": "soh jee"
+    },
+    {
+      "id": "how_long_here",
+      "target": "Quanto tempo você vai ficar aqui?",
+      "pronunciation_easy": "KWAN-too TEM-poo voh-SAY vy fee-KAR ah-KEE"
+    },
+    {
+      "id": "cheers",
+      "target": "Saúde!",
+      "pronunciation_easy": "sah-OO-jee"
+    },
+    {
+      "id": "need_ambulance",
+      "target": "Preciso de uma ambulância.",
+      "pronunciation_easy": "preh-SEE-zoo jee OO-mah am-boo-LAN-see-ah",
+      "qa": "PRIORITY REVIEW: emergency line. In Brazil the ambulance number is 192 (SAMU), police 190."
+    },
+    {
+      "id": "hurts_here",
+      "target": "Dói aqui.",
+      "pronunciation_easy": "DOY ah-KEE"
+    },
+    {
+      "id": "been_robbed",
+      "target": "Fui roubado.",
+      "pronunciation_easy": "fwee hoh-BAH-doo",
+      "qa": "'Fui roubado' = robbed; 'fui assaltado' = mugged at gunpoint or similar. Both common."
+    },
+    {
+      "id": "medicine_for",
+      "target": "Preciso de um remédio para ___.",
+      "pronunciation_easy": "preh-SEE-zoo jee oong heh-MEH-jee-oo PAH-rah",
+      "qa": "PRIORITY REVIEW: medical line."
+    },
+    {
+      "id": "trouble_breathing",
+      "target": "Estou com dificuldade para respirar.",
+      "pronunciation_easy": "ehs-TOH kohng jee-fee-kool-DAH-jee PAH-rah hehs-pee-RAR",
+      "qa": "PRIORITY REVIEW: medical line."
+    },
+    {
+      "id": "luggage_missing",
+      "target": "Minha bagagem não chegou.",
+      "pronunciation_easy": "MEE-nyah bah-GAH-zhayng nowng sheh-GOH"
+    },
+    {
+      "id": "flight_delayed",
+      "target": "Meu voo está atrasado?",
+      "pronunciation_easy": "MEH-oo VOH-oo ehs-TAH ah-trah-ZAH-doo"
+    },
+    {
+      "id": "connecting_flight",
+      "target": "Tenho um voo de conexão.",
+      "pronunciation_easy": "TAY-nyoo oong VOH-oo jee koh-nek-SOWNG"
+    },
+    {
+      "id": "tickets_please",
+      "target": "___ ingressos, por favor.",
+      "pronunciation_easy": "een-GREH-soos, pohr fah-VOHR",
+      "qa": "Brazil: 'ingresso' for attractions and shows; 'passagem' for bus, train and plane. pt-PT uses 'bilhete' for both."
+    },
+    {
+      "id": "what_time_open",
+      "target": "A que horas abre?",
+      "pronunciation_easy": "ah kee OH-rahs AH-bree"
+    },
+    {
+      "id": "what_time_close",
+      "target": "A que horas fecha?",
+      "pronunciation_easy": "ah kee OH-rahs FEH-shah"
+    },
+    {
+      "id": "tour_english",
+      "target": "Tem visita guiada em inglês?",
+      "pronunciation_easy": "tayng vee-ZEE-tah gee-AH-dah ayng een-GLAYS"
+    },
+    {
+      "id": "on_tap",
+      "target": "Que chopes vocês têm?",
+      "pronunciation_easy": "kee SHOH-pees voh-SEHS tayng",
+      "qa": "'Chope' is Brazilian draft beer."
+    },
+    {
+      "id": "non_alcoholic",
+      "target": "Algo sem álcool, por favor.",
+      "pronunciation_easy": "AHL-goo sayng AHL-kohl, pohr fah-VOHR"
+    },
+    {
+      "id": "what_time_is_it",
+      "target": "Que horas são?",
+      "pronunciation_easy": "kee OH-rahs SOWNG"
+    },
+    {
+      "id": "l2_change_trains",
+      "target": "Preciso fazer baldeação?",
+      "pronunciation_easy": "preh-SEE-zoo fah-ZEHR bahl-jee-ah-SOWNG",
+      "qa": "'Baldeação' is the Brazilian word for changing lines (pt-PT: mudar de comboio)."
+    },
+    {
+      "id": "l2_platform_change",
+      "target": "Em qual plataforma eu faço baldeação?",
+      "pronunciation_easy": "ayng kwow plah-tah-FOHR-mah EH-oo FAH-soo bahl-jee-ah-SOWNG"
+    },
+    {
+      "id": "l2_ticket_on_board",
+      "target": "Posso comprar a passagem no ônibus?",
+      "pronunciation_easy": "POH-soo kohm-PRAR ah pah-SAH-zhayng noo OH-nee-boos"
+    },
+    {
+      "id": "l2_ticket_machine",
+      "target": "Onde fica a máquina de passagens?",
+      "pronunciation_easy": "OHN-jee FEE-kah ah MAH-kee-nah jee pah-SAH-zhayns"
+    },
+    {
+      "id": "l2_last_bus",
+      "target": "Esse é o último ônibus?",
+      "pronunciation_easy": "EH-see eh oo OOL-chee-moo OH-nee-boos"
+    },
+    {
+      "id": "l2_miss_it",
+      "target": "E se eu perder?",
+      "pronunciation_easy": "ee see EH-oo pehr-DEHR"
+    },
+    {
+      "id": "l2_use_meter",
+      "target": "Pode ligar o taxímetro?",
+      "pronunciation_easy": "POH-jee lee-GAR oo tak-SEE-meh-troo"
+    },
+    {
+      "id": "l2_how_much_to",
+      "target": "Quanto fica até ___?",
+      "pronunciation_easy": "KWAN-too FEE-kah ah-TEH"
+    },
+    {
+      "id": "l2_im_near",
+      "target": "Estou perto de ___.",
+      "pronunciation_easy": "ehs-TOH PEHR-too jee"
+    },
+    {
+      "id": "l2_send_ambulance",
+      "target": "Pode mandar uma ambulância para cá?",
+      "pronunciation_easy": "POH-jee man-DAR OO-mah am-boo-LAN-see-ah PAH-rah KAH"
+    },
+    {
+      "id": "l2_share_location",
+      "target": "Posso compartilhar minha localização.",
+      "pronunciation_easy": "POH-soo kohm-par-chee-LAR MEE-nyah loh-kah-lee-zah-SOWNG"
+    },
+    {
+      "id": "l2_getting_worse",
+      "target": "Está piorando.",
+      "pronunciation_easy": "ehs-TAH pee-oh-RAN-doo"
+    },
+    {
+      "id": "l2_started_ago",
+      "target": "Começou há ___.",
+      "pronunciation_easy": "koh-meh-SOH AH"
+    },
+    {
+      "id": "l2_urgent_help",
+      "target": "Preciso de atendimento médico urgente.",
+      "pronunciation_easy": "preh-SEE-zoo jee ah-ten-jee-MEN-too MEH-jee-koo oor-ZHEN-chee",
+      "qa": "PRIORITY REVIEW: medical emergency line."
+    },
+    {
+      "id": "l2_passport_stolen",
+      "target": "Roubaram meu passaporte.",
+      "pronunciation_easy": "hoh-BAH-rowng MEH-oo pah-sah-POHR-chee",
+      "qa": "PRIORITY REVIEW: emergency line."
+    },
+    {
+      "id": "l2_file_report",
+      "target": "Onde posso registrar um boletim de ocorrência?",
+      "pronunciation_easy": "OHN-jee POH-soo heh-zhees-TRAR oong boh-leh-TEENG jee oh-koh-HEN-see-ah",
+      "qa": "In Brazil the police report is a 'boletim de ocorrência' (B.O.). Native check on wording."
+    },
+    {
+      "id": "l2_dont_know_when",
+      "target": "Não sei exatamente quando.",
+      "pronunciation_easy": "nowng say ee-zah-tah-MEN-chee KWAN-doo"
+    },
+    {
+      "id": "l2_how_often",
+      "target": "De quanto em quanto tempo devo tomar?",
+      "pronunciation_easy": "jee KWAN-too ayng KWAN-too TEM-poo DEH-voo toh-MAR"
+    },
+    {
+      "id": "l2_speak_pharmacist",
+      "target": "Preciso falar com um farmacêutico.",
+      "pronunciation_easy": "preh-SEE-zoo fah-LAR kohng oong far-mah-SEH-oo-chee-koo"
+    },
+    {
+      "id": "l2_booking_nights",
+      "target": "Minha reserva é para ___ noites.",
+      "pronunciation_easy": "MEE-nyah heh-ZEHR-vah eh PAH-rah ... NOY-cheez"
+    },
+    {
+      "id": "l2_breakfast_time",
+      "target": "Que horas é o café da manhã?",
+      "pronunciation_easy": "kee OH-rahs eh oo kah-FEH dah mah-NYAH"
+    },
+    {
+      "id": "l2_early_checkin",
+      "target": "Dá para fazer o check-in mais cedo?",
+      "pronunciation_easy": "dah PAH-rah fah-ZEHR oo shek-EEN mys SEH-doo"
+    },
+    {
+      "id": "l2_when_ready",
+      "target": "Quando fica pronto?",
+      "pronunciation_easy": "KWAN-doo FEE-kah PROHN-too"
+    },
+    {
+      "id": "l2_room_noisy",
+      "target": "Meu quarto está muito barulhento.",
+      "pronunciation_easy": "MEH-oo KWAR-too ehs-TAH MWEEN-too bah-roo-LYEN-too"
+    },
+    {
+      "id": "l2_quieter_room",
+      "target": "Tem um quarto mais silencioso?",
+      "pronunciation_easy": "tayng oong KWAR-too mys see-len-see-OH-zoo"
+    },
+    {
+      "id": "l2_speak_manager",
+      "target": "Posso falar com o gerente?",
+      "pronunciation_easy": "POH-soo fah-LAR kohng oo zheh-REN-chee"
+    },
+    {
+      "id": "l2_late_checkout",
+      "target": "Posso fazer o check-out mais tarde?",
+      "pronunciation_easy": "POH-soo fah-ZEHR oo shek-OWT mys TAR-jee"
+    },
+    {
+      "id": "l2_how_much_extra",
+      "target": "Quanto é a mais?",
+      "pronunciation_easy": "KWAN-too eh ah MYS"
+    },
+    {
+      "id": "l2_right_way",
+      "target": "Estou indo na direção certa?",
+      "pronunciation_easy": "ehs-TOH EEN-doo nah jee-reh-SOWNG SEHR-tah"
+    },
+    {
+      "id": "l2_after_intersection",
+      "target": "Depois do cruzamento?",
+      "pronunciation_easy": "jee-POYS doo kroo-zah-MEN-too"
+    },
+    {
+      "id": "l2_walk_there",
+      "target": "Dá para ir a pé daqui?",
+      "pronunciation_easy": "dah PAH-rah EER ah PEH dah-KEE"
+    },
+    {
+      "id": "l2_quicker_way",
+      "target": "Tem um caminho mais rápido?",
+      "pronunciation_easy": "tayng oong kah-MEE-nyoo mys HAH-pee-doo"
+    },
+    {
+      "id": "l2_which_exit",
+      "target": "Qual saída devo usar?",
+      "pronunciation_easy": "kwow sah-EE-dah DEH-voo oo-ZAR"
+    },
+    {
+      "id": "l2_is_elevator",
+      "target": "Tem elevador?",
+      "pronunciation_easy": "tayng eh-leh-vah-DOHR"
+    },
+    {
+      "id": "l2_oat_milk",
+      "target": "Pode ser com leite de aveia?",
+      "pronunciation_easy": "POH-jee sehr kohng LAY-chee jee ah-VAY-ah"
+    },
+    {
+      "id": "l2_iced_please",
+      "target": "Gelado, por favor.",
+      "pronunciation_easy": "zheh-LAH-doo, pohr fah-VOHR",
+      "qa": "'Gelado' also fine for iced coffee; 'com gelo' is another way."
+    },
+    {
+      "id": "l2_sit_outside",
+      "target": "Posso sentar lá fora?",
+      "pronunciation_easy": "POH-soo sen-TAR lah FOH-rah"
+    },
+    {
+      "id": "l2_how_long_wait",
+      "target": "Quanto tempo de espera?",
+      "pronunciation_easy": "KWAN-too TEM-poo jee ehs-PEH-rah"
+    },
+    {
+      "id": "l2_to_go_instead",
+      "target": "Então vai ser para viagem.",
+      "pronunciation_easy": "en-TOWNG vy sehr PAH-rah vee-AH-zhayng"
+    },
+    {
+      "id": "l2_come_in",
+      "target": "Tem isso em ___?",
+      "pronunciation_easy": "tayng EE-soo ayng"
+    },
+    {
+      "id": "l2_larger_size",
+      "target": "Posso provar um tamanho maior?",
+      "pronunciation_easy": "POH-soo proh-VAR oong tah-MAH-nyoo mah-ee-OHR"
+    },
+    {
+      "id": "l2_doesnt_fit",
+      "target": "Esse não serviu.",
+      "pronunciation_easy": "EH-see nowng sehr-VEE-oo"
+    },
+    {
+      "id": "l2_difference",
+      "target": "Qual é a diferença entre esses?",
+      "pronunciation_easy": "kwow eh ah jee-feh-REN-sah EN-tree EH-sees"
+    },
+    {
+      "id": "l2_which_recommend",
+      "target": "Qual você recomenda?",
+      "pronunciation_easy": "kwow voh-SAY heh-koh-MEN-dah"
+    },
+    {
+      "id": "l2_cheaper_option",
+      "target": "Pode me mostrar um mais barato?",
+      "pronunciation_easy": "POH-jee mee mohs-TRAR oong mys bah-RAH-too"
+    },
+    {
+      "id": "l2_return_this",
+      "target": "Posso devolver isso?",
+      "pronunciation_easy": "POH-soo deh-vohl-VEHR EE-soo"
+    },
+    {
+      "id": "l2_need_receipt",
+      "target": "Preciso da nota fiscal?",
+      "pronunciation_easy": "preh-SEE-zoo dah NOH-tah fees-KOW"
+    },
+    {
+      "id": "l2_exchange_instead",
+      "target": "Posso trocar em vez disso?",
+      "pronunciation_easy": "POH-soo troh-KAR ayng VEHZ JEE-soo"
+    },
+    {
+      "id": "l2_keep_top",
+      "target": "Mantenha o comprimento em cima, por favor.",
+      "pronunciation_easy": "man-TAY-nyah oo kohm-pree-MEN-too ayng SEE-mah, pohr fah-VOHR"
+    },
+    {
+      "id": "l2_little_shorter",
+      "target": "Um pouco mais curto.",
+      "pronunciation_easy": "oong POH-koo mys KOOR-too"
+    },
+    {
+      "id": "l2_shape_beard",
+      "target": "Só dar uma ajeitada na barba, por favor.",
+      "pronunciation_easy": "soh dar OO-mah ah-zhay-TAH-dah nah BAR-bah, pohr fah-VOHR"
+    },
+    {
+      "id": "l2_mustache_longer",
+      "target": "Deixe o bigode mais comprido.",
+      "pronunciation_easy": "DAY-shee oo bee-GOH-jee mys kohm-PREE-doo"
+    },
+    {
+      "id": "l2_short_enough",
+      "target": "Está bom assim, obrigado.",
+      "pronunciation_easy": "ehs-TAH bohng ah-SEENG, oh-bree-GAH-doo"
+    },
+    {
+      "id": "l2_match_photo",
+      "target": "Consegue fazer como nesta foto?",
+      "pronunciation_easy": "kohn-SEH-gee fah-ZEHR KOH-moo NEHS-tah FOH-too"
+    },
+    {
+      "id": "l2_more_length_here",
+      "target": "Um pouco mais de comprimento aqui.",
+      "pronunciation_easy": "oong POH-koo mys jee kohm-pree-MEN-too ah-KEE"
+    },
+    {
+      "id": "l2_walk_ins",
+      "target": "Atendem sem hora marcada?",
+      "pronunciation_easy": "ah-TEN-dayng sayng OH-rah mar-KAH-dah"
+    },
+    {
+      "id": "l2_opening_later",
+      "target": "Tem horário mais tarde?",
+      "pronunciation_easy": "tayng oh-RAH-ree-oo mys TAR-jee"
+    },
+    {
+      "id": "l2_what_brings",
+      "target": "O que traz você aqui?",
+      "pronunciation_easy": "oo kee trys voh-SAY ah-KEE"
+    },
+    {
+      "id": "l2_like_most",
+      "target": "Do que você mais gosta nesta cidade?",
+      "pronunciation_easy": "doo kee voh-SAY mys GOHS-tah NEHS-tah see-DAH-jee"
+    },
+    {
+      "id": "l2_favorite_places",
+      "target": "Tem lugares favoritos?",
+      "pronunciation_easy": "tayng loo-GAH-reez fah-voh-REE-toos"
+    },
+    {
+      "id": "l2_weekends",
+      "target": "O que você faz nos fins de semana?",
+      "pronunciation_easy": "oo kee voh-SAY fahz nohs feens jee seh-MAH-nah"
+    },
+    {
+      "id": "l2_like_too",
+      "target": "Você também gosta de ___?",
+      "pronunciation_easy": "voh-SAY tahm-BAYNG GOHS-tah jee"
+    },
+    {
+      "id": "l2_join_us",
+      "target": "Quer se juntar a nós?",
+      "pronunciation_easy": "kehr see zhoon-TAR ah NOHS"
+    },
+    {
+      "id": "l2_meeting_at",
+      "target": "Vamos nos encontrar ___.",
+      "pronunciation_easy": "VAH-mohs nohz en-kohn-TRAR"
+    },
+    {
+      "id": "l2_no_worries",
+      "target": "Sem problema se você estiver ocupado.",
+      "pronunciation_easy": "sayng proh-BLEH-mah see voh-SAY ehs-chee-VEHR oh-koo-PAH-doo"
+    },
+    {
+      "id": "l2_do_something",
+      "target": "Quer fazer alguma coisa neste fim de semana?",
+      "pronunciation_easy": "kehr fah-ZEHR ow-GOO-mah KOY-zah NEHS-chee feeng jee seh-MAH-nah"
+    },
+    {
+      "id": "l2_next_week",
+      "target": "E na semana que vem?",
+      "pronunciation_easy": "ee nah seh-MAH-nah kee VAYNG"
+    },
+    {
+      "id": "l2_another_time",
+      "target": "Sem problema, fica para outra hora.",
+      "pronunciation_easy": "sayng proh-BLEH-mah, FEE-kah PAH-rah OH-trah OH-rah"
+    },
+    {
+      "id": "l2_message_tomorrow",
+      "target": "Posso te mandar mensagem amanhã?",
+      "pronunciation_easy": "POH-soo chee man-DAR men-SAH-zhayng ah-mah-NYAH"
+    },
+    {
+      "id": "l2_best_way_reach",
+      "target": "Qual é a melhor forma de falar com você?",
+      "pronunciation_easy": "kwow eh ah meh-LYOHR FOHR-mah jee fah-LAR kohng voh-SAY"
+    },
+    {
+      "id": "l2_only_if_comfortable",
+      "target": "Só se você se sentir à vontade.",
+      "pronunciation_easy": "soh see voh-SAY see sen-CHEER ah vohn-TAH-jee"
+    },
+    {
+      "id": "l2_stay_with_friends",
+      "target": "Prefiro ficar com meus amigos.",
+      "pronunciation_easy": "preh-FEE-roo fee-KAR kohng MEH-oos ah-MEE-goos"
+    },
+    {
+      "id": "l2_thanks_understanding",
+      "target": "Obrigado por entender.",
+      "pronunciation_easy": "oh-bree-GAH-doo pohr en-ten-DEHR"
+    },
+    {
+      "id": "l2_give_space",
+      "target": "Me dê um pouco de espaço, por favor.",
+      "pronunciation_easy": "mee DEH oong POH-koo jee ehs-PAH-soo, pohr fah-VOHR",
+      "qa": "PRIORITY REVIEW: boundary line."
+    },
+    {
+      "id": "l2_check_bag",
+      "target": "Posso despachar esta mala?",
+      "pronunciation_easy": "POH-soo dehs-pah-SHAR EHS-tah MAH-lah"
+    },
+    {
+      "id": "l2_rearrange",
+      "target": "Posso reorganizar minha bagagem?",
+      "pronunciation_easy": "POH-soo hee-or-gah-nee-ZAR MEE-nyah bah-GAH-zhayng"
+    },
+    {
+      "id": "l2_make_connection",
+      "target": "Vou conseguir pegar a conexão?",
+      "pronunciation_easy": "voh kohn-seh-GEER peh-GAR ah koh-nek-SOWNG"
+    },
+    {
+      "id": "l2_security_again",
+      "target": "Preciso passar pela segurança de novo?",
+      "pronunciation_easy": "preh-SEE-zoo pah-SAR PEH-lah seh-goo-RAN-sah jee NOH-voo"
+    },
+    {
+      "id": "l2_rebook",
+      "target": "Quem pode me ajudar a remarcar?",
+      "pronunciation_easy": "kayng POH-jee mee ah-zhoo-DAR ah heh-mar-KAR"
+    },
+    {
+      "id": "l2_track_bag",
+      "target": "Como posso rastrear minha mala?",
+      "pronunciation_easy": "KOH-moo POH-soo hah-stree-AR MEE-nyah MAH-lah"
+    },
+    {
+      "id": "l2_hotel_address",
+      "target": "Precisa do endereço do meu hotel?",
+      "pronunciation_easy": "preh-SEE-zah doo en-deh-REH-soo doo MEH-oo oh-TEL"
+    },
+    {
+      "id": "l2_reference_number",
+      "target": "Pode me dar um número de protocolo?",
+      "pronunciation_easy": "POH-jee mee dar oong NOO-meh-roo jee proh-toh-KOH-loo"
+    },
+    {
+      "id": "l2_here_tourism",
+      "target": "Estou aqui a passeio.",
+      "pronunciation_easy": "ehs-TOH ah-KEE ah pah-SAY-oo"
+    },
+    {
+      "id": "l2_leaving_on",
+      "target": "Vou embora ___.",
+      "pronunciation_easy": "voh ayn-BOH-rah"
+    },
+    {
+      "id": "l2_return_ticket",
+      "target": "Posso mostrar minha passagem de volta.",
+      "pronunciation_easy": "POH-soo mohs-TRAR MEE-nyah pah-SAH-zhayng jee VOHL-tah"
+    },
+    {
+      "id": "l2_book_ahead",
+      "target": "Preciso reservar com antecedência?",
+      "pronunciation_easy": "preh-SEE-zoo heh-zehr-VAR kohng an-teh-seh-DEN-see-ah"
+    },
+    {
+      "id": "l2_another_time_slot",
+      "target": "Tem outro horário disponível?",
+      "pronunciation_easy": "tayng OH-troo oh-RAH-ree-oo jees-poh-NEE-vel"
+    },
+    {
+      "id": "l2_book_tomorrow",
+      "target": "Posso reservar para amanhã?",
+      "pronunciation_easy": "POH-soo heh-zehr-VAR PAH-rah ah-mah-NYAH"
+    },
+    {
+      "id": "l2_audio_guide",
+      "target": "Tem audioguia em inglês?",
+      "pronunciation_easy": "tayng ow-jee-oh-GEE-ah ayng een-GLAYS"
+    },
+    {
+      "id": "l2_accessible",
+      "target": "É acessível para cadeirantes?",
+      "pronunciation_easy": "eh ah-seh-SEE-vel PAH-rah kah-day-RAN-chees"
+    },
+    {
+      "id": "l2_step_free",
+      "target": "Tem um acesso sem degraus?",
+      "pronunciation_easy": "tayng oong ah-SEH-soo sayng deh-GROWS"
+    },
+    {
+      "id": "l2_local_specialty",
+      "target": "Qual é a especialidade da casa?",
+      "pronunciation_easy": "kwow eh ah ehs-peh-see-ah-lee-DAH-jee dah KAH-zah"
+    },
+    {
+      "id": "l2_how_strong",
+      "target": "É muito forte?",
+      "pronunciation_easy": "eh MWEEN-too FOHR-chee"
+    },
+    {
+      "id": "l2_something_lighter",
+      "target": "Prefiro algo mais leve.",
+      "pronunciation_easy": "preh-FEE-roo AHL-goo mys LEH-vee"
+    },
+    {
+      "id": "l2_live_music",
+      "target": "Tem música ao vivo hoje à noite?",
+      "pronunciation_easy": "tayng MOO-zee-kah OW VEE-voo OH-zhee ah NOY-chee"
+    },
+    {
+      "id": "l2_entry_fee",
+      "target": "Cobra entrada?",
+      "pronunciation_easy": "KOH-brah en-TRAH-dah",
+      "qa": "'Cobra entrada?' = is there a cover charge; bars may also say 'couvert' (a food charge) or 'consumação mínima' (minimum spend)."
+    },
+    {
+      "id": "l2_call_taxi",
+      "target": "Pode chamar um táxi para mim?",
+      "pronunciation_easy": "POH-jee shah-MAR oong TAK-see PAH-rah meeng"
+    },
+    {
+      "id": "l2_where_wait",
+      "target": "Onde devo esperar?",
+      "pronunciation_easy": "OHN-jee DEH-voo ehs-peh-RAR"
+    },
+    {
+      "id": "l2_safe_way_home",
+      "target": "Preciso de um jeito seguro de voltar para casa.",
+      "pronunciation_easy": "preh-SEE-zoo jee oong ZHAY-too seh-GOO-roo jee vohl-TAR PAH-rah KAH-zah"
+    },
+    {
+      "id": "l2_total_price",
+      "target": "Esse é o preço total?",
+      "pronunciation_easy": "EH-see eh oo PREH-soo toh-TOW"
+    },
+    {
+      "id": "l2_including_tax",
+      "target": "Quanto fica com os impostos?",
+      "pronunciation_easy": "KWAN-too FEE-kah kohng oos eem-POHS-toos"
+    },
+    {
+      "id": "l2_morning_evening",
+      "target": "De manhã ou à noite?",
+      "pronunciation_easy": "jee mah-NYAH oh ah NOY-chee"
+    },
+    {
+      "id": "l2_how_early",
+      "target": "Com quanta antecedência devo chegar?",
+      "pronunciation_easy": "kohng KWAN-tah an-teh-seh-DEN-see-ah DEH-voo sheh-GAR"
+    },
+    {
+      "id": "l2_per_person",
+      "target": "Esse preço é por pessoa?",
+      "pronunciation_easy": "EH-see PREH-soo eh pohr peh-SOH-ah"
+    },
+    {
+      "id": "l2_only_need_tickets",
+      "target": "Só preciso de ___ ingressos.",
+      "pronunciation_easy": "soh preh-SEE-zoo jee ... een-GREH-soos"
+    },
+    {
+      "id": "l2_change_for",
+      "target": "Tem troco para isso?",
+      "pronunciation_easy": "tayng TROH-koo PAH-rah EE-soo"
+    },
+    {
+      "id": "l2_pay_card_then",
+      "target": "Então pago no cartão.",
+      "pronunciation_easy": "en-TOWNG PAH-goo noo kar-TOWNG"
     }
   ],
   "vocab": {
@@ -435,6 +1546,222 @@
     "word_ice": {
       "target": "o gelo",
       "pronunciation_easy": "oo ZHEH-loo"
+    },
+    "word_train_station": {
+      "target": "a estação de trem",
+      "pronunciation_easy": "ah ehs-tah-SOWNG jee TRAYNG"
+    },
+    "word_bus_stop": {
+      "target": "o ponto de ônibus",
+      "pronunciation_easy": "oo POHN-too jee OH-nee-boos"
+    },
+    "word_airport": {
+      "target": "o aeroporto",
+      "pronunciation_easy": "oo ah-eh-roh-POHR-too"
+    },
+    "word_metro_station": {
+      "target": "a estação de metrô",
+      "pronunciation_easy": "ah ehs-tah-SOWNG jee meh-TROH"
+    },
+    "word_hotel": {
+      "target": "o hotel",
+      "pronunciation_easy": "oo oh-TEL"
+    },
+    "word_beach": {
+      "target": "a praia",
+      "pronunciation_easy": "ah PRY-ah"
+    },
+    "word_city_centre": {
+      "target": "o centro da cidade",
+      "pronunciation_easy": "oo SEN-troo dah see-DAH-jee"
+    },
+    "word_pharmacy": {
+      "target": "a farmácia",
+      "pronunciation_easy": "ah far-MAH-see-ah"
+    },
+    "word_atm": {
+      "target": "o caixa eletrônico",
+      "pronunciation_easy": "oo KY-shah eh-leh-TROH-nee-koo"
+    },
+    "word_supermarket": {
+      "target": "o supermercado",
+      "pronunciation_easy": "oo soo-pehr-mehr-KAH-doo"
+    },
+    "word_platform": {
+      "target": "a plataforma",
+      "pronunciation_easy": "ah plah-tah-FOHR-mah"
+    },
+    "word_ticket_office": {
+      "target": "a bilheteria",
+      "pronunciation_easy": "ah bee-lyeh-teh-REE-ah"
+    },
+    "word_exit": {
+      "target": "a saída",
+      "pronunciation_easy": "ah sah-EE-dah"
+    },
+    "word_entrance": {
+      "target": "a entrada",
+      "pronunciation_easy": "ah en-TRAH-dah"
+    },
+    "word_bill": {
+      "target": "a conta",
+      "pronunciation_easy": "ah KOHN-tah"
+    },
+    "word_bag": {
+      "target": "a bolsa",
+      "pronunciation_easy": "ah BOHL-sah"
+    },
+    "word_coffee": {
+      "target": "um café",
+      "pronunciation_easy": "oong kah-FEH"
+    },
+    "word_eggs": {
+      "target": "os ovos",
+      "pronunciation_easy": "oos OH-voos"
+    },
+    "word_dairy": {
+      "target": "os laticínios",
+      "pronunciation_easy": "oos lah-chee-SEE-nee-oos"
+    },
+    "word_passport": {
+      "target": "o passaporte",
+      "pronunciation_easy": "oo pah-sah-POHR-chee"
+    },
+    "word_phone": {
+      "target": "o celular",
+      "pronunciation_easy": "oo seh-loo-LAR"
+    },
+    "word_wallet": {
+      "target": "a carteira",
+      "pronunciation_easy": "ah kar-TAY-rah"
+    },
+    "word_keys": {
+      "target": "as chaves",
+      "pronunciation_easy": "ahs SHAH-veez"
+    },
+    "word_ticket": {
+      "target": "a passagem",
+      "pronunciation_easy": "ah pah-SAH-zhayng"
+    },
+    "word_room_key": {
+      "target": "a chave do quarto",
+      "pronunciation_easy": "ah SHAH-vee doo KWAR-too"
+    },
+    "word_air_conditioning": {
+      "target": "o ar-condicionado",
+      "pronunciation_easy": "oo ar kohn-dee-see-oh-NAH-doo"
+    },
+    "word_shower": {
+      "target": "o chuveiro",
+      "pronunciation_easy": "oo shoo-VAY-roo"
+    },
+    "word_wi_fi": {
+      "target": "o Wi-Fi",
+      "pronunciation_easy": "oo WY-fy"
+    },
+    "word_tv": {
+      "target": "a TV",
+      "pronunciation_easy": "ah teh-VEH"
+    },
+    "word_hot_water": {
+      "target": "a água quente",
+      "pronunciation_easy": "ah AH-gwah KEN-chee"
+    },
+    "word_door_lock": {
+      "target": "a fechadura da porta",
+      "pronunciation_easy": "ah feh-shah-DOO-rah dah POHR-tah"
+    },
+    "word_five": {
+      "target": "cinco",
+      "pronunciation_easy": "SEEN-koo"
+    },
+    "word_six": {
+      "target": "seis",
+      "pronunciation_easy": "SAYS"
+    },
+    "word_seven": {
+      "target": "sete",
+      "pronunciation_easy": "SEH-chee"
+    },
+    "word_eight": {
+      "target": "oito",
+      "pronunciation_easy": "OY-too"
+    },
+    "word_nine": {
+      "target": "nove",
+      "pronunciation_easy": "NOH-vee"
+    },
+    "word_ten": {
+      "target": "dez",
+      "pronunciation_easy": "DEHZ"
+    },
+    "word_twenty": {
+      "target": "vinte",
+      "pronunciation_easy": "VEEN-chee"
+    },
+    "word_fifty": {
+      "target": "cinquenta",
+      "pronunciation_easy": "seen-KWEN-tah"
+    },
+    "word_one_hundred": {
+      "target": "cem",
+      "pronunciation_easy": "SAYNG"
+    },
+    "word_upstairs": {
+      "target": "lá em cima",
+      "pronunciation_easy": "lah ayng SEE-mah"
+    },
+    "word_downstairs": {
+      "target": "lá embaixo",
+      "pronunciation_easy": "lah ayn-BY-shoo"
+    },
+    "word_near": {
+      "target": "perto",
+      "pronunciation_easy": "PEHR-too"
+    },
+    "word_far": {
+      "target": "longe",
+      "pronunciation_easy": "LOHN-zhee"
+    },
+    "word_today": {
+      "target": "hoje",
+      "pronunciation_easy": "OH-zhee"
+    },
+    "word_tomorrow": {
+      "target": "amanhã",
+      "pronunciation_easy": "ah-mah-NYAH"
+    },
+    "word_now": {
+      "target": "agora",
+      "pronunciation_easy": "ah-GOH-rah"
+    },
+    "word_later": {
+      "target": "mais tarde",
+      "pronunciation_easy": "mys TAR-jee"
+    },
+    "word_open": {
+      "target": "aberto",
+      "pronunciation_easy": "ah-BEHR-too"
+    },
+    "word_closed": {
+      "target": "fechado",
+      "pronunciation_easy": "feh-SHAH-doo"
+    },
+    "word_yes": {
+      "target": "sim",
+      "pronunciation_easy": "SEENG"
+    },
+    "word_no": {
+      "target": "não",
+      "pronunciation_easy": "NOWNG"
+    },
+    "word_cash": {
+      "target": "dinheiro",
+      "pronunciation_easy": "jee-NYAY-roo"
+    },
+    "word_card": {
+      "target": "cartão",
+      "pronunciation_easy": "kar-TOWNG"
     }
   },
   "examples": {
@@ -498,6 +1825,11 @@
         "word": "white_wine",
         "target": "Queria uma taça de vinho branco, por favor.",
         "pronunciation_easy": "keh-REE-ah OO-mah TAH-sah jee VEE-nyoo BRAN-koo, pohr fah-VOHR"
+      },
+      {
+        "word": "word_glass_of_wine",
+        "target": "Queria uma taça de vinho, por favor.",
+        "pronunciation_easy": "keh-REE-ah OO-mah TAH-sah jee VEE-nyoo, pohr fah-VOHR"
       }
     ],
     "can_i_have": [
@@ -525,6 +1857,11 @@
         "word": "word_receipt",
         "target": "Posso pedir o recibo, por favor?",
         "pronunciation_easy": "POH-soo peh-JEER oo heh-SEE-boo, pohr fah-VOHR"
+      },
+      {
+        "word": "word_orange_juice",
+        "target": "Posso pedir um suco de laranja, por favor?",
+        "pronunciation_easy": "POH-soo peh-JEER oong SOO-koo jee lah-RAN-zhah, pohr fah-VOHR"
       }
     ],
     "table_for": [
@@ -579,6 +1916,12 @@
         "target": "Sou alérgico a leite.",
         "pronunciation_easy": "soh ah-LEHR-zhee-koo ah LAY-chee",
         "qa": "PRIORITY REVIEW: allergy line. In Brazil people often say 'lactose' for dairy trouble, but an allergy is 'leite'."
+      },
+      {
+        "word": "word_eggs",
+        "target": "Sou alérgico a ovos.",
+        "pronunciation_easy": "soh ah-LEHR-zhee-koo ah OH-voos",
+        "qa": "PRIORITY REVIEW: allergy line. Native check needed before anyone relies on it."
       }
     ],
     "without": [
@@ -751,6 +2094,632 @@
         "target": "Pode fazer sem castanhas?",
         "pronunciation_easy": "POH-jee fah-ZEHR sayng kahs-TAH-nyahs"
       }
+    ],
+    "where_is": [
+      {
+        "word": "word_train_station",
+        "target": "Onde fica a estação de trem?",
+        "pronunciation_easy": "OHN-jee FEE-kah ah ehs-tah-SOWNG jee TRAYNG"
+      },
+      {
+        "word": "word_bus_stop",
+        "target": "Onde fica o ponto de ônibus?",
+        "pronunciation_easy": "OHN-jee FEE-kah oo POHN-too jee OH-nee-boos"
+      },
+      {
+        "word": "word_pharmacy",
+        "target": "Onde fica a farmácia?",
+        "pronunciation_easy": "OHN-jee FEE-kah ah far-MAH-see-ah"
+      },
+      {
+        "word": "word_atm",
+        "target": "Onde fica o caixa eletrônico?",
+        "pronunciation_easy": "OHN-jee FEE-kah oo KY-shah eh-leh-TROH-nee-koo"
+      },
+      {
+        "word": "word_supermarket",
+        "target": "Onde fica o supermercado?",
+        "pronunciation_easy": "OHN-jee FEE-kah oo soo-pehr-mehr-KAH-doo"
+      },
+      {
+        "word": "word_exit",
+        "target": "Onde fica a saída?",
+        "pronunciation_easy": "OHN-jee FEE-kah ah sah-EE-dah"
+      },
+      {
+        "word": "hospital",
+        "target": "Onde fica o hospital?",
+        "pronunciation_easy": "OHN-jee FEE-kah oo ohs-pee-TOW"
+      },
+      {
+        "word": "checkin",
+        "target": "Onde fica o check-in?",
+        "pronunciation_easy": "OHN-jee FEE-kah oo shek-EEN"
+      },
+      {
+        "word": "baggage",
+        "target": "Onde fica a esteira de bagagens?",
+        "pronunciation_easy": "OHN-jee FEE-kah ah ehs-TAY-rah jee bah-GAH-zhayns",
+        "qa": "'Esteira de bagagens' is the baggage carousel; 'retirada de bagagem' is the sign."
+      },
+      {
+        "word": "gate",
+        "target": "Onde fica o portão de embarque?",
+        "pronunciation_easy": "OHN-jee FEE-kah oo pohr-TOWNG jee ayn-BAR-kee"
+      }
+    ],
+    "nearest": [
+      {
+        "word": "word_pharmacy",
+        "target": "Onde fica a farmácia mais próxima?",
+        "pronunciation_easy": "OHN-jee FEE-kah ah far-MAH-see-ah mys PROH-see-mah"
+      },
+      {
+        "word": "word_atm",
+        "target": "Onde fica o caixa eletrônico mais próximo?",
+        "pronunciation_easy": "OHN-jee FEE-kah oo KY-shah eh-leh-TROH-nee-koo mys PROH-see-moo"
+      },
+      {
+        "word": "word_supermarket",
+        "target": "Onde fica o supermercado mais próximo?",
+        "pronunciation_easy": "OHN-jee FEE-kah oo soo-pehr-mehr-KAH-doo mys PROH-see-moo"
+      },
+      {
+        "word": "word_metro_station",
+        "target": "Onde fica a estação de metrô mais próxima?",
+        "pronunciation_easy": "OHN-jee FEE-kah ah ehs-tah-SOWNG jee meh-TROH mys PROH-see-mah"
+      },
+      {
+        "word": "word_bus_stop",
+        "target": "Onde fica o ponto de ônibus mais próximo?",
+        "pronunciation_easy": "OHN-jee FEE-kah oo POHN-too jee OH-nee-boos mys PROH-see-moo"
+      }
+    ],
+    "how_get": [
+      {
+        "word": "word_airport",
+        "target": "Como faço para chegar ao aeroporto?",
+        "pronunciation_easy": "KOH-moo FAH-soo PAH-rah sheh-GAR ow ah-eh-roh-POHR-too"
+      },
+      {
+        "word": "word_train_station",
+        "target": "Como faço para chegar à estação de trem?",
+        "pronunciation_easy": "KOH-moo FAH-soo PAH-rah sheh-GAR ah ehs-tah-SOWNG jee TRAYNG"
+      },
+      {
+        "word": "word_city_centre",
+        "target": "Como faço para chegar ao centro da cidade?",
+        "pronunciation_easy": "KOH-moo FAH-soo PAH-rah sheh-GAR ow SEN-troo dah see-DAH-jee"
+      },
+      {
+        "word": "word_beach",
+        "target": "Como faço para chegar à praia?",
+        "pronunciation_easy": "KOH-moo FAH-soo PAH-rah sheh-GAR ah PRY-ah"
+      },
+      {
+        "word": "word_hotel",
+        "target": "Como faço para chegar ao hotel?",
+        "pronunciation_easy": "KOH-moo FAH-soo PAH-rah sheh-GAR ow oh-TEL"
+      }
+    ],
+    "ticket_to": [
+      {
+        "word": "word_airport",
+        "target": "Uma passagem para o aeroporto, por favor.",
+        "pronunciation_easy": "OO-mah pah-SAH-zhayng PAH-rah oo ah-eh-roh-POHR-too, pohr fah-VOHR"
+      },
+      {
+        "word": "word_city_centre",
+        "target": "Uma passagem para o centro da cidade, por favor.",
+        "pronunciation_easy": "OO-mah pah-SAH-zhayng PAH-rah oo SEN-troo dah see-DAH-jee, pohr fah-VOHR"
+      },
+      {
+        "word": "word_beach",
+        "target": "Uma passagem para a praia, por favor.",
+        "pronunciation_easy": "OO-mah pah-SAH-zhayng PAH-rah ah PRY-ah, pohr fah-VOHR"
+      },
+      {
+        "word": "word_train_station",
+        "target": "Uma passagem para a estação de trem, por favor.",
+        "pronunciation_easy": "OO-mah pah-SAH-zhayng PAH-rah ah ehs-tah-SOWNG jee TRAYNG, pohr fah-VOHR"
+      }
+    ],
+    "does_this_go_to": [
+      {
+        "word": "word_airport",
+        "target": "Isso vai para o aeroporto?",
+        "pronunciation_easy": "EE-soo vy PAH-rah oo ah-eh-roh-POHR-too"
+      },
+      {
+        "word": "word_city_centre",
+        "target": "Isso vai para o centro da cidade?",
+        "pronunciation_easy": "EE-soo vy PAH-rah oo SEN-troo dah see-DAH-jee"
+      },
+      {
+        "word": "word_beach",
+        "target": "Isso vai para a praia?",
+        "pronunciation_easy": "EE-soo vy PAH-rah ah PRY-ah"
+      },
+      {
+        "word": "word_train_station",
+        "target": "Isso vai para a estação de trem?",
+        "pronunciation_easy": "EE-soo vy PAH-rah ah ehs-tah-SOWNG jee TRAYNG"
+      }
+    ],
+    "take_me_to": [
+      {
+        "word": "word_airport",
+        "target": "Me leve ao aeroporto, por favor.",
+        "pronunciation_easy": "mee LEH-vee ow ah-eh-roh-POHR-too, pohr fah-VOHR"
+      },
+      {
+        "word": "word_hotel",
+        "target": "Me leve ao hotel, por favor.",
+        "pronunciation_easy": "mee LEH-vee ow oh-TEL, pohr fah-VOHR"
+      },
+      {
+        "word": "word_train_station",
+        "target": "Me leve à estação de trem, por favor.",
+        "pronunciation_easy": "mee LEH-vee ah ehs-tah-SOWNG jee TRAYNG, pohr fah-VOHR"
+      },
+      {
+        "word": "word_city_centre",
+        "target": "Me leve ao centro da cidade, por favor.",
+        "pronunciation_easy": "mee LEH-vee ow SEN-troo dah see-DAH-jee, pohr fah-VOHR"
+      },
+      {
+        "word": "word_beach",
+        "target": "Me leve à praia, por favor.",
+        "pronunciation_easy": "mee LEH-vee ah PRY-ah, pohr fah-VOHR"
+      }
+    ],
+    "doesnt_work": [
+      {
+        "word": "word_air_conditioning",
+        "target": "O ar-condicionado não funciona.",
+        "pronunciation_easy": "oo ar kohn-dee-see-oh-NAH-doo nowng foon-see-OH-nah"
+      },
+      {
+        "word": "word_shower",
+        "target": "O chuveiro não funciona.",
+        "pronunciation_easy": "oo shoo-VAY-roo nowng foon-see-OH-nah"
+      },
+      {
+        "word": "word_wi_fi",
+        "target": "O Wi-Fi não funciona.",
+        "pronunciation_easy": "oo WY-fy nowng foon-see-OH-nah"
+      },
+      {
+        "word": "word_tv",
+        "target": "A TV não funciona.",
+        "pronunciation_easy": "ah teh-VEH nowng foon-see-OH-nah"
+      },
+      {
+        "word": "word_hot_water",
+        "target": "Não tem água quente.",
+        "pronunciation_easy": "nowng tayng AH-gwah KEN-chee"
+      },
+      {
+        "word": "word_door_lock",
+        "target": "A fechadura da porta não funciona.",
+        "pronunciation_easy": "ah feh-shah-DOO-rah dah POHR-tah nowng foon-see-OH-nah"
+      }
+    ],
+    "lost_my": [
+      {
+        "word": "word_passport",
+        "target": "Perdi meu passaporte.",
+        "pronunciation_easy": "pehr-JEE MEH-oo pah-sah-POHR-chee"
+      },
+      {
+        "word": "word_phone",
+        "target": "Perdi meu celular.",
+        "pronunciation_easy": "pehr-JEE MEH-oo seh-loo-LAR"
+      },
+      {
+        "word": "word_wallet",
+        "target": "Perdi minha carteira.",
+        "pronunciation_easy": "pehr-JEE MEE-nyah kar-TAY-rah"
+      },
+      {
+        "word": "word_bag",
+        "target": "Perdi minha bolsa.",
+        "pronunciation_easy": "pehr-JEE MEE-nyah BOHL-sah"
+      },
+      {
+        "word": "word_keys",
+        "target": "Perdi minhas chaves.",
+        "pronunciation_easy": "pehr-JEE MEE-nyahs SHAH-veez"
+      },
+      {
+        "word": "word_room_key",
+        "target": "Perdi a chave do quarto.",
+        "pronunciation_easy": "pehr-JEE ah SHAH-vee doo KWAR-too"
+      }
+    ],
+    "how_much_is": [
+      {
+        "word": "ticket",
+        "target": "Quanto custa uma passagem?",
+        "pronunciation_easy": "KWAN-too KOOS-tah OO-mah pah-SAH-zhayng"
+      },
+      {
+        "word": "coffee",
+        "target": "Quanto custa um café?",
+        "pronunciation_easy": "KWAN-too KOOS-tah oong kah-FEH"
+      },
+      {
+        "word": "room",
+        "target": "Quanto custa o quarto?",
+        "pronunciation_easy": "KWAN-too KOOS-tah oo KWAR-too"
+      }
+    ],
+    "is_there_nearby": [
+      {
+        "word": "bathroom",
+        "target": "Tem um banheiro aqui perto?",
+        "pronunciation_easy": "tayng oong bah-NYAY-roo ah-KEE PEHR-too"
+      },
+      {
+        "word": "pharmacy",
+        "target": "Tem uma farmácia aqui perto?",
+        "pronunciation_easy": "tayng OO-mah far-MAH-see-ah ah-KEE PEHR-too"
+      },
+      {
+        "word": "atm",
+        "target": "Tem um caixa eletrônico aqui perto?",
+        "pronunciation_easy": "tayng oong KY-shah eh-leh-TROH-nee-koo ah-KEE PEHR-too"
+      },
+      {
+        "word": "supermarket",
+        "target": "Tem um supermercado aqui perto?",
+        "pronunciation_easy": "tayng oong soo-pehr-mehr-KAH-doo ah-KEE PEHR-too"
+      }
+    ],
+    "can_i_here": [
+      {
+        "word": "sit",
+        "target": "Posso sentar aqui?",
+        "pronunciation_easy": "POH-soo sen-TAR ah-KEE"
+      },
+      {
+        "word": "park",
+        "target": "Posso estacionar aqui?",
+        "pronunciation_easy": "POH-soo ehs-tah-see-oh-NAR ah-KEE"
+      },
+      {
+        "word": "photos",
+        "target": "Posso tirar fotos aqui?",
+        "pronunciation_easy": "POH-soo chee-RAR FOH-toos ah-KEE"
+      },
+      {
+        "word": "charge",
+        "target": "Posso carregar o celular aqui?",
+        "pronunciation_easy": "POH-soo kah-heh-GAR oo seh-loo-LAR ah-KEE"
+      }
+    ],
+    "looking_for": [
+      {
+        "word": "my_hotel",
+        "target": "Estou procurando meu hotel.",
+        "pronunciation_easy": "ehs-TOH proh-koo-RAN-doo MEH-oo oh-TEL"
+      },
+      {
+        "word": "entrance",
+        "target": "Estou procurando a entrada.",
+        "pronunciation_easy": "ehs-TOH proh-koo-RAN-doo ah en-TRAH-dah"
+      },
+      {
+        "word": "restaurant",
+        "target": "Estou procurando um restaurante.",
+        "pronunciation_easy": "ehs-TOH proh-koo-RAN-doo oong hehs-tow-RAN-chee"
+      },
+      {
+        "word": "exit",
+        "target": "Estou procurando a saída.",
+        "pronunciation_easy": "ehs-TOH proh-koo-RAN-doo ah sah-EE-dah"
+      }
+    ],
+    "where_can_i": [
+      {
+        "word": "buy_tickets",
+        "target": "Onde posso comprar ingressos?",
+        "pronunciation_easy": "OHN-jee POH-soo kohm-PRAR een-GREH-soos"
+      },
+      {
+        "word": "taxi",
+        "target": "Onde posso pegar um táxi?",
+        "pronunciation_easy": "OHN-jee POH-soo peh-GAR oong TAK-see"
+      },
+      {
+        "word": "change_money",
+        "target": "Onde posso trocar dinheiro?",
+        "pronunciation_easy": "OHN-jee POH-soo troh-KAR jee-NYAY-roo"
+      },
+      {
+        "word": "sim",
+        "target": "Onde posso comprar um chip de celular?",
+        "pronunciation_easy": "OHN-jee POH-soo kohm-PRAR oong SHEE-pee jee seh-loo-LAR",
+        "qa": "'chip de celular' for a SIM card."
+      }
+    ],
+    "im_from": [
+      {
+        "word": "usa",
+        "target": "Sou dos Estados Unidos.",
+        "pronunciation_easy": "soh dohs ehs-TAH-doos oo-NEE-doos"
+      },
+      {
+        "word": "canada",
+        "target": "Sou do Canadá.",
+        "pronunciation_easy": "soh doo kah-nah-DAH"
+      },
+      {
+        "word": "uk",
+        "target": "Sou do Reino Unido.",
+        "pronunciation_easy": "soh doo HAY-noo oo-NEE-doo"
+      },
+      {
+        "word": "israel",
+        "target": "Sou de Israel.",
+        "pronunciation_easy": "soh jee ees-hah-EL"
+      },
+      {
+        "word": "australia",
+        "target": "Sou da Austrália.",
+        "pronunciation_easy": "soh dah ow-STRAH-lee-ah"
+      }
+    ],
+    "medicine_for": [
+      {
+        "word": "pain",
+        "target": "Preciso de um remédio para dor.",
+        "pronunciation_easy": "preh-SEE-zoo jee oong heh-MEH-jee-oo PAH-rah DOHR",
+        "qa": "PRIORITY REVIEW: medical line."
+      },
+      {
+        "word": "fever",
+        "target": "Preciso de um remédio para febre.",
+        "pronunciation_easy": "preh-SEE-zoo jee oong heh-MEH-jee-oo PAH-rah FEH-bree",
+        "qa": "PRIORITY REVIEW: medical line."
+      },
+      {
+        "word": "cough",
+        "target": "Preciso de um remédio para tosse.",
+        "pronunciation_easy": "preh-SEE-zoo jee oong heh-MEH-jee-oo PAH-rah TOH-see",
+        "qa": "PRIORITY REVIEW: medical line."
+      },
+      {
+        "word": "allergies",
+        "target": "Preciso de um remédio para alergia.",
+        "pronunciation_easy": "preh-SEE-zoo jee oong heh-MEH-jee-oo PAH-rah ah-lehr-ZHEE-ah",
+        "qa": "PRIORITY REVIEW: medical line."
+      }
+    ],
+    "tickets_please": [
+      {
+        "word": "one",
+        "target": "Um ingresso, por favor.",
+        "pronunciation_easy": "oong een-GREH-soo, pohr fah-VOHR"
+      },
+      {
+        "word": "two",
+        "target": "Dois ingressos, por favor.",
+        "pronunciation_easy": "doys een-GREH-soos, pohr fah-VOHR"
+      },
+      {
+        "word": "three",
+        "target": "Três ingressos, por favor.",
+        "pronunciation_easy": "trays een-GREH-soos, pohr fah-VOHR"
+      },
+      {
+        "word": "four",
+        "target": "Quatro ingressos, por favor.",
+        "pronunciation_easy": "KWAH-troo een-GREH-soos, pohr fah-VOHR"
+      }
+    ],
+    "l2_how_much_to": [
+      {
+        "word": "airport",
+        "target": "Quanto fica até o aeroporto?",
+        "pronunciation_easy": "KWAN-too FEE-kah ah-TEH oo ah-eh-roh-POHR-too"
+      },
+      {
+        "word": "hotel",
+        "target": "Quanto fica até o hotel?",
+        "pronunciation_easy": "KWAN-too FEE-kah ah-TEH oo oh-TEL"
+      },
+      {
+        "word": "station",
+        "target": "Quanto fica até a estação?",
+        "pronunciation_easy": "KWAN-too FEE-kah ah-TEH ah ehs-tah-SOWNG"
+      },
+      {
+        "word": "centre",
+        "target": "Quanto fica até o centro?",
+        "pronunciation_easy": "KWAN-too FEE-kah ah-TEH oo SEN-troo"
+      }
+    ],
+    "l2_im_near": [
+      {
+        "word": "hotel",
+        "target": "Estou perto do hotel.",
+        "pronunciation_easy": "ehs-TOH PEHR-too doo oh-TEL"
+      },
+      {
+        "word": "station",
+        "target": "Estou perto da estação de trem.",
+        "pronunciation_easy": "ehs-TOH PEHR-too dah ehs-tah-SOWNG jee TRAYNG"
+      },
+      {
+        "word": "airport",
+        "target": "Estou perto do aeroporto.",
+        "pronunciation_easy": "ehs-TOH PEHR-too doo ah-eh-roh-POHR-too"
+      },
+      {
+        "word": "pharmacy",
+        "target": "Estou perto da farmácia.",
+        "pronunciation_easy": "ehs-TOH PEHR-too dah far-MAH-see-ah"
+      }
+    ],
+    "l2_started_ago": [
+      {
+        "word": "hour",
+        "target": "Começou há uma hora.",
+        "pronunciation_easy": "koh-meh-SOH ah OO-mah OH-rah"
+      },
+      {
+        "word": "two_hours",
+        "target": "Começou há duas horas.",
+        "pronunciation_easy": "koh-meh-SOH ah DOO-ahs OH-rahs"
+      },
+      {
+        "word": "day",
+        "target": "Começou há um dia.",
+        "pronunciation_easy": "koh-meh-SOH ah oong DEE-ah"
+      },
+      {
+        "word": "three_days",
+        "target": "Começou há três dias.",
+        "pronunciation_easy": "koh-meh-SOH ah trays DEE-ahs"
+      }
+    ],
+    "l2_booking_nights": [
+      {
+        "word": "two",
+        "target": "Minha reserva é para duas noites.",
+        "pronunciation_easy": "MEE-nyah heh-ZEHR-vah eh PAH-rah DOO-ahs NOY-cheez"
+      },
+      {
+        "word": "three",
+        "target": "Minha reserva é para três noites.",
+        "pronunciation_easy": "MEE-nyah heh-ZEHR-vah eh PAH-rah trays NOY-cheez"
+      },
+      {
+        "word": "four",
+        "target": "Minha reserva é para quatro noites.",
+        "pronunciation_easy": "MEE-nyah heh-ZEHR-vah eh PAH-rah KWAH-troo NOY-cheez"
+      },
+      {
+        "word": "five",
+        "target": "Minha reserva é para cinco noites.",
+        "pronunciation_easy": "MEE-nyah heh-ZEHR-vah eh PAH-rah SEEN-koo NOY-cheez"
+      }
+    ],
+    "l2_come_in": [
+      {
+        "word": "small",
+        "target": "Tem isso no tamanho pequeno?",
+        "pronunciation_easy": "tayng EE-soo noo tah-MAH-nyoo peh-KEH-noo"
+      },
+      {
+        "word": "medium",
+        "target": "Tem isso no tamanho médio?",
+        "pronunciation_easy": "tayng EE-soo noo tah-MAH-nyoo MEH-jee-oo"
+      },
+      {
+        "word": "large",
+        "target": "Tem isso no tamanho grande?",
+        "pronunciation_easy": "tayng EE-soo noo tah-MAH-nyoo GRAN-jee"
+      },
+      {
+        "word": "black",
+        "target": "Tem isso em preto?",
+        "pronunciation_easy": "tayng EE-soo ayng PREH-too"
+      },
+      {
+        "word": "blue",
+        "target": "Tem isso em azul?",
+        "pronunciation_easy": "tayng EE-soo ayng ah-ZOOL"
+      }
+    ],
+    "l2_like_too": [
+      {
+        "word": "music",
+        "target": "Você também gosta de música?",
+        "pronunciation_easy": "voh-SAY tahm-BAYNG GOHS-tah jee MOO-zee-kah"
+      },
+      {
+        "word": "dancing",
+        "target": "Você também gosta de dançar?",
+        "pronunciation_easy": "voh-SAY tahm-BAYNG GOHS-tah jee dan-SAR"
+      },
+      {
+        "word": "hiking",
+        "target": "Você também gosta de trilhas?",
+        "pronunciation_easy": "voh-SAY tahm-BAYNG GOHS-tah jee TREE-lyahs"
+      },
+      {
+        "word": "travel",
+        "target": "Você também gosta de viajar?",
+        "pronunciation_easy": "voh-SAY tahm-BAYNG GOHS-tah jee vee-ah-ZHAR"
+      },
+      {
+        "word": "sports",
+        "target": "Você também gosta de esportes?",
+        "pronunciation_easy": "voh-SAY tahm-BAYNG GOHS-tah jee ehs-POHR-chees"
+      }
+    ],
+    "l2_meeting_at": [
+      {
+        "word": "seven",
+        "target": "Vamos nos encontrar às sete.",
+        "pronunciation_easy": "VAH-mohs nohz en-kohn-TRAR ahs SEH-chee"
+      },
+      {
+        "word": "eight_thirty",
+        "target": "Vamos nos encontrar às oito e meia.",
+        "pronunciation_easy": "VAH-mohs nohz en-kohn-TRAR ahz OY-too ee MAY-ah"
+      },
+      {
+        "word": "station",
+        "target": "Vamos nos encontrar na estação.",
+        "pronunciation_easy": "VAH-mohs nohz en-kohn-TRAR nah ehs-tah-SOWNG"
+      },
+      {
+        "word": "hotel",
+        "target": "Vamos nos encontrar no hotel.",
+        "pronunciation_easy": "VAH-mohs nohz en-kohn-TRAR noo oh-TEL"
+      }
+    ],
+    "l2_leaving_on": [
+      {
+        "word": "monday",
+        "target": "Vou embora na segunda-feira.",
+        "pronunciation_easy": "voh ayn-BOH-rah nah seh-GOON-dah FAY-rah"
+      },
+      {
+        "word": "friday",
+        "target": "Vou embora na sexta-feira.",
+        "pronunciation_easy": "voh ayn-BOH-rah nah SEHS-tah FAY-rah"
+      },
+      {
+        "word": "saturday",
+        "target": "Vou embora no sábado.",
+        "pronunciation_easy": "voh ayn-BOH-rah noo SAH-bah-doo"
+      },
+      {
+        "word": "sunday",
+        "target": "Vou embora no domingo.",
+        "pronunciation_easy": "voh ayn-BOH-rah noo doh-MEEN-goo"
+      }
+    ],
+    "l2_only_need_tickets": [
+      {
+        "word": "two",
+        "target": "Só preciso de dois ingressos.",
+        "pronunciation_easy": "soh preh-SEE-zoo jee doys een-GREH-soos"
+      },
+      {
+        "word": "three",
+        "target": "Só preciso de três ingressos.",
+        "pronunciation_easy": "soh preh-SEE-zoo jee trays een-GREH-soos"
+      },
+      {
+        "word": "four",
+        "target": "Só preciso de quatro ingressos.",
+        "pronunciation_easy": "soh preh-SEE-zoo jee KWAH-troo een-GREH-soos"
+      }
     ]
   },
   "replies": {
@@ -810,6 +2779,296 @@
     "l2_which_item": {
       "target": "Qual deles?",
       "pronunciation_easy": "kwow DEH-leez"
+    },
+    "card_or_cash": {
+      "target": "Cartão ou dinheiro?",
+      "pronunciation_easy": "kar-TOWNG oh jee-NYAY-roo"
+    },
+    "have_booking": {
+      "target": "Tem reserva?",
+      "pronunciation_easy": "tayng heh-ZEHR-vah"
+    },
+    "this_way": {
+      "target": "Por aqui.",
+      "pronunciation_easy": "pohr ah-KEE"
+    },
+    "next_stop": {
+      "target": "Próxima parada.",
+      "pronunciation_easy": "PROH-see-mah pah-RAH-dah"
+    },
+    "its_closed": {
+      "target": "Está fechado.",
+      "pronunciation_easy": "ehs-TAH feh-SHAH-doo"
+    },
+    "what_size": {
+      "target": "Qual tamanho?",
+      "pronunciation_easy": "kwow tah-MAH-nyoo"
+    },
+    "how_would_you_like_it": {
+      "target": "Como você quer o corte?",
+      "pronunciation_easy": "KOH-moo voh-SAY kehr oo KOR-chee"
+    },
+    "id_love_to": {
+      "target": "Adoraria.",
+      "pronunciation_easy": "ah-doh-rah-REE-ah"
+    },
+    "maybe_another_time": {
+      "target": "Talvez outra hora.",
+      "pronunciation_easy": "tahl-VEHZ OH-trah OH-rah"
+    },
+    "sorry_i_cant": {
+      "target": "Desculpa, não posso.",
+      "pronunciation_easy": "dehs-KOOL-pah, nowng POH-soo"
+    },
+    "seeing_someone": {
+      "target": "Estou namorando.",
+      "pronunciation_easy": "ehs-TOH nah-moh-RAN-doo",
+      "qa": "'Estou namorando' means I'm in a relationship; native check."
+    },
+    "here_for_a_week": {
+      "target": "Vou ficar uma semana.",
+      "pronunciation_easy": "voh fee-KAR OO-mah seh-MAH-nah"
+    },
+    "how_long_staying": {
+      "target": "Quanto tempo você vai ficar?",
+      "pronunciation_easy": "KWAN-too TEM-poo voh-SAY vy fee-KAR"
+    },
+    "like_it_here": {
+      "target": "Está gostando daqui?",
+      "pronunciation_easy": "ehs-TAH gohs-TAN-doo dah-KEE"
+    },
+    "what_happened": {
+      "target": "O que aconteceu?",
+      "pronunciation_easy": "oo kee ah-kohn-teh-SEH-oo"
+    },
+    "where_hurt": {
+      "target": "Onde dói?",
+      "pronunciation_easy": "OHN-jee DOY"
+    },
+    "wait_here": {
+      "target": "Espere aqui.",
+      "pronunciation_easy": "ehs-PEH-ree ah-KEE"
+    },
+    "passport_please": {
+      "target": "Passaporte, por favor.",
+      "pronunciation_easy": "pah-sah-POHR-chee, pohr fah-VOHR"
+    },
+    "boarding_started": {
+      "target": "O embarque já começou.",
+      "pronunciation_easy": "oo ayn-BAR-kee zhah koh-meh-SOH"
+    },
+    "gate_changed": {
+      "target": "Seu portão mudou.",
+      "pronunciation_easy": "SEH-oo pohr-TOWNG moo-DOH"
+    },
+    "sold_out": {
+      "target": "Está esgotado.",
+      "pronunciation_easy": "ehs-TAH ehz-goh-TAH-doo"
+    },
+    "follow_me": {
+      "target": "Venha comigo.",
+      "pronunciation_easy": "VEH-nyah koh-MEE-goo"
+    },
+    "what_can_i_get": {
+      "target": "O que vai ser?",
+      "pronunciation_easy": "oo kee vy SEHR"
+    },
+    "last_call": {
+      "target": "Última rodada.",
+      "pronunciation_easy": "OOL-chee-mah hoh-DAH-dah"
+    },
+    "thats_altogether": {
+      "target": "Dá vinte no total.",
+      "pronunciation_easy": "dah VEEN-chee noo toh-TOW"
+    },
+    "starts_at": {
+      "target": "Começa às dez.",
+      "pronunciation_easy": "koh-MEH-sah ahs DEHZ"
+    },
+    "l2_next_station": {
+      "target": "Sim, na próxima estação.",
+      "pronunciation_easy": "seeng, nah PROH-see-mah ehs-tah-SOWNG"
+    },
+    "l2_only_machine": {
+      "target": "Só na máquina.",
+      "pronunciation_easy": "soh nah MAH-kee-nah"
+    },
+    "l2_one_at_midnight": {
+      "target": "Não, tem um à meia-noite.",
+      "pronunciation_easy": "nowng, tayng oong ah may-ah-NOY-chee"
+    },
+    "l2_fixed_price": {
+      "target": "É preço fixo.",
+      "pronunciation_easy": "eh PREH-soo FEEK-soo"
+    },
+    "l2_are_you_safe": {
+      "target": "Você está em um lugar seguro?",
+      "pronunciation_easy": "voh-SAY ehs-TAH ayng oong loo-GAR seh-GOO-roo"
+    },
+    "l2_when_start": {
+      "target": "Quando começou?",
+      "pronunciation_easy": "KWAN-doo koh-meh-SOH"
+    },
+    "l2_where_last": {
+      "target": "Onde você viu pela última vez?",
+      "pronunciation_easy": "OHN-jee voh-SAY VEE-oo PEH-lah OOL-chee-mah VEHZ"
+    },
+    "l2_any_allergies": {
+      "target": "Você tem alguma alergia?",
+      "pronunciation_easy": "voh-SAY tayng ow-GOO-mah ah-lehr-ZHEE-ah"
+    },
+    "l2_have_insurance": {
+      "target": "Você tem seguro?",
+      "pronunciation_easy": "voh-SAY tayng seh-GOO-roo"
+    },
+    "l2_see_passport": {
+      "target": "Posso ver seu passaporte?",
+      "pronunciation_easy": "POH-soo vehr SEH-oo pah-sah-POHR-chee"
+    },
+    "l2_room_not_ready": {
+      "target": "Seu quarto ainda não está pronto.",
+      "pronunciation_easy": "SEH-oo KWAR-too ah-EEN-dah nowng ehs-TAH PROHN-too"
+    },
+    "l2_can_move_you": {
+      "target": "Podemos trocar você de quarto.",
+      "pronunciation_easy": "poh-DEH-mohs troh-KAR voh-SAY jee KWAR-too"
+    },
+    "l2_extra_fee": {
+      "target": "Tem uma taxa adicional.",
+      "pronunciation_easy": "tayng OO-mah TAH-shah ah-jee-see-oh-NOW"
+    },
+    "l2_left_at_light": {
+      "target": "Vire à esquerda no semáforo.",
+      "pronunciation_easy": "VEE-ree ah ehs-KEHR-dah noo seh-MAH-foh-roo"
+    },
+    "l2_ten_minutes": {
+      "target": "Fica a uns dez minutos.",
+      "pronunciation_easy": "FEE-kah ah oons DEHZ mee-NOO-toos"
+    },
+    "l2_exit_three": {
+      "target": "Use a saída três.",
+      "pronunciation_easy": "OO-zee ah sah-EE-dah TRAYS"
+    },
+    "l2_hot_or_iced": {
+      "target": "Quente ou gelado?",
+      "pronunciation_easy": "KEN-chee oh zheh-LAH-doo"
+    },
+    "l2_only_inside": {
+      "target": "Agora só lá dentro.",
+      "pronunciation_easy": "ah-GOH-rah soh lah DEN-troo"
+    },
+    "l2_let_me_check": {
+      "target": "Vou verificar.",
+      "pronunciation_easy": "voh veh-ree-fee-KAR"
+    },
+    "l2_this_better": {
+      "target": "Este é de melhor qualidade.",
+      "pronunciation_easy": "EHS-chee eh jee meh-LYOHR kwah-lee-DAH-jee"
+    },
+    "l2_within_days": {
+      "target": "Só em até catorze dias.",
+      "pronunciation_easy": "soh ayng ah-TEH kah-TOHR-zee DEE-ahs"
+    },
+    "l2_how_short_sides": {
+      "target": "Quanto quer tirar dos lados?",
+      "pronunciation_easy": "KWAN-too kehr chee-RAR dohs LAH-doos"
+    },
+    "l2_trim_mustache": {
+      "target": "Aparo o bigode?",
+      "pronunciation_easy": "ah-PAH-roo oo bee-GOH-jee"
+    },
+    "l2_exactly_like": {
+      "target": "Exatamente assim?",
+      "pronunciation_easy": "ee-zah-tah-MEN-chee ah-SEENG"
+    },
+    "l2_fully_booked": {
+      "target": "Hoje estamos lotados.",
+      "pronunciation_easy": "OH-zhee ehs-TAH-mohs loh-TAH-doos",
+      "qa": "'Lotados' = full."
+    },
+    "l2_here_for_work": {
+      "target": "Estou aqui a trabalho.",
+      "pronunciation_easy": "ehs-TOH ah-KEE ah trah-BAH-lyoo"
+    },
+    "l2_food_people": {
+      "target": "A comida e as pessoas.",
+      "pronunciation_easy": "ah koh-MEE-dah ee ahs peh-SOH-ahs"
+    },
+    "l2_go_hiking": {
+      "target": "Costumo fazer trilhas.",
+      "pronunciation_easy": "koos-TOO-moo fah-ZEHR TREE-lyahs"
+    },
+    "l2_maybe_what_time": {
+      "target": "Talvez. Que horas?",
+      "pronunciation_easy": "tahl-VEHZ. kee OH-rahs"
+    },
+    "l2_busy_weekend": {
+      "target": "Estou ocupado neste fim de semana.",
+      "pronunciation_easy": "ehs-TOH oh-koo-PAH-doo NEHS-chee feeng jee seh-MAH-nah"
+    },
+    "l2_heres_number": {
+      "target": "Claro, esse é meu número.",
+      "pronunciation_easy": "KLAH-roo, EH-see eh MEH-oo NOO-meh-roo"
+    },
+    "l2_sorry_understand": {
+      "target": "Ah, desculpa. Entendo.",
+      "pronunciation_easy": "ah, dehs-KOOL-pah. en-TEN-doo"
+    },
+    "l2_over_weight": {
+      "target": "Passou do limite de peso.",
+      "pronunciation_easy": "pah-SOH doo lee-MEE-chee jee PEH-zoo"
+    },
+    "l2_boarding_closes": {
+      "target": "O embarque fecha em vinte minutos.",
+      "pronunciation_easy": "oo ayn-BAR-kee FEH-shah ayng VEEN-chee mee-NOO-toos"
+    },
+    "l2_deliver_tomorrow": {
+      "target": "Podemos entregar amanhã.",
+      "pronunciation_easy": "poh-DEH-mohs en-treh-GAR ah-mah-NYAH"
+    },
+    "l2_flying_home": {
+      "target": "Quando você volta para casa?",
+      "pronunciation_easy": "KWAN-doo voh-SAY VOHL-tah PAH-rah KAH-zah"
+    },
+    "l2_sold_out_today": {
+      "target": "Os ingressos de hoje esgotaram.",
+      "pronunciation_easy": "oos een-GREH-soos jee OH-zhee ehz-goh-TAH-rowng"
+    },
+    "l2_at_entrance": {
+      "target": "Sim, na entrada.",
+      "pronunciation_easy": "seeng, nah en-TRAH-dah"
+    },
+    "l2_stairs_only": {
+      "target": "O andar de cima só tem escada.",
+      "pronunciation_easy": "oo an-DAR jee SEE-mah soh tayng ehs-KAH-dah"
+    },
+    "l2_house_cocktail": {
+      "target": "Experimente o drinque da casa.",
+      "pronunciation_easy": "ehs-peh-ree-MEN-chee oo DREEN-kee dah KAH-zah"
+    },
+    "l2_band_at_nine": {
+      "target": "A banda começa às nove.",
+      "pronunciation_easy": "ah BAN-dah koh-MEH-sah ahs NOH-vee"
+    },
+    "l2_ten_minutes_here": {
+      "target": "Chega aí em dez minutos.",
+      "pronunciation_easy": "SHEH-gah ah-EE ayng DEHZ mee-NOO-toos"
+    },
+    "l2_tax_extra": {
+      "target": "O imposto é à parte.",
+      "pronunciation_easy": "oo eem-POHS-too eh ah PAR-chee"
+    },
+    "l2_seven_evening": {
+      "target": "Começa às sete da noite.",
+      "pronunciation_easy": "koh-MEH-sah ahs SEH-chee dah NOY-chee"
+    },
+    "l2_yes_per_person": {
+      "target": "Sim, por pessoa.",
+      "pronunciation_easy": "seeng, pohr peh-SOH-ah"
+    },
+    "l2_no_change": {
+      "target": "Desculpa, não tenho troco.",
+      "pronunciation_easy": "dehs-KOOL-pah, nowng TAY-nyoo TROH-koo"
     }
   }
 }

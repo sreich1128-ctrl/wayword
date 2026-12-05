@@ -1,0 +1,460 @@
+know_a_little | Sei um pouco. | say oong POH-koo
+how_say | Como se diz ___? | KOH-moo see JEEZ
+learning_language | Estou aprendendo português. | ehs-TOH ah-pren-DEN-doo pohr-too-GAYS
+learning_by_trying | Estou aprendendo tentando falar. | ehs-TOH ah-pren-DEN-doo ten-TAN-doo fah-LAR
+where_is | Onde fica ___? | OHN-jee FEE-kah
+nearest | Onde fica o/a ___ mais próximo/a? | OHN-jee FEE-kah oo/ah ___ mys PROH-see-moo/mah
+how_get | Como faço para chegar a ___? | KOH-moo FAH-soo PAH-rah sheh-GAR ah
+is_far | É longe? | eh LOHN-zhee
+help_me | Pode me ajudar? | POH-jee mee ah-zhoo-DAR
+coffee | Um café, por favor. | oong kah-FEH, pohr fah-VOHR
+how_much | Quanto custa isso? | KWAN-too KOOS-tah EE-soo
+your_name | Como você se chama? | KOH-moo voh-SAY see SHAH-mah
+where_from | De onde você é? | jee OHN-jee voh-SAY eh
+live_here | Você mora aqui? | voh-SAY MOH-rah ah-KEE
+what_do_you_do | O que você faz? | oo kee voh-SAY FAHZ
+been_america | Você já esteve nos Estados Unidos? | voh-SAY zhah ehs-TEH-vee nohs ehs-TAH-doos oo-NEE-doos
+im_visiting | Estou só visitando. | ehs-TOH soh vee-zee-TAN-doo
+im_new_here | Sou novo aqui. | soh NOH-voo ah-KEE
+love_languages | Adoro aprender idiomas. | ah-DOH-roo ah-pren-DEHR ee-jee-OH-mahs
+really | É mesmo? | eh MEHZ-moo
+interesting | Que interessante. | kee een-teh-heh-SAN-chee
+me_too | Eu também. | EH-oo tahm-BAYNG
+and_you | E você? | ee voh-SAY
+nice_meeting | Prazer em conhecer você. | prah-ZEHR ayng koh-nyeh-SEHR voh-SAY
+youre_funny | Você é engraçado. | voh-SAY eh en-grah-SAH-doo
+like_talking | Gosto de conversar com você. | GOHS-too jee kohn-vehr-SAR kohng voh-SAY
+instagram | Posso pegar seu Instagram? | POH-soo peh-GAR SEH-oo eens-tah-GRAHM
+very_helpful | Você é muito prestativo. | voh-SAY eh MWEEN-too prehs-tah-CHEE-voo
+thanks_help | Obrigado pela ajuda. | oh-bree-GAH-doo PEH-lah ah-ZHOO-dah
+to_go | Para viagem, por favor. | PAH-rah vee-AH-zhayng, pohr fah-VOHR
+for_here | Para comer aqui, por favor. | PAH-rah koh-MEHR ah-KEE, pohr fah-VOHR
+another_one | Mais um, por favor. | mys oong, pohr fah-VOHR
+ticket_to | Uma passagem para ___, por favor. | OO-mah pah-SAH-zhayng PAH-rah, pohr fah-VOHR
+does_this_go_to | Isso vai para ___? | EE-soo vy PAH-rah
+take_me_to | Me leve a ___, por favor. | mee LEH-vee ah, pohr fah-VOHR
+stop_here | Pare aqui, por favor. | PAH-ree ah-KEE, pohr fah-VOHR
+next_departure | Quando sai o próximo? | KWAN-doo SY oo PROH-see-moo
+which_platform | Qual é a plataforma? | kwow eh ah plah-tah-FOHR-mah
+how_long_trip | Quanto tempo leva? | KWAN-too TEM-poo LEH-vah
+one_way_or_return | Só ida ou ida e volta? | soh EE-dah oh EE-dah ee VOHL-tah
+left | À esquerda. | ah ehs-KEHR-dah
+right | À direita. | ah jee-RAY-tah
+straight_ahead | Siga em frente. | SEE-gah ayng FREN-chee
+im_lost | Estou perdido. | ehs-TOH pehr-JEE-doo
+show_on_map | Pode me mostrar no mapa? | POH-jee mee mohs-TRAR noo MAH-pah
+near_here | É perto daqui? | eh PEHR-too dah-KEE
+have_reservation | Tenho uma reserva. | TAY-nyoo OO-mah heh-ZEHR-vah
+under_name | No nome de ___. | noo NOH-mee jee
+wifi_password | Qual é a senha do Wi-Fi? | kwow eh ah SEH-nyah doo WY-fy
+checkout_time | Que horas é o check-out? | kee OH-rahs eh oo shek-OWT
+leave_bags | Posso deixar minhas malas aqui? | POH-soo day-SHAR MEE-nyahs MAH-lahs ah-KEE
+doesnt_work | ___ não funciona. | nowng foon-see-OH-nah
+another_towel | Pode me dar outra toalha? | POH-jee mee dar OH-trah too-AH-lyah
+just_looking | Só estou olhando. | soh ehs-TOH oh-LYAN-doo
+ill_take_it | Vou levar. | voh leh-VAR
+too_expensive | Está muito caro. | ehs-TAH MWEEN-too KAH-roo
+try_it_on | Posso provar? | POH-soo proh-VAR
+another_size | Tem em outro tamanho? | tayng ayng OH-troo tah-MAH-nyoo
+bag_please | Uma sacola, por favor. | OO-mah sah-KOH-lah, pohr fah-VOHR
+haircut | Queria cortar o cabelo, por favor. | keh-REE-ah kor-TAR oo kah-BEH-loo, pohr fah-VOHR
+just_trim | Só aparar as pontas. | soh ah-pah-RAR ahs POHN-tahs
+not_too_short | Não muito curto. | nowng MWEEN-too KOOR-too
+shorter_sides | Mais curto dos lados. | mys KOOR-too dohs LAH-doos
+like_this | Assim. | ah-SEENG
+beard_trim | Aparar a barba, por favor. | ah-pah-RAR ah BAR-bah, pohr fah-VOHR
+help_shout | Socorro! | soh-KOH-hoo
+call_police | Chame a polícia! | SHAH-mee ah poh-LEE-see-ah
+need_doctor | Preciso de um médico. | preh-SEE-zoo jee oong MEH-jee-koo
+where_pharmacy | Onde fica a farmácia? | OHN-jee FEE-kah ah far-MAH-see-ah
+its_emergency | É uma emergência. | eh OO-mah ee-mer-ZHEN-see-ah
+lost_my | Perdi ___. | pehr-JEE
+not_well | Não estou me sentindo bem. | nowng ehs-TOH mee sen-CHEEN-doo bayng
+call_someone | Preciso ligar para alguém. | preh-SEE-zoo lee-GAR PAH-rah ow-GAYNG
+how_much_is | Quanto custa ___? | KWAN-too KOOS-tah
+is_there_nearby | Tem ___ aqui perto? | tayng ... ah-KEE PEHR-too
+can_i_here | Posso ___ aqui? | POH-soo ... ah-KEE
+looking_for | Estou procurando ___. | ehs-TOH proh-koo-RAN-doo
+where_can_i | Onde posso ___? | OHN-jee POH-soo
+look_beautiful | Você está linda. | voh-SAY ehs-TAH LEEN-dah
+love_outfit | Adorei sua roupa. | ah-doh-RAY SOO-ah HOH-pah
+beautiful_smile | Você tem um sorriso lindo. | voh-SAY tayng oong soh-HEE-zoo LEEN-doo
+like_style | Gosto do seu estilo. | GOHS-too doo SEH-oo ehs-CHEE-loo
+get_coffee | Quer tomar um café? | kehr toh-MAR oong kah-FEH
+buy_drink | Posso te oferecer uma bebida? | POH-soo chee oh-feh-reh-SEHR OO-mah beh-BEE-dah
+see_again | Queria te ver de novo. | keh-REE-ah chee VEHR jee NOH-voo
+free_tomorrow | Você está livre amanhã? | voh-SAY ehs-TAH LEE-vree ah-mah-NYAH
+your_number | Pode me passar seu número? | POH-jee mee pah-SAR SEH-oo NOO-meh-roo
+with_friends | Você está aqui com amigos? | voh-SAY ehs-TAH ah-KEE kohng ah-MEE-goos
+great_time | Me diverti muito. | mee jee-vehr-CHEE MWEEN-too
+not_interested | Obrigado, mas não tenho interesse. | oh-bree-GAH-doo, mys nowng TAY-nyoo een-teh-REH-see
+leave_me_alone | Me deixe em paz, por favor. | mee DAY-shee ayng PAHZ, pohr fah-VOHR
+my_name_is | Meu nome é ___. | MEH-oo NOH-mee eh
+im_from | Sou de ___. | soh jee
+how_long_here | Quanto tempo você vai ficar aqui? | KWAN-too TEM-poo voh-SAY vy fee-KAR ah-KEE
+cheers | Saúde! | sah-OO-jee
+need_ambulance | Preciso de uma ambulância. | preh-SEE-zoo jee OO-mah am-boo-LAN-see-ah
+hurts_here | Dói aqui. | DOY ah-KEE
+been_robbed | Fui roubado. | fwee hoh-BAH-doo
+medicine_for | Preciso de um remédio para ___. | preh-SEE-zoo jee oong heh-MEH-jee-oo PAH-rah
+trouble_breathing | Estou com dificuldade para respirar. | ehs-TOH kohng jee-fee-kool-DAH-jee PAH-rah hehs-pee-RAR
+luggage_missing | Minha bagagem não chegou. | MEE-nyah bah-GAH-zhayng nowng sheh-GOH
+flight_delayed | Meu voo está atrasado? | MEH-oo VOH-oo ehs-TAH ah-trah-ZAH-doo
+connecting_flight | Tenho um voo de conexão. | TAY-nyoo oong VOH-oo jee koh-nek-SOWNG
+tickets_please | ___ ingressos, por favor. | een-GREH-soos, pohr fah-VOHR
+what_time_open | A que horas abre? | ah kee OH-rahs AH-bree
+what_time_close | A que horas fecha? | ah kee OH-rahs FEH-shah
+tour_english | Tem visita guiada em inglês? | tayng vee-ZEE-tah gee-AH-dah ayng een-GLAYS
+on_tap | Que chopes vocês têm? | kee SHOH-pees voh-SEHS tayng
+non_alcoholic | Algo sem álcool, por favor. | AHL-goo sayng AHL-kohl, pohr fah-VOHR
+what_time_is_it | Que horas são? | kee OH-rahs SOWNG
+l2_change_trains | Preciso fazer baldeação? | preh-SEE-zoo fah-ZEHR bahl-jee-ah-SOWNG
+l2_platform_change | Em qual plataforma eu faço baldeação? | ayng kwow plah-tah-FOHR-mah EH-oo FAH-soo bahl-jee-ah-SOWNG
+l2_ticket_on_board | Posso comprar a passagem no ônibus? | POH-soo kohm-PRAR ah pah-SAH-zhayng noo OH-nee-boos
+l2_ticket_machine | Onde fica a máquina de passagens? | OHN-jee FEE-kah ah MAH-kee-nah jee pah-SAH-zhayns
+l2_last_bus | Esse é o último ônibus? | EH-see eh oo OOL-chee-moo OH-nee-boos
+l2_miss_it | E se eu perder? | ee see EH-oo pehr-DEHR
+l2_use_meter | Pode ligar o taxímetro? | POH-jee lee-GAR oo tak-SEE-meh-troo
+l2_how_much_to | Quanto fica até ___? | KWAN-too FEE-kah ah-TEH
+l2_im_near | Estou perto de ___. | ehs-TOH PEHR-too jee
+l2_send_ambulance | Pode mandar uma ambulância para cá? | POH-jee man-DAR OO-mah am-boo-LAN-see-ah PAH-rah KAH
+l2_share_location | Posso compartilhar minha localização. | POH-soo kohm-par-chee-LAR MEE-nyah loh-kah-lee-zah-SOWNG
+l2_getting_worse | Está piorando. | ehs-TAH pee-oh-RAN-doo
+l2_started_ago | Começou há ___. | koh-meh-SOH AH
+l2_urgent_help | Preciso de atendimento médico urgente. | preh-SEE-zoo jee ah-ten-jee-MEN-too MEH-jee-koo oor-ZHEN-chee
+l2_passport_stolen | Roubaram meu passaporte. | hoh-BAH-rowng MEH-oo pah-sah-POHR-chee
+l2_file_report | Onde posso registrar um boletim de ocorrência? | OHN-jee POH-soo heh-zhees-TRAR oong boh-leh-TEENG jee oh-koh-HEN-see-ah
+l2_dont_know_when | Não sei exatamente quando. | nowng say ee-zah-tah-MEN-chee KWAN-doo
+l2_how_often | De quanto em quanto tempo devo tomar? | jee KWAN-too ayng KWAN-too TEM-poo DEH-voo toh-MAR
+l2_speak_pharmacist | Preciso falar com um farmacêutico. | preh-SEE-zoo fah-LAR kohng oong far-mah-SEH-oo-chee-koo
+l2_booking_nights | Minha reserva é para ___ noites. | MEE-nyah heh-ZEHR-vah eh PAH-rah ... NOY-cheez
+l2_breakfast_time | Que horas é o café da manhã? | kee OH-rahs eh oo kah-FEH dah mah-NYAH
+l2_early_checkin | Dá para fazer o check-in mais cedo? | dah PAH-rah fah-ZEHR oo shek-EEN mys SEH-doo
+l2_when_ready | Quando fica pronto? | KWAN-doo FEE-kah PROHN-too
+l2_room_noisy | Meu quarto está muito barulhento. | MEH-oo KWAR-too ehs-TAH MWEEN-too bah-roo-LYEN-too
+l2_quieter_room | Tem um quarto mais silencioso? | tayng oong KWAR-too mys see-len-see-OH-zoo
+l2_speak_manager | Posso falar com o gerente? | POH-soo fah-LAR kohng oo zheh-REN-chee
+l2_late_checkout | Posso fazer o check-out mais tarde? | POH-soo fah-ZEHR oo shek-OWT mys TAR-jee
+l2_how_much_extra | Quanto é a mais? | KWAN-too eh ah MYS
+l2_right_way | Estou indo na direção certa? | ehs-TOH EEN-doo nah jee-reh-SOWNG SEHR-tah
+l2_after_intersection | Depois do cruzamento? | jee-POYS doo kroo-zah-MEN-too
+l2_walk_there | Dá para ir a pé daqui? | dah PAH-rah EER ah PEH dah-KEE
+l2_quicker_way | Tem um caminho mais rápido? | tayng oong kah-MEE-nyoo mys HAH-pee-doo
+l2_which_exit | Qual saída devo usar? | kwow sah-EE-dah DEH-voo oo-ZAR
+l2_is_elevator | Tem elevador? | tayng eh-leh-vah-DOHR
+l2_oat_milk | Pode ser com leite de aveia? | POH-jee sehr kohng LAY-chee jee ah-VAY-ah
+l2_iced_please | Gelado, por favor. | zheh-LAH-doo, pohr fah-VOHR
+l2_sit_outside | Posso sentar lá fora? | POH-soo sen-TAR lah FOH-rah
+l2_how_long_wait | Quanto tempo de espera? | KWAN-too TEM-poo jee ehs-PEH-rah
+l2_to_go_instead | Então vai ser para viagem. | en-TOWNG vy sehr PAH-rah vee-AH-zhayng
+l2_come_in | Tem isso em ___? | tayng EE-soo ayng
+l2_larger_size | Posso provar um tamanho maior? | POH-soo proh-VAR oong tah-MAH-nyoo mah-ee-OHR
+l2_doesnt_fit | Esse não serviu. | EH-see nowng sehr-VEE-oo
+l2_difference | Qual é a diferença entre esses? | kwow eh ah jee-feh-REN-sah EN-tree EH-sees
+l2_which_recommend | Qual você recomenda? | kwow voh-SAY heh-koh-MEN-dah
+l2_cheaper_option | Pode me mostrar um mais barato? | POH-jee mee mohs-TRAR oong mys bah-RAH-too
+l2_return_this | Posso devolver isso? | POH-soo deh-vohl-VEHR EE-soo
+l2_need_receipt | Preciso da nota fiscal? | preh-SEE-zoo dah NOH-tah fees-KOW
+l2_exchange_instead | Posso trocar em vez disso? | POH-soo troh-KAR ayng VEHZ JEE-soo
+l2_keep_top | Mantenha o comprimento em cima, por favor. | man-TAY-nyah oo kohm-pree-MEN-too ayng SEE-mah, pohr fah-VOHR
+l2_little_shorter | Um pouco mais curto. | oong POH-koo mys KOOR-too
+l2_shape_beard | Só dar uma ajeitada na barba, por favor. | soh dar OO-mah ah-zhay-TAH-dah nah BAR-bah, pohr fah-VOHR
+l2_mustache_longer | Deixe o bigode mais comprido. | DAY-shee oo bee-GOH-jee mys kohm-PREE-doo
+l2_short_enough | Está bom assim, obrigado. | ehs-TAH bohng ah-SEENG, oh-bree-GAH-doo
+l2_match_photo | Consegue fazer como nesta foto? | kohn-SEH-gee fah-ZEHR KOH-moo NEHS-tah FOH-too
+l2_more_length_here | Um pouco mais de comprimento aqui. | oong POH-koo mys jee kohm-pree-MEN-too ah-KEE
+l2_walk_ins | Atendem sem hora marcada? | ah-TEN-dayng sayng OH-rah mar-KAH-dah
+l2_opening_later | Tem horário mais tarde? | tayng oh-RAH-ree-oo mys TAR-jee
+l2_what_brings | O que traz você aqui? | oo kee trys voh-SAY ah-KEE
+l2_like_most | Do que você mais gosta nesta cidade? | doo kee voh-SAY mys GOHS-tah NEHS-tah see-DAH-jee
+l2_favorite_places | Tem lugares favoritos? | tayng loo-GAH-reez fah-voh-REE-toos
+l2_weekends | O que você faz nos fins de semana? | oo kee voh-SAY fahz nohs feens jee seh-MAH-nah
+l2_like_too | Você também gosta de ___? | voh-SAY tahm-BAYNG GOHS-tah jee
+l2_join_us | Quer se juntar a nós? | kehr see zhoon-TAR ah NOHS
+l2_meeting_at | Vamos nos encontrar ___. | VAH-mohs nohz en-kohn-TRAR
+l2_no_worries | Sem problema se você estiver ocupado. | sayng proh-BLEH-mah see voh-SAY ehs-chee-VEHR oh-koo-PAH-doo
+l2_do_something | Quer fazer alguma coisa neste fim de semana? | kehr fah-ZEHR ow-GOO-mah KOY-zah NEHS-chee feeng jee seh-MAH-nah
+l2_next_week | E na semana que vem? | ee nah seh-MAH-nah kee VAYNG
+l2_another_time | Sem problema, fica para outra hora. | sayng proh-BLEH-mah, FEE-kah PAH-rah OH-trah OH-rah
+l2_message_tomorrow | Posso te mandar mensagem amanhã? | POH-soo chee man-DAR men-SAH-zhayng ah-mah-NYAH
+l2_best_way_reach | Qual é a melhor forma de falar com você? | kwow eh ah meh-LYOHR FOHR-mah jee fah-LAR kohng voh-SAY
+l2_only_if_comfortable | Só se você se sentir à vontade. | soh see voh-SAY see sen-CHEER ah vohn-TAH-jee
+l2_stay_with_friends | Prefiro ficar com meus amigos. | preh-FEE-roo fee-KAR kohng MEH-oos ah-MEE-goos
+l2_thanks_understanding | Obrigado por entender. | oh-bree-GAH-doo pohr en-ten-DEHR
+l2_give_space | Me dê um pouco de espaço, por favor. | mee DEH oong POH-koo jee ehs-PAH-soo, pohr fah-VOHR
+l2_check_bag | Posso despachar esta mala? | POH-soo dehs-pah-SHAR EHS-tah MAH-lah
+l2_rearrange | Posso reorganizar minha bagagem? | POH-soo hee-or-gah-nee-ZAR MEE-nyah bah-GAH-zhayng
+l2_make_connection | Vou conseguir pegar a conexão? | voh kohn-seh-GEER peh-GAR ah koh-nek-SOWNG
+l2_security_again | Preciso passar pela segurança de novo? | preh-SEE-zoo pah-SAR PEH-lah seh-goo-RAN-sah jee NOH-voo
+l2_rebook | Quem pode me ajudar a remarcar? | kayng POH-jee mee ah-zhoo-DAR ah heh-mar-KAR
+l2_track_bag | Como posso rastrear minha mala? | KOH-moo POH-soo hah-stree-AR MEE-nyah MAH-lah
+l2_hotel_address | Precisa do endereço do meu hotel? | preh-SEE-zah doo en-deh-REH-soo doo MEH-oo oh-TEL
+l2_reference_number | Pode me dar um número de protocolo? | POH-jee mee dar oong NOO-meh-roo jee proh-toh-KOH-loo
+l2_here_tourism | Estou aqui a passeio. | ehs-TOH ah-KEE ah pah-SAY-oo
+l2_leaving_on | Vou embora ___. | voh ayn-BOH-rah
+l2_return_ticket | Posso mostrar minha passagem de volta. | POH-soo mohs-TRAR MEE-nyah pah-SAH-zhayng jee VOHL-tah
+l2_book_ahead | Preciso reservar com antecedência? | preh-SEE-zoo heh-zehr-VAR kohng an-teh-seh-DEN-see-ah
+l2_another_time_slot | Tem outro horário disponível? | tayng OH-troo oh-RAH-ree-oo jees-poh-NEE-vel
+l2_book_tomorrow | Posso reservar para amanhã? | POH-soo heh-zehr-VAR PAH-rah ah-mah-NYAH
+l2_audio_guide | Tem audioguia em inglês? | tayng ow-jee-oh-GEE-ah ayng een-GLAYS
+l2_accessible | É acessível para cadeirantes? | eh ah-seh-SEE-vel PAH-rah kah-day-RAN-chees
+l2_step_free | Tem um acesso sem degraus? | tayng oong ah-SEH-soo sayng deh-GROWS
+l2_local_specialty | Qual é a especialidade da casa? | kwow eh ah ehs-peh-see-ah-lee-DAH-jee dah KAH-zah
+l2_how_strong | É muito forte? | eh MWEEN-too FOHR-chee
+l2_something_lighter | Prefiro algo mais leve. | preh-FEE-roo AHL-goo mys LEH-vee
+l2_live_music | Tem música ao vivo hoje à noite? | tayng MOO-zee-kah OW VEE-voo OH-zhee ah NOY-chee
+l2_entry_fee | Cobra entrada? | KOH-brah en-TRAH-dah
+l2_call_taxi | Pode chamar um táxi para mim? | POH-jee shah-MAR oong TAK-see PAH-rah meeng
+l2_where_wait | Onde devo esperar? | OHN-jee DEH-voo ehs-peh-RAR
+l2_safe_way_home | Preciso de um jeito seguro de voltar para casa. | preh-SEE-zoo jee oong ZHAY-too seh-GOO-roo jee vohl-TAR PAH-rah KAH-zah
+l2_total_price | Esse é o preço total? | EH-see eh oo PREH-soo toh-TOW
+l2_including_tax | Quanto fica com os impostos? | KWAN-too FEE-kah kohng oos eem-POHS-toos
+l2_morning_evening | De manhã ou à noite? | jee mah-NYAH oh ah NOY-chee
+l2_how_early | Com quanta antecedência devo chegar? | kohng KWAN-tah an-teh-seh-DEN-see-ah DEH-voo sheh-GAR
+l2_per_person | Esse preço é por pessoa? | EH-see PREH-soo eh pohr peh-SOH-ah
+l2_only_need_tickets | Só preciso de ___ ingressos. | soh preh-SEE-zoo jee ... een-GREH-soos
+l2_change_for | Tem troco para isso? | tayng TROH-koo PAH-rah EE-soo
+l2_pay_card_then | Então pago no cartão. | en-TOWNG PAH-goo noo kar-TOWNG
+r:card_or_cash | Cartão ou dinheiro? | kar-TOWNG oh jee-NYAY-roo
+r:have_booking | Tem reserva? | tayng heh-ZEHR-vah
+r:this_way | Por aqui. | pohr ah-KEE
+r:next_stop | Próxima parada. | PROH-see-mah pah-RAH-dah
+r:its_closed | Está fechado. | ehs-TAH feh-SHAH-doo
+r:what_size | Qual tamanho? | kwow tah-MAH-nyoo
+r:how_would_you_like_it | Como você quer o corte? | KOH-moo voh-SAY kehr oo KOR-chee
+r:id_love_to | Adoraria. | ah-doh-rah-REE-ah
+r:maybe_another_time | Talvez outra hora. | tahl-VEHZ OH-trah OH-rah
+r:sorry_i_cant | Desculpa, não posso. | dehs-KOOL-pah, nowng POH-soo
+r:seeing_someone | Estou namorando. | ehs-TOH nah-moh-RAN-doo
+r:here_for_a_week | Vou ficar uma semana. | voh fee-KAR OO-mah seh-MAH-nah
+r:how_long_staying | Quanto tempo você vai ficar? | KWAN-too TEM-poo voh-SAY vy fee-KAR
+r:like_it_here | Está gostando daqui? | ehs-TAH gohs-TAN-doo dah-KEE
+r:what_happened | O que aconteceu? | oo kee ah-kohn-teh-SEH-oo
+r:where_hurt | Onde dói? | OHN-jee DOY
+r:wait_here | Espere aqui. | ehs-PEH-ree ah-KEE
+r:passport_please | Passaporte, por favor. | pah-sah-POHR-chee, pohr fah-VOHR
+r:boarding_started | O embarque já começou. | oo ayn-BAR-kee zhah koh-meh-SOH
+r:gate_changed | Seu portão mudou. | SEH-oo pohr-TOWNG moo-DOH
+r:sold_out | Está esgotado. | ehs-TAH ehz-goh-TAH-doo
+r:follow_me | Venha comigo. | VEH-nyah koh-MEE-goo
+r:what_can_i_get | O que vai ser? | oo kee vy SEHR
+r:last_call | Última rodada. | OOL-chee-mah hoh-DAH-dah
+r:thats_altogether | Dá vinte no total. | dah VEEN-chee noo toh-TOW
+r:starts_at | Começa às dez. | koh-MEH-sah ahs DEHZ
+r:l2_next_station | Sim, na próxima estação. | seeng, nah PROH-see-mah ehs-tah-SOWNG
+r:l2_only_machine | Só na máquina. | soh nah MAH-kee-nah
+r:l2_one_at_midnight | Não, tem um à meia-noite. | nowng, tayng oong ah may-ah-NOY-chee
+r:l2_fixed_price | É preço fixo. | eh PREH-soo FEEK-soo
+r:l2_are_you_safe | Você está em um lugar seguro? | voh-SAY ehs-TAH ayng oong loo-GAR seh-GOO-roo
+r:l2_when_start | Quando começou? | KWAN-doo koh-meh-SOH
+r:l2_where_last | Onde você viu pela última vez? | OHN-jee voh-SAY VEE-oo PEH-lah OOL-chee-mah VEHZ
+r:l2_any_allergies | Você tem alguma alergia? | voh-SAY tayng ow-GOO-mah ah-lehr-ZHEE-ah
+r:l2_have_insurance | Você tem seguro? | voh-SAY tayng seh-GOO-roo
+r:l2_see_passport | Posso ver seu passaporte? | POH-soo vehr SEH-oo pah-sah-POHR-chee
+r:l2_room_not_ready | Seu quarto ainda não está pronto. | SEH-oo KWAR-too ah-EEN-dah nowng ehs-TAH PROHN-too
+r:l2_can_move_you | Podemos trocar você de quarto. | poh-DEH-mohs troh-KAR voh-SAY jee KWAR-too
+r:l2_extra_fee | Tem uma taxa adicional. | tayng OO-mah TAH-shah ah-jee-see-oh-NOW
+r:l2_left_at_light | Vire à esquerda no semáforo. | VEE-ree ah ehs-KEHR-dah noo seh-MAH-foh-roo
+r:l2_ten_minutes | Fica a uns dez minutos. | FEE-kah ah oons DEHZ mee-NOO-toos
+r:l2_exit_three | Use a saída três. | OO-zee ah sah-EE-dah TRAYS
+r:l2_hot_or_iced | Quente ou gelado? | KEN-chee oh zheh-LAH-doo
+r:l2_only_inside | Agora só lá dentro. | ah-GOH-rah soh lah DEN-troo
+r:l2_let_me_check | Vou verificar. | voh veh-ree-fee-KAR
+r:l2_this_better | Este é de melhor qualidade. | EHS-chee eh jee meh-LYOHR kwah-lee-DAH-jee
+r:l2_within_days | Só em até catorze dias. | soh ayng ah-TEH kah-TOHR-zee DEE-ahs
+r:l2_how_short_sides | Quanto quer tirar dos lados? | KWAN-too kehr chee-RAR dohs LAH-doos
+r:l2_trim_mustache | Aparo o bigode? | ah-PAH-roo oo bee-GOH-jee
+r:l2_exactly_like | Exatamente assim? | ee-zah-tah-MEN-chee ah-SEENG
+r:l2_fully_booked | Hoje estamos lotados. | OH-zhee ehs-TAH-mohs loh-TAH-doos
+r:l2_here_for_work | Estou aqui a trabalho. | ehs-TOH ah-KEE ah trah-BAH-lyoo
+r:l2_food_people | A comida e as pessoas. | ah koh-MEE-dah ee ahs peh-SOH-ahs
+r:l2_go_hiking | Costumo fazer trilhas. | koos-TOO-moo fah-ZEHR TREE-lyahs
+r:l2_maybe_what_time | Talvez. Que horas? | tahl-VEHZ. kee OH-rahs
+r:l2_busy_weekend | Estou ocupado neste fim de semana. | ehs-TOH oh-koo-PAH-doo NEHS-chee feeng jee seh-MAH-nah
+r:l2_heres_number | Claro, esse é meu número. | KLAH-roo, EH-see eh MEH-oo NOO-meh-roo
+r:l2_sorry_understand | Ah, desculpa. Entendo. | ah, dehs-KOOL-pah. en-TEN-doo
+r:l2_over_weight | Passou do limite de peso. | pah-SOH doo lee-MEE-chee jee PEH-zoo
+r:l2_boarding_closes | O embarque fecha em vinte minutos. | oo ayn-BAR-kee FEH-shah ayng VEEN-chee mee-NOO-toos
+r:l2_deliver_tomorrow | Podemos entregar amanhã. | poh-DEH-mohs en-treh-GAR ah-mah-NYAH
+r:l2_flying_home | Quando você volta para casa? | KWAN-doo voh-SAY VOHL-tah PAH-rah KAH-zah
+r:l2_sold_out_today | Os ingressos de hoje esgotaram. | oos een-GREH-soos jee OH-zhee ehz-goh-TAH-rowng
+r:l2_at_entrance | Sim, na entrada. | seeng, nah en-TRAH-dah
+r:l2_stairs_only | O andar de cima só tem escada. | oo an-DAR jee SEE-mah soh tayng ehs-KAH-dah
+r:l2_house_cocktail | Experimente o drinque da casa. | ehs-peh-ree-MEN-chee oo DREEN-kee dah KAH-zah
+r:l2_band_at_nine | A banda começa às nove. | ah BAN-dah koh-MEH-sah ahs NOH-vee
+r:l2_ten_minutes_here | Chega aí em dez minutos. | SHEH-gah ah-EE ayng DEHZ mee-NOO-toos
+r:l2_tax_extra | O imposto é à parte. | oo eem-POHS-too eh ah PAR-chee
+r:l2_seven_evening | Começa às sete da noite. | koh-MEH-sah ahs SEH-chee dah NOY-chee
+r:l2_yes_per_person | Sim, por pessoa. | seeng, pohr peh-SOH-ah
+r:l2_no_change | Desculpa, não tenho troco. | dehs-KOOL-pah, nowng TAY-nyoo TROH-koo
+w:word_train_station | a estação de trem | ah ehs-tah-SOWNG jee TRAYNG
+w:word_bus_stop | o ponto de ônibus | oo POHN-too jee OH-nee-boos
+w:word_airport | o aeroporto | oo ah-eh-roh-POHR-too
+w:word_metro_station | a estação de metrô | ah ehs-tah-SOWNG jee meh-TROH
+w:word_hotel | o hotel | oo oh-TEL
+w:word_beach | a praia | ah PRY-ah
+w:word_city_centre | o centro da cidade | oo SEN-troo dah see-DAH-jee
+w:word_pharmacy | a farmácia | ah far-MAH-see-ah
+w:word_atm | o caixa eletrônico | oo KY-shah eh-leh-TROH-nee-koo
+w:word_supermarket | o supermercado | oo soo-pehr-mehr-KAH-doo
+w:word_platform | a plataforma | ah plah-tah-FOHR-mah
+w:word_ticket_office | a bilheteria | ah bee-lyeh-teh-REE-ah
+w:word_exit | a saída | ah sah-EE-dah
+w:word_entrance | a entrada | ah en-TRAH-dah
+w:word_bill | a conta | ah KOHN-tah
+w:word_bag | a bolsa | ah BOHL-sah
+w:word_coffee | um café | oong kah-FEH
+w:word_eggs | os ovos | oos OH-voos
+w:word_dairy | os laticínios | oos lah-chee-SEE-nee-oos
+w:word_passport | o passaporte | oo pah-sah-POHR-chee
+w:word_phone | o celular | oo seh-loo-LAR
+w:word_wallet | a carteira | ah kar-TAY-rah
+w:word_keys | as chaves | ahs SHAH-veez
+w:word_ticket | a passagem | ah pah-SAH-zhayng
+w:word_room_key | a chave do quarto | ah SHAH-vee doo KWAR-too
+w:word_air_conditioning | o ar-condicionado | oo ar kohn-dee-see-oh-NAH-doo
+w:word_shower | o chuveiro | oo shoo-VAY-roo
+w:word_wi_fi | o Wi-Fi | oo WY-fy
+w:word_tv | a TV | ah teh-VEH
+w:word_hot_water | a água quente | ah AH-gwah KEN-chee
+w:word_door_lock | a fechadura da porta | ah feh-shah-DOO-rah dah POHR-tah
+w:word_five | cinco | SEEN-koo
+w:word_six | seis | SAYS
+w:word_seven | sete | SEH-chee
+w:word_eight | oito | OY-too
+w:word_nine | nove | NOH-vee
+w:word_ten | dez | DEHZ
+w:word_twenty | vinte | VEEN-chee
+w:word_fifty | cinquenta | seen-KWEN-tah
+w:word_one_hundred | cem | SAYNG
+w:word_upstairs | lá em cima | lah ayng SEE-mah
+w:word_downstairs | lá embaixo | lah ayn-BY-shoo
+w:word_near | perto | PEHR-too
+w:word_far | longe | LOHN-zhee
+w:word_today | hoje | OH-zhee
+w:word_tomorrow | amanhã | ah-mah-NYAH
+w:word_now | agora | ah-GOH-rah
+w:word_later | mais tarde | mys TAR-jee
+w:word_open | aberto | ah-BEHR-too
+w:word_closed | fechado | feh-SHAH-doo
+w:word_yes | sim | SEENG
+w:word_no | não | NOWNG
+w:word_cash | dinheiro | jee-NYAY-roo
+w:word_card | cartão | kar-TOWNG
+x:where_is~word_train_station | Onde fica a estação de trem? | OHN-jee FEE-kah ah ehs-tah-SOWNG jee TRAYNG
+x:where_is~word_bus_stop | Onde fica o ponto de ônibus? | OHN-jee FEE-kah oo POHN-too jee OH-nee-boos
+x:where_is~word_pharmacy | Onde fica a farmácia? | OHN-jee FEE-kah ah far-MAH-see-ah
+x:where_is~word_atm | Onde fica o caixa eletrônico? | OHN-jee FEE-kah oo KY-shah eh-leh-TROH-nee-koo
+x:where_is~word_supermarket | Onde fica o supermercado? | OHN-jee FEE-kah oo soo-pehr-mehr-KAH-doo
+x:where_is~word_exit | Onde fica a saída? | OHN-jee FEE-kah ah sah-EE-dah
+x:where_is~hospital | Onde fica o hospital? | OHN-jee FEE-kah oo ohs-pee-TOW
+x:where_is~checkin | Onde fica o check-in? | OHN-jee FEE-kah oo shek-EEN
+x:where_is~baggage | Onde fica a esteira de bagagens? | OHN-jee FEE-kah ah ehs-TAY-rah jee bah-GAH-zhayns
+x:where_is~gate | Onde fica o portão de embarque? | OHN-jee FEE-kah oo pohr-TOWNG jee ayn-BAR-kee
+x:nearest~word_pharmacy | Onde fica a farmácia mais próxima? | OHN-jee FEE-kah ah far-MAH-see-ah mys PROH-see-mah
+x:nearest~word_atm | Onde fica o caixa eletrônico mais próximo? | OHN-jee FEE-kah oo KY-shah eh-leh-TROH-nee-koo mys PROH-see-moo
+x:nearest~word_supermarket | Onde fica o supermercado mais próximo? | OHN-jee FEE-kah oo soo-pehr-mehr-KAH-doo mys PROH-see-moo
+x:nearest~word_metro_station | Onde fica a estação de metrô mais próxima? | OHN-jee FEE-kah ah ehs-tah-SOWNG jee meh-TROH mys PROH-see-mah
+x:nearest~word_bus_stop | Onde fica o ponto de ônibus mais próximo? | OHN-jee FEE-kah oo POHN-too jee OH-nee-boos mys PROH-see-moo
+x:how_get~word_airport | Como faço para chegar ao aeroporto? | KOH-moo FAH-soo PAH-rah sheh-GAR ow ah-eh-roh-POHR-too
+x:how_get~word_train_station | Como faço para chegar à estação de trem? | KOH-moo FAH-soo PAH-rah sheh-GAR ah ehs-tah-SOWNG jee TRAYNG
+x:how_get~word_city_centre | Como faço para chegar ao centro da cidade? | KOH-moo FAH-soo PAH-rah sheh-GAR ow SEN-troo dah see-DAH-jee
+x:how_get~word_beach | Como faço para chegar à praia? | KOH-moo FAH-soo PAH-rah sheh-GAR ah PRY-ah
+x:how_get~word_hotel | Como faço para chegar ao hotel? | KOH-moo FAH-soo PAH-rah sheh-GAR ow oh-TEL
+x:can_i_have~word_orange_juice | Posso pedir um suco de laranja, por favor? | POH-soo peh-JEER oong SOO-koo jee lah-RAN-zhah, pohr fah-VOHR
+x:i_would_like~word_glass_of_wine | Queria uma taça de vinho, por favor. | keh-REE-ah OO-mah TAH-sah jee VEE-nyoo, pohr fah-VOHR
+x:allergic_to~word_eggs | Sou alérgico a ovos. | soh ah-LEHR-zhee-koo ah OH-voos
+x:ticket_to~word_airport | Uma passagem para o aeroporto, por favor. | OO-mah pah-SAH-zhayng PAH-rah oo ah-eh-roh-POHR-too, pohr fah-VOHR
+x:ticket_to~word_city_centre | Uma passagem para o centro da cidade, por favor. | OO-mah pah-SAH-zhayng PAH-rah oo SEN-troo dah see-DAH-jee, pohr fah-VOHR
+x:ticket_to~word_beach | Uma passagem para a praia, por favor. | OO-mah pah-SAH-zhayng PAH-rah ah PRY-ah, pohr fah-VOHR
+x:ticket_to~word_train_station | Uma passagem para a estação de trem, por favor. | OO-mah pah-SAH-zhayng PAH-rah ah ehs-tah-SOWNG jee TRAYNG, pohr fah-VOHR
+x:does_this_go_to~word_airport | Isso vai para o aeroporto? | EE-soo vy PAH-rah oo ah-eh-roh-POHR-too
+x:does_this_go_to~word_city_centre | Isso vai para o centro da cidade? | EE-soo vy PAH-rah oo SEN-troo dah see-DAH-jee
+x:does_this_go_to~word_beach | Isso vai para a praia? | EE-soo vy PAH-rah ah PRY-ah
+x:does_this_go_to~word_train_station | Isso vai para a estação de trem? | EE-soo vy PAH-rah ah ehs-tah-SOWNG jee TRAYNG
+x:take_me_to~word_airport | Me leve ao aeroporto, por favor. | mee LEH-vee ow ah-eh-roh-POHR-too, pohr fah-VOHR
+x:take_me_to~word_hotel | Me leve ao hotel, por favor. | mee LEH-vee ow oh-TEL, pohr fah-VOHR
+x:take_me_to~word_train_station | Me leve à estação de trem, por favor. | mee LEH-vee ah ehs-tah-SOWNG jee TRAYNG, pohr fah-VOHR
+x:take_me_to~word_city_centre | Me leve ao centro da cidade, por favor. | mee LEH-vee ow SEN-troo dah see-DAH-jee, pohr fah-VOHR
+x:take_me_to~word_beach | Me leve à praia, por favor. | mee LEH-vee ah PRY-ah, pohr fah-VOHR
+x:doesnt_work~word_air_conditioning | O ar-condicionado não funciona. | oo ar kohn-dee-see-oh-NAH-doo nowng foon-see-OH-nah
+x:doesnt_work~word_shower | O chuveiro não funciona. | oo shoo-VAY-roo nowng foon-see-OH-nah
+x:doesnt_work~word_wi_fi | O Wi-Fi não funciona. | oo WY-fy nowng foon-see-OH-nah
+x:doesnt_work~word_tv | A TV não funciona. | ah teh-VEH nowng foon-see-OH-nah
+x:doesnt_work~word_hot_water | Não tem água quente. | nowng tayng AH-gwah KEN-chee
+x:doesnt_work~word_door_lock | A fechadura da porta não funciona. | ah feh-shah-DOO-rah dah POHR-tah nowng foon-see-OH-nah
+x:lost_my~word_passport | Perdi meu passaporte. | pehr-JEE MEH-oo pah-sah-POHR-chee
+x:lost_my~word_phone | Perdi meu celular. | pehr-JEE MEH-oo seh-loo-LAR
+x:lost_my~word_wallet | Perdi minha carteira. | pehr-JEE MEE-nyah kar-TAY-rah
+x:lost_my~word_bag | Perdi minha bolsa. | pehr-JEE MEE-nyah BOHL-sah
+x:lost_my~word_keys | Perdi minhas chaves. | pehr-JEE MEE-nyahs SHAH-veez
+x:lost_my~word_room_key | Perdi a chave do quarto. | pehr-JEE ah SHAH-vee doo KWAR-too
+x:how_much_is~ticket | Quanto custa uma passagem? | KWAN-too KOOS-tah OO-mah pah-SAH-zhayng
+x:how_much_is~coffee | Quanto custa um café? | KWAN-too KOOS-tah oong kah-FEH
+x:how_much_is~room | Quanto custa o quarto? | KWAN-too KOOS-tah oo KWAR-too
+x:is_there_nearby~bathroom | Tem um banheiro aqui perto? | tayng oong bah-NYAY-roo ah-KEE PEHR-too
+x:is_there_nearby~pharmacy | Tem uma farmácia aqui perto? | tayng OO-mah far-MAH-see-ah ah-KEE PEHR-too
+x:is_there_nearby~atm | Tem um caixa eletrônico aqui perto? | tayng oong KY-shah eh-leh-TROH-nee-koo ah-KEE PEHR-too
+x:is_there_nearby~supermarket | Tem um supermercado aqui perto? | tayng oong soo-pehr-mehr-KAH-doo ah-KEE PEHR-too
+x:can_i_here~sit | Posso sentar aqui? | POH-soo sen-TAR ah-KEE
+x:can_i_here~park | Posso estacionar aqui? | POH-soo ehs-tah-see-oh-NAR ah-KEE
+x:can_i_here~photos | Posso tirar fotos aqui? | POH-soo chee-RAR FOH-toos ah-KEE
+x:can_i_here~charge | Posso carregar o celular aqui? | POH-soo kah-heh-GAR oo seh-loo-LAR ah-KEE
+x:looking_for~my_hotel | Estou procurando meu hotel. | ehs-TOH proh-koo-RAN-doo MEH-oo oh-TEL
+x:looking_for~entrance | Estou procurando a entrada. | ehs-TOH proh-koo-RAN-doo ah en-TRAH-dah
+x:looking_for~restaurant | Estou procurando um restaurante. | ehs-TOH proh-koo-RAN-doo oong hehs-tow-RAN-chee
+x:looking_for~exit | Estou procurando a saída. | ehs-TOH proh-koo-RAN-doo ah sah-EE-dah
+x:where_can_i~buy_tickets | Onde posso comprar ingressos? | OHN-jee POH-soo kohm-PRAR een-GREH-soos
+x:where_can_i~taxi | Onde posso pegar um táxi? | OHN-jee POH-soo peh-GAR oong TAK-see
+x:where_can_i~change_money | Onde posso trocar dinheiro? | OHN-jee POH-soo troh-KAR jee-NYAY-roo
+x:where_can_i~sim | Onde posso comprar um chip de celular? | OHN-jee POH-soo kohm-PRAR oong SHEE-pee jee seh-loo-LAR
+x:im_from~usa | Sou dos Estados Unidos. | soh dohs ehs-TAH-doos oo-NEE-doos
+x:im_from~canada | Sou do Canadá. | soh doo kah-nah-DAH
+x:im_from~uk | Sou do Reino Unido. | soh doo HAY-noo oo-NEE-doo
+x:im_from~israel | Sou de Israel. | soh jee ees-hah-EL
+x:im_from~australia | Sou da Austrália. | soh dah ow-STRAH-lee-ah
+x:medicine_for~pain | Preciso de um remédio para dor. | preh-SEE-zoo jee oong heh-MEH-jee-oo PAH-rah DOHR
+x:medicine_for~fever | Preciso de um remédio para febre. | preh-SEE-zoo jee oong heh-MEH-jee-oo PAH-rah FEH-bree
+x:medicine_for~cough | Preciso de um remédio para tosse. | preh-SEE-zoo jee oong heh-MEH-jee-oo PAH-rah TOH-see
+x:medicine_for~allergies | Preciso de um remédio para alergia. | preh-SEE-zoo jee oong heh-MEH-jee-oo PAH-rah ah-lehr-ZHEE-ah
+x:tickets_please~one | Um ingresso, por favor. | oong een-GREH-soo, pohr fah-VOHR
+x:tickets_please~two | Dois ingressos, por favor. | doys een-GREH-soos, pohr fah-VOHR
+x:tickets_please~three | Três ingressos, por favor. | trays een-GREH-soos, pohr fah-VOHR
+x:tickets_please~four | Quatro ingressos, por favor. | KWAH-troo een-GREH-soos, pohr fah-VOHR
+x:l2_how_much_to~airport | Quanto fica até o aeroporto? | KWAN-too FEE-kah ah-TEH oo ah-eh-roh-POHR-too
+x:l2_how_much_to~hotel | Quanto fica até o hotel? | KWAN-too FEE-kah ah-TEH oo oh-TEL
+x:l2_how_much_to~station | Quanto fica até a estação? | KWAN-too FEE-kah ah-TEH ah ehs-tah-SOWNG
+x:l2_how_much_to~centre | Quanto fica até o centro? | KWAN-too FEE-kah ah-TEH oo SEN-troo
+x:l2_im_near~hotel | Estou perto do hotel. | ehs-TOH PEHR-too doo oh-TEL
+x:l2_im_near~station | Estou perto da estação de trem. | ehs-TOH PEHR-too dah ehs-tah-SOWNG jee TRAYNG
+x:l2_im_near~airport | Estou perto do aeroporto. | ehs-TOH PEHR-too doo ah-eh-roh-POHR-too
+x:l2_im_near~pharmacy | Estou perto da farmácia. | ehs-TOH PEHR-too dah far-MAH-see-ah
+x:l2_started_ago~hour | Começou há uma hora. | koh-meh-SOH ah OO-mah OH-rah
+x:l2_started_ago~two_hours | Começou há duas horas. | koh-meh-SOH ah DOO-ahs OH-rahs
+x:l2_started_ago~day | Começou há um dia. | koh-meh-SOH ah oong DEE-ah
+x:l2_started_ago~three_days | Começou há três dias. | koh-meh-SOH ah trays DEE-ahs
+x:l2_booking_nights~two | Minha reserva é para duas noites. | MEE-nyah heh-ZEHR-vah eh PAH-rah DOO-ahs NOY-cheez
+x:l2_booking_nights~three | Minha reserva é para três noites. | MEE-nyah heh-ZEHR-vah eh PAH-rah trays NOY-cheez
+x:l2_booking_nights~four | Minha reserva é para quatro noites. | MEE-nyah heh-ZEHR-vah eh PAH-rah KWAH-troo NOY-cheez
+x:l2_booking_nights~five | Minha reserva é para cinco noites. | MEE-nyah heh-ZEHR-vah eh PAH-rah SEEN-koo NOY-cheez
+x:l2_come_in~small | Tem isso no tamanho pequeno? | tayng EE-soo noo tah-MAH-nyoo peh-KEH-noo
+x:l2_come_in~medium | Tem isso no tamanho médio? | tayng EE-soo noo tah-MAH-nyoo MEH-jee-oo
+x:l2_come_in~large | Tem isso no tamanho grande? | tayng EE-soo noo tah-MAH-nyoo GRAN-jee
+x:l2_come_in~black | Tem isso em preto? | tayng EE-soo ayng PREH-too
+x:l2_come_in~blue | Tem isso em azul? | tayng EE-soo ayng ah-ZOOL
+x:l2_like_too~music | Você também gosta de música? | voh-SAY tahm-BAYNG GOHS-tah jee MOO-zee-kah
+x:l2_like_too~dancing | Você também gosta de dançar? | voh-SAY tahm-BAYNG GOHS-tah jee dan-SAR
+x:l2_like_too~hiking | Você também gosta de trilhas? | voh-SAY tahm-BAYNG GOHS-tah jee TREE-lyahs
+x:l2_like_too~travel | Você também gosta de viajar? | voh-SAY tahm-BAYNG GOHS-tah jee vee-ah-ZHAR
+x:l2_like_too~sports | Você também gosta de esportes? | voh-SAY tahm-BAYNG GOHS-tah jee ehs-POHR-chees
+x:l2_meeting_at~seven | Vamos nos encontrar às sete. | VAH-mohs nohz en-kohn-TRAR ahs SEH-chee
+x:l2_meeting_at~eight_thirty | Vamos nos encontrar às oito e meia. | VAH-mohs nohz en-kohn-TRAR ahz OY-too ee MAY-ah
+x:l2_meeting_at~station | Vamos nos encontrar na estação. | VAH-mohs nohz en-kohn-TRAR nah ehs-tah-SOWNG
+x:l2_meeting_at~hotel | Vamos nos encontrar no hotel. | VAH-mohs nohz en-kohn-TRAR noo oh-TEL
+x:l2_leaving_on~monday | Vou embora na segunda-feira. | voh ayn-BOH-rah nah seh-GOON-dah FAY-rah
+x:l2_leaving_on~friday | Vou embora na sexta-feira. | voh ayn-BOH-rah nah SEHS-tah FAY-rah
+x:l2_leaving_on~saturday | Vou embora no sábado. | voh ayn-BOH-rah noo SAH-bah-doo
+x:l2_leaving_on~sunday | Vou embora no domingo. | voh ayn-BOH-rah noo doh-MEEN-goo
+x:l2_only_need_tickets~two | Só preciso de dois ingressos. | soh preh-SEE-zoo jee doys een-GREH-soos
+x:l2_only_need_tickets~three | Só preciso de três ingressos. | soh preh-SEE-zoo jee trays een-GREH-soos
+x:l2_only_need_tickets~four | Só preciso de quatro ingressos. | soh preh-SEE-zoo jee KWAH-troo een-GREH-soos
