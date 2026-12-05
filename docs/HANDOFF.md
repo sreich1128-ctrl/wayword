@@ -1,8 +1,8 @@
-# Wayword handoff, updated 2026-11-20 (v54)
+# Wayword handoff, updated 2026-12-05 (v55)
 
 A short orientation for whoever picks this up next (human or AI). **Read "Current state" first.** The sections below it were written in October and are kept for the code map and history; where they disagree with "Current state", "Current state" wins.
 
-## Current state (2026-11-20, v54)
+## Current state (2026-12-05, v55)
 
 **What the app is now.** A speaking-first travel phrasebook in 9 languages, with a cartoony, game-like feel (mascot, 3D buttons, sounds, combo, scoreboard). Two levels per language:
 - **Level 1 · Basic:** 155 phrases in 15 situations, with swap-in variations and replies you'll hear.
@@ -27,14 +27,15 @@ A short orientation for whoever picks this up next (human or AI). **Read "Curren
 | Pronunciation-line audit and rules | `docs/PRON_AUDIT.md` |
 | Karaoke, tap a word, hear-then-build | `docs/KARAOKE_NOTES.md` |
 | Retention and the review ladder | `docs/lock-it-in.md` |
+| Competitor notes: Dioma (ideas to borrow, publishing) | `docs/COMPETITOR_DIOMA.md` |
 | Drafts and how they're checked | `content/added/README.md`, `docs/CROSSCHECK.md`, `docs/REVIEW_RESULTS.md` |
 
-**Audio.** Recorded ElevenLabs voices: European Portuguese (Claudia, Level 1 only; drafts and all of Level 2 still use the phone voice) and Spanish (Nelly for Level 1, Camilo for Level 2, everything recorded). The other 7 languages use the phone voice. Record with `node scripts/generate-audio.mjs --lang=<code> --all`; voices and per-level voices are set in `content/audio-voices.json`. The key file `Wayword.keys.info.local` is never printed or committed.
+**Audio.** Recorded ElevenLabs voices: European Portuguese (Claudia, Level 1 only; drafts and all of Level 2 still use the phone voice) Spanish (Nelly for Level 1, Camilo for Level 2, everything recorded) and French (Nathalie for Level 1, Greg for Level 2, everything recorded, 2026-12-05, v55). The other 6 languages use the phone voice. ElevenLabs API keys can carry their own credit limit ("quota_exceeded"); the script reports it as "rejected the key". Record with `node scripts/generate-audio.mjs --lang=<code> --all`; voices and per-level voices are set in `content/audio-voices.json`. The key file `Wayword.keys.info.local` is never printed or committed.
 
 **Open items, in rough priority.**
 1. **Owner's lost progress.** Offered: a restore file marking Level 1 as learned in the languages he had at Level 2 (Spanish and Portuguese; Hebrew and French in progress). Waiting for him to say which.
 2. **Quality of the drafts.** Everything added since October is unchecked by a native speaker: about 229 draft phrases, 84 replies and 173 variations per language. Not yet done: a ChatGPT review pass of Level 1 repairs and Level 2 (review sheets: `node scripts/review-sheets.mjs`), the Tatoeba check for Level 2 batches 3–4 (`node scripts/crosscheck.mjs`, slow), native review of lines whose `qa` starts with PRIORITY REVIEW.
-3. **More recorded voices.** Portuguese drafts and Level 2; then the other languages (the owner's ElevenLabs account has voices for fr, it, ru, ja, ar, ro; Hebrew failed an earlier listening test). Ask before spending credits and do a 3-phrase listening test first.
+3. **More recorded voices.** Portuguese drafts and Level 2; then the other languages (the owner's ElevenLabs account has voices for it, ru, ja, ar, ro; French is done; Hebrew failed an earlier listening test). Ask before spending credits and do a 3-phrase listening test first.
 4. **Karaoke word timings.** `scripts/align-audio.mjs` is ready, but the ElevenLabs key lacks the Forced Alignment permission; until then timing is estimated.
 5. **Hearing-aid mic bug** (owner's dad): not reproduced; the app now says when the mic switches mid-take. Needs his phone and hearing-aid details and a Mic check result.
 6. **Not built yet from the owner's plan:** a certificate or "level complete" page, Level 3 · Conversational (pilot in Spanish), accounts and sync, publication. Also the Claude Design pass (mascot poses, stamp emblems, situation icons): the brief was given in chat and no assets have come back.

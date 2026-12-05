@@ -136,11 +136,21 @@
           "level": 2
         }
       ],
-      "fr": {
-        "name": "Greg - Authentic French Voice",
-        "label": "Greg",
-        "gender": "male"
-      },
+      "fr": [
+        {
+          "name": "Nathalie - Calm French Storyteller",
+          "label": "Nathalie",
+          "gender": "female",
+          "level": 1,
+          "_why": "Owner's choice 2026-12-05 after a 3-phrase listening test: Nathalie speaks Level 1, Greg speaks Level 2, so the two levels sound different (same split as Spanish)."
+        },
+        {
+          "name": "Greg - Authentic French Voice",
+          "label": "Greg",
+          "gender": "male",
+          "level": 2
+        }
+      ],
       "it": {
         "name": "Rossana - Warm Italian Conversational",
         "label": "Rossana",
