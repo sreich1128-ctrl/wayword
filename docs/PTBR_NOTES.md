@@ -30,8 +30,10 @@ Same format and script: `python3 scripts/apply-ptbr.py scripts/batches/ptbr-batc
 - Address gender: masculine forms by default ("Sou novo", "engraçado"); "Você está linda" is written to a woman. Needs the app-wide address question.
 - PRIORITY REVIEW (native check before anyone relies on them): allergy, medical, emergency and boundary lines (see `qa` notes).
 
+## Sound guide
+`content/sounds/pt-BR.json` (2026-12-05, v58): 8 sounds (t/d before i, clear final vowels, nasals, the Brazilian R, nh/lh, final l, s/z, soft consonants) and 6 "How it's said" tips. Drafted from general knowledge of the standard Brazilian accent; regional variation (Rio sh, Bahia, the south) is mentioned only for s. Needs a native check like everything else.
+
 ## Not done
-- Sound guide (`content/sounds/pt-BR.json`); the validator warns "no sound guide".
 - A Brazilian voice: none in the ElevenLabs account yet (needs the Voice Library). Ask before spending credits; 3-phrase listening test first.
 - Native-speaker review, then a Tatoeba cross-check.
 - Shipping: un-hide in `languages.json`, add to `sw.js` `LANGS`, `languages.json` picker order, audio, HANDOFF. Do **not** do this until reviewed.

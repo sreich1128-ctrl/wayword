@@ -1,0 +1,183 @@
+{
+ "source": "Written for Wayword as a learner's guide; not part of the original dataset. Examples are Brazilian Portuguese drafts, not yet checked by a native speaker.",
+ "intro": "Brazilian Portuguese keeps its vowels open and clear, where European Portuguese swallows them. It's rounder, more sing-song and easier on the ear for most English speakers. Sounds vary by region (Rio, São Paulo and Bahia each differ); this guide follows the most widely understood sound.",
+ "highlight": true,
+ "reading": [
+  "CAPITALS mark the stress.",
+  "An \"n\" or \"ng\" after a vowel (bayng, seeng, nowng, kohng) means that vowel is nasal: let it resonate through your nose and don't pronounce a full n or g.",
+  "\"jee\" and \"chee\" are how t and d sound before an i (or a final e): chee for te, jee for de.",
+  "The pronunciation line is the slow, careful version. Real speech is faster, and short words shrink (para becomes pra, está becomes tá). Where that matters, the phrase has a \"How it's said\" tip.",
+  "These pronunciation lines are drafts, not yet checked by a native speaker."
+ ],
+ "sounds": [
+  {
+   "symbol": "t  d",
+   "name": "T and D before i",
+   "spelled": "chee, jee",
+   "how": "Before an i sound (including a final e), t sounds like ch and d like j: noite is \"NOY-chee\", pode is \"POH-jee\", médico is \"MEH-jee-koo\". This is the most Brazilian sound there is.",
+   "examples": [
+    {
+     "id": "say_again",
+     "mark": "de"
+    },
+    {
+     "id": "good_evening",
+     "mark": "te"
+    },
+    {
+     "id": "need_doctor",
+     "mark": "di"
+    }
+   ]
+  },
+  {
+   "symbol": "e  o",
+   "name": "Clear final vowels",
+   "spelled": "ee, oo",
+   "how": "A final unstressed e is \"ee\" and a final o is \"oo\", and both are said, not dropped: obrigado ends in \"doo\", onde ends in \"jee\". (In Portugal they nearly vanish.)",
+   "examples": [
+    {
+     "id": "thank_you",
+     "mark": "do"
+    },
+    {
+     "id": "where_is",
+     "mark": "de"
+    },
+    {
+     "id": "good_evening",
+     "mark": "te"
+    }
+   ]
+  },
+  {
+   "symbol": "ão  ã  m  n",
+   "name": "Nasal vowels",
+   "spelled": "owng, ng",
+   "how": "Let the vowel resonate through your nose and stop before a full m or n. Não is one nasal glide, \"nowng\"; sim is \"seeng\".",
+   "examples": [
+    {
+     "id": "no",
+     "mark": "ão"
+    },
+    {
+     "id": "pay_card",
+     "mark": "ão"
+    },
+    {
+     "id": "yes",
+     "mark": "im"
+    },
+    {
+     "id": "me_too",
+     "mark": "ém"
+    }
+   ]
+  },
+  {
+   "symbol": "r  rr",
+   "name": "The Brazilian R",
+   "spelled": "h, r",
+   "how": "At the start of a word, and when doubled (rr), r is a breathy h, as in English \"hat\": roupa is \"HOH-pah\", socorro is \"soh-KOH-hoo\". Between vowels it is a quick tap, like the tt in American \"butter\".",
+   "examples": [
+    {
+     "id": "love_outfit",
+     "mark": "rou"
+    },
+    {
+     "id": "say_again",
+     "mark": "re"
+    },
+    {
+     "id": "love_languages",
+     "mark": "ro"
+    }
+   ]
+  },
+  {
+   "symbol": "nh  lh",
+   "name": "NH and LH",
+   "spelled": "ny, ly",
+   "how": "nh = ny as in \"canyon\"; lh = lli as in \"million\".",
+   "examples": [
+    {
+     "id": "bathroom",
+     "mark": "nh"
+    },
+    {
+     "id": "leave_bags",
+     "mark": "nh"
+    },
+    {
+     "id": "another_towel",
+     "mark": "lh"
+    }
+   ]
+  },
+  {
+   "symbol": "l",
+   "name": "L at the end of a syllable",
+   "spelled": "w",
+   "how": "L at the end of a syllable or word sounds like w: qual is \"kwow\", Brasil is \"brah-ZEEW\".",
+   "examples": [
+    {
+     "id": "which_platform",
+     "mark": "Qual"
+    }
+   ]
+  },
+  {
+   "symbol": "s  z",
+   "name": "S sounds",
+   "spelled": "s, z",
+   "how": "Between vowels s is z (preciso is \"preh-SEE-zoo\"); ss and ç are s. At the end of a syllable it stays s in most of Brazil (inglês is \"een-GLAYS\"); in Rio it turns into sh.",
+   "examples": [
+    {
+     "id": "i_need",
+     "mark": "s"
+    },
+    {
+     "id": "speak_english",
+     "mark": "ês"
+    },
+    {
+     "id": "l2_share_location",
+     "mark": "ç"
+    }
+   ]
+  },
+  {
+   "symbol": "ch  j  g",
+   "name": "Soft consonants",
+   "spelled": "sh, zh",
+   "how": "ch = sh. j, and g before e or i, = zh as in \"measure\". Tch (as in tchau) is the English ch of \"chat\".",
+   "examples": [
+    {
+     "id": "call_police",
+     "mark": "Ch"
+    },
+    {
+     "id": "help_me",
+     "mark": "j"
+    },
+    {
+     "id": "is_far",
+     "mark": "g"
+    },
+    {
+     "id": "goodbye",
+     "mark": "Tch"
+    }
+   ]
+  }
+ ],
+ "tips_source": "\"How it's said\" tips are written for Wayword (not part of the dataset): how a Brazilian speaker often says the phrase at normal speed, next to the careful pronunciation line.",
+ "tips": {
+  "speak_english": "Everyday speech often shortens você to cê: seh FAH-lah een-GLAYS. Both are fine.",
+  "does_this_go_to": "Para is often said pra: EE-soo vy prah.",
+  "okay": "Tá is a shortening of está, said all the time: tah BOHNG.",
+  "im_lost": "Estou is usually shortened to tô: toh pehr-JEE-doo.",
+  "say_again": "The final r of verbs like repetir is often dropped in casual speech: POH-jee heh-peh-CHEE.",
+  "how_are_you": "Said fast, the first o of tudo shrinks: TOOD bayng."
+ }
+}
