@@ -34,6 +34,6 @@ Same format and script: `python3 scripts/apply-ptbr.py scripts/batches/ptbr-batc
 `content/sounds/pt-BR.json` (2026-12-05, v58): 8 sounds (t/d before i, clear final vowels, nasals, the Brazilian R, nh/lh, final l, s/z, soft consonants) and 6 "How it's said" tips. Drafted from general knowledge of the standard Brazilian accent; regional variation (Rio sh, Bahia, the south) is mentioned only for s. Needs a native check like everything else.
 
 ## Not done
-- A Brazilian voice: none in the ElevenLabs account yet (needs the Voice Library). Ask before spending credits; 3-phrase listening test first.
+- Recording: voices chosen 2026-12-05 after a listening test, **Fernanda (Level 1) and Davi (Level 2)**, set in `content/audio-voices.json` by `voice_id` (the API key lacks `voices_write`, so they aren't in the account; `generate-audio.mjs` now accepts `voice_id`). Not recorded yet: ~12,700 characters (305 Fernanda clips + 233 Davi clips). Ask before spending credits. Command: `node scripts/generate-audio.mjs --lang=pt-BR --all`.
 - Native-speaker review, then a Tatoeba cross-check.
 - Shipping: un-hide in `languages.json`, add to `sw.js` `LANGS`, `languages.json` picker order, audio, HANDOFF. Do **not** do this until reviewed.

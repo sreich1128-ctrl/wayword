@@ -251,7 +251,8 @@ async function main() {
       const picks = [].concat((el.voices || {})[code] || (el.voices || {})['*'] || []);
       if (!picks.length) { console.log(`- ${code}: no ElevenLabs voice set in content/audio-voices.json, skipped`); continue; }
       for (const pick of picks) {
-        const v = resolve ? resolve(pick.name) : { name: pick.name, voice_id: '(dry run)', labels: {} };
+        // "voice_id" uses a Voice Library voice directly, without adding it to the account (the API key may lack voices_write).
+        const v = pick.voice_id ? { name: pick.name, voice_id: pick.voice_id, labels: {} } : resolve ? resolve(pick.name) : { name: pick.name, voice_id: '(dry run)', labels: {} };
         const gender = pick.gender || v.labels?.gender || '';
         jobs.push({ slot: pick.slot || (gender === 'male' ? 'm' : 'f'), name: pick.label || v.name, gender, engineId: `elevenlabs:${v.voice_id}`, level: pick.level || 0,
           synth: (text) => elevenSynth({ key: e.ELEVENLABS_API_KEY, voiceId: v.voice_id, model: pick.model || el.model || 'eleven_multilingual_v2', text, opts: pick }),

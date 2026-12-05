@@ -151,6 +151,23 @@
           "level": 2
         }
       ],
+      "pt-BR": [
+        {
+          "name": "Fernanda - Formal and Neutral",
+          "voice_id": "KHmfNHtEjHhLK9eER20w",
+          "label": "Fernanda",
+          "gender": "female",
+          "level": 1,
+          "_why": "Owner's choice 2026-12-05 after a 3-phrase listening test of Roberta, Fernanda, Davi and Guilherme (Voice Library, Brazilian accent): Fernanda speaks Level 1, Davi speaks Level 2. Used by voice_id because the API key lacks voices_write, so they are not added to the account."
+        },
+        {
+          "name": "Davi - Friendly, Warm and Diplomatic",
+          "voice_id": "5p9IbzcK4R8rN1fpGdMF",
+          "label": "Davi",
+          "gender": "male",
+          "level": 2
+        }
+      ],
       "it": {
         "name": "Rossana - Warm Italian Conversational",
         "label": "Rossana",
