@@ -37,3 +37,6 @@ Same format and script: `python3 scripts/apply-ptbr.py scripts/batches/ptbr-batc
 - Recording: voices chosen 2026-12-05 after a listening test, **Fernanda (Level 1) and Davi (Level 2)**, set in `content/audio-voices.json` by `voice_id` (the API key lacks `voices_write`, so they aren't in the account; `generate-audio.mjs` now accepts `voice_id`). Not recorded yet: ~12,700 characters (305 Fernanda clips + 233 Davi clips). Ask before spending credits. Command: `node scripts/generate-audio.mjs --lang=pt-BR --all`.
 - Native-speaker review, then a Tatoeba cross-check.
 - Shipping: un-hide in `languages.json`, add to `sw.js` `LANGS`, `languages.json` picker order, audio, HANDOFF. Do **not** do this until reviewed.
+
+## Audio recorded (2026-12-07, v60)
+All 538 clips recorded with `node scripts/generate-audio.mjs --lang=pt-BR --all`: Fernanda (L1, 305) and Davi (L2, 233), 15 MB in `content/audio/pt-BR/` with `manifest.json`. Not yet committed. Still hidden/draft-only; native review comes before shipping.
