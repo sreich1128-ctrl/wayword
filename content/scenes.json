@@ -1,0 +1,133 @@
+{
+  "_doc": "Short scripted conversations, one per situation and level. Language-free: every line is a concept id (what you say) or a reply id (what they say), so a scene plays in every language that has those phrases and uses recordings that already exist. 'them' lines are reply ids (content/replies.json) or concept ids; 'you' lines are concept ids with a 'cue' (English hint of what to do; never the answer). The first-try score decides the badge (80%).",
+  "scenes": {
+    "cafe": {
+      "place": "A busy corner café, morning rush",
+      "ambience": "cafe",
+      "1": {
+        "title": "Order a coffee",
+        "turns": [
+          {
+            "who": "you",
+            "say": "good_morning",
+            "cue": "Greet the barista.",
+            "also": [
+              "hello"
+            ]
+          },
+          {
+            "who": "them",
+            "reply": "what_can_i_get"
+          },
+          {
+            "who": "you",
+            "say": "coffee",
+            "cue": "Ask for a coffee."
+          },
+          {
+            "who": "them",
+            "reply": "for_here_or_to_go"
+          },
+          {
+            "who": "you",
+            "say": "to_go",
+            "cue": "Say it's to go."
+          },
+          {
+            "who": "them",
+            "reply": "anything_else"
+          },
+          {
+            "who": "you",
+            "say": "no_thank_you",
+            "cue": "Say no, thanks."
+          },
+          {
+            "who": "them",
+            "reply": "card_or_cash"
+          },
+          {
+            "who": "you",
+            "say": "pay_card",
+            "cue": "Ask if you can pay by card."
+          },
+          {
+            "who": "them",
+            "reply": "here_you_go"
+          },
+          {
+            "who": "you",
+            "say": "thank_you",
+            "cue": "Thank them."
+          }
+        ]
+      },
+      "2": {
+        "title": "A busier order",
+        "turns": [
+          {
+            "who": "them",
+            "reply": "what_can_i_get"
+          },
+          {
+            "who": "you",
+            "say": "l2_oat_milk",
+            "cue": "Ask for it with oat milk."
+          },
+          {
+            "who": "them",
+            "reply": "l2_hot_or_iced"
+          },
+          {
+            "who": "you",
+            "say": "l2_iced_please",
+            "cue": "Say you want it iced."
+          },
+          {
+            "who": "them",
+            "reply": "l2_only_inside"
+          },
+          {
+            "who": "you",
+            "say": "l2_how_long_wait",
+            "cue": "Ask how long the wait is."
+          },
+          {
+            "who": "them",
+            "reply": "for_here_or_to_go"
+          },
+          {
+            "who": "you",
+            "say": "l2_to_go_instead",
+            "cue": "Too long to wait: say to go instead."
+          },
+          {
+            "who": "them",
+            "reply": "card_or_cash"
+          },
+          {
+            "who": "you",
+            "say": "pay_card",
+            "cue": "Ask if you can pay by card."
+          },
+          {
+            "who": "them",
+            "reply": "here_you_go"
+          },
+          {
+            "who": "you",
+            "say": "thank_you",
+            "cue": "Thank them."
+          }
+        ]
+      },
+      "avatar": "🧑‍🍳",
+      "backdrop": [
+        "☕",
+        "🥐",
+        "🪴",
+        "🧁"
+      ]
+    }
+  }
+}

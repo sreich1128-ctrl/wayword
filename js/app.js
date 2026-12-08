@@ -503,7 +503,7 @@ function viewDashboard() {
     ${section('Your situations', `<div class="sit-list">${sits.map(({ sit, r }) => `
       <a class="sit-row ${r.ready === r.n ? 'done' : ''}" href="#/${code}/scenario/${sit.id}">
         <span class="scen-ic badge">${sit.icon}</span>
-        <span class="sit-text"><b>${esc(sit.label)}</b><small>${r.ready === r.n ? 'Ready ✓' : `${r.ready} of ${r.n} ready`}</small>${readyBar(r)}</span>
+        <span class="sit-text"><b>${esc(sit.label)}${sitBadges(sit)}</b><small>${r.ready === r.n ? 'Ready ✓' : `${r.ready} of ${r.n} ready`}</small>${readyBar(r)}</span>
         ${icon('chev', 'row-chev')}
       </a>`).join('')}</div>`)}
   `);
@@ -745,7 +745,7 @@ function viewProgress() {
           <span class="row-sub">${new Date(h.at).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}${h.combo >= 2 ? ` · 🔥 ${h.combo}` : ''}${h.newly ? ` · ${h.newly} new` : ''}${h.locked ? ` · ${h.locked} locked in` : ''}</span></span></div>`).join('')}</div>`) : '<p class="fine">Finish a session and it shows up here.</p>'}
     ${section('Situations', `<div class="sit-list">${sits.map(({ sit, r }) => `
       <a class="sit-row ${r.ready === r.n ? 'done' : ''}" href="#/${code}/scenario/${sit.id}"><span class="scen-ic badge">${sit.icon}</span>
-        <span class="sit-text"><b>${esc(sit.label)}</b><small>${r.ready === r.n ? 'Ready ✓' : `${r.ready} of ${r.n} ready`}</small>${readyBar(r)}</span></a>`).join('')}</div>`)}
+        <span class="sit-text"><b>${esc(sit.label)}${sitBadges(sit)}</b><small>${r.ready === r.n ? 'Ready ✓' : `${r.ready} of ${r.n} ready`}</small>${readyBar(r)}</span></a>`).join('')}</div>`)}
     ${scoreboardHtml()}
   `, { back: `#/${code}` });
 }
@@ -919,6 +919,7 @@ function viewScenario(id) {
       <button class="more-btn" data-action="sit-quiz">Already know it? Take the Level 2 test</button>
       <p class="fine">${Math.min(QUIZ_SIZE, all1.n)} questions from across Level 1. You build, type or pick each answer; ${Math.ceil(Math.min(QUIZ_SIZE, all1.n) * QUIZ_PASS)} right opens Level 2.</p>
     </section>` : `
+    ${sceneCard(sit, lvl)}
     ${cur.ready < cur.n ? `<button class="cta sit-cta" data-action="practise-sit" data-id="${sit.id}">${icon('play')} ${lvl === 2 ? `Practise Level 2` : `Get ready for ${esc(sit.label === 'The basics' ? 'the basics' : sit.label)}`}</button>` : ''}
     ${audioUrls(own).length ? `<button class="pill-btn offline-btn" data-action="save-offline" data-id="${sit.id}">${icon('download')}<span>Save for offline</span></button>` : ''}
     <div class="list">${own.map((p) => phraseCard(p)).join('')}</div>
@@ -1180,7 +1181,7 @@ function sessionPlanFor(query) {
 
 function viewSession(query) {
   const sig = `${L.lang.code}|${focusSituation().sit?.id || ''}|${query.get('mode') === 'flight' ? 'flight' : ''}`;
-  if (session?.quiz && session.lang === L.lang.code && session.i < session.steps.length) { pl = null; drawSession(); return; } // a quiz in progress
+  if (session?.quiz && session.lang === L.lang.code && (session.i < session.steps.length || session.sceneState === 'pending' || (session.sceneState === 'done' && !session.result))) { pl = null; drawSession(); return; } // a quiz in progress
   const stale = !session || session.sig !== sig || session.i >= session.steps.length || Date.now() - session.at > 3 * 3600000;
   if (stale) {
     session = { sig, at: Date.now(), steps: sessionPlanFor(query), i: 0, results: {}, missed: new Set(), newly: 0, newlyLocked: 0, picked: null };
@@ -1200,7 +1201,11 @@ function drawSession() {
     page('home', `<div class="empty-state big">Nothing to practise yet.<br><a href="${home}">Back to ${esc(lang.name)} home</a></div>`, { back: home });
     return;
   }
-  if (s.i >= s.steps.length) { drawSessionDone(); return; }
+  if (s.i >= s.steps.length) {
+    if (s.quiz && s.sceneState !== 'done' && quizScene()) { drawQuizScene(); return; }
+    drawSessionDone();
+    return;
+  }
   const st = s.steps[s.i];
   const top = `<div class="fc-progress"><span style="width:${Math.round((s.i / s.steps.length) * 100)}%"></span></div>
     <p class="fc-meta">${s.combo >= 2 ? `<span class="combo-chip">🔥 ${s.combo}</span>` : ''}${STEP_LABEL[st.kind]} · ${s.i + 1} of ${s.steps.length} ${['review', 'practice', 'check'].includes(st.kind) ? ladderHtml(st.ask || (st.ask = askFor(st))) : ''}</p>`;
@@ -1261,7 +1266,7 @@ function drawQuizDone() {
   const lang = L.lang;
   const s = session;
   const right = s.right || 0;
-  const n = s.steps.length;
+  const n = s.steps.length + (s.sceneAsked || 0);
   const need = Math.ceil(n * QUIZ_PASS);
   const pass = right >= need;
   if (!s.result) {
@@ -1636,6 +1641,240 @@ function sessionRate(got) {
     if (!got) { s.missed.add(p.key); s.results[p.key] = 'again'; requeue(s.steps, s.i, st); }
   }
   sessionAdvance();
+}
+
+/* ---------- conversations: the practice at the end of a situation ---------- */
+// A scene is a short scripted exchange (content/scenes.json). They speak with recordings the app
+// already has; you answer with what you learned. First-try answers decide the badge (80%).
+let scene = null;
+const SCENE_PASS = 0.8;
+const badges = () => store.prefs().badges?.[L.lang.code] || {};
+const hasBadge = (sitId, lvl) => !!badges()[`${sitId}:${lvl}`];
+
+// The scene for a situation and level, if every line of it exists in this language.
+function sceneFor(sitId, lvl) {
+  const def = C.scenes?.[sitId];
+  const sc = def?.[String(lvl)];
+  if (!sc) return null;
+  const turns = sc.turns.map((t) => {
+    if (t.who === 'you') { const p = L.byId.get(t.say); return p && !p.missing ? { ...t, p } : null; }
+    const p = L.extraById.get(`reply~${t.reply}`) || L.byId.get(t.reply);
+    return p && !p.missing ? { ...t, p } : null;
+  });
+  if (turns.some((t) => !t)) return null;
+  return { sitId, lvl, def, title: sc.title, turns };
+}
+
+function startScene(sitId, lvl, opts = {}) {
+  const s = sceneFor(sitId, lvl);
+  if (!s) return;
+  scene = { ...s, lang: L.lang.code, i: -1, log: [], asked: 0, firstTry: 0, tries: 0, wrong: new Set(), build: null, quiz: !!opts.quiz, result: null };
+  go(`#/${L.lang.code}/scene/${sitId}/${lvl}`);
+}
+
+function viewScene(sitId, lvl) {
+  if (!scene || scene.sitId !== sitId || String(scene.lvl) !== String(lvl) || scene.lang !== L.lang.code) {
+    const s = sceneFor(sitId, Number(lvl));
+    if (!s) return go(`#/${L.lang.code}/scenario/${sitId}`);
+    scene = { ...s, lang: L.lang.code, i: -1, log: [], asked: 0, firstTry: 0, tries: 0, wrong: new Set(), build: null, quiz: false, result: null };
+  }
+  scene.lang = L.lang.code;
+  drawScene();
+}
+
+const sceneBack = () => (scene?.quiz ? `#/${L.lang.code}/session` : `#/${L.lang.code}/scenario/${scene?.sitId || ''}`);
+
+// Move to the next "you" turn, letting them speak first. Call from a tap so audio is allowed.
+function sceneAdvance() {
+  const s = scene;
+  s.tries = 0; s.wrong = new Set(); s.build = null; s.options = null;
+  s.i++;
+  let last = null;
+  while (s.i < s.turns.length && s.turns[s.i].who === 'them') { last = s.turns[s.i]; s.log.push(last); s.i++; }
+  if (last && canSpeak()) setTimeout(() => speakPhrase(last.p.id), 120);
+}
+
+function sceneAnswerMode(t) {
+  if (scene.lvl === 2 && canBuildPhrase(t.p.target, !!L.lang.meta.no_spaces)) return 'build';
+  return 'pick';
+}
+
+function sceneOptions(t) {
+  const sit = C.scenarios.find((x) => x.id === scene.sitId);
+  const skip = new Set([t.p.id, ...(t.also || [])]); // 'also' = other phrases that would be a fine answer here
+  const pool = [...scene.turns.filter((x) => x.who === 'you' && !skip.has(x.p.id)).map((x) => x.p), ...sitPhrases(sit).filter((x) => !skip.has(x.id) && x.type !== 'pattern')];
+  const wrong = shuffle(pool).filter((x, i, a) => x.target !== t.p.target && a.findIndex((y) => y.target === x.target) === i).slice(0, 2);
+  return shuffle([{ p: t.p, ok: true }, ...wrong.map((p) => ({ p, ok: false }))]);
+}
+
+function bubble(who, p, extra = '') {
+  const them = who === 'them';
+  return `<div class="sc-line ${them ? 'them' : 'you'}">
+    <div class="sc-bubble">
+      <b class="sc-target" ${nativeAttrs(L.lang)}>${withSlots(p.target)}</b>
+      ${them ? `<small class="sc-pron">${esc(p.pron || '')}</small><small class="sc-en" data-peek="en">${withSlots(p.english)}</small>` : `<small class="sc-en">${withSlots(p.english)}</small>`}
+      ${them && canSpeak() ? `<button class="sc-hear listen" data-action="speak" data-id="${esc(p.id)}" data-key="${esc(p.key)}" data-state="idle" aria-label="Hear it again">${icon('play', 'i-play')}${icon('pause', 'i-pause')}</button>` : ''}
+    </div>${extra}</div>`;
+}
+
+function drawScene() {
+  const s = scene;
+  const lang = L.lang;
+  const sit = C.scenarios.find((x) => x.id === s.sitId);
+  const back = sceneBack();
+  const stage = `<section class="sc-stage ${s.sitId}">
+      <div class="sc-backdrop" aria-hidden="true">${(s.def.backdrop || []).map((e, i) => `<span style="--i:${i}">${e}</span>`).join('')}</div>
+      <div class="sc-avatar" aria-hidden="true">${s.def.avatar || '🙂'}</div>
+      <div class="sc-place"><b>${esc(sit.label)} · Level ${s.lvl}</b><small>${esc(s.def.place || '')}</small></div>
+      ${sfx.enabled() ? `<button class="sc-sound ${sfx.ambienceOn() ? 'on' : ''}" data-action="sc-sound" aria-label="Room sounds">${sfx.ambienceOn() ? '🔊' : '🔈'}</button>` : ''}
+    </section>`;
+  if (s.i === -1) {
+    page('home', `${stage}
+      <section class="next-step">
+        <p class="ns-k">Conversation</p>
+        <h2>${esc(s.title)}</h2>
+        <p class="ns-sub">${s.turns.filter((t) => t.who === 'you').length} turns. They speak ${esc(lang.name)}; you answer with what you've learned. You'll see what to do in English, never the answer.${s.quiz ? ' Your first-try answers count toward the test.' : ''}</p>
+        <button class="cta" data-action="sc-start">${icon('play')} Walk in</button>
+      </section>`, { back, focus: true });
+    return;
+  }
+  if (s.i >= s.turns.length) { drawSceneDone(stage); return; }
+  const t = s.turns[s.i];
+  const mode = sceneAnswerMode(t);
+  const total = s.turns.filter((x) => x.who === 'you').length;
+  const nth = s.turns.slice(0, s.i).filter((x) => x.who === 'you').length + 1;
+  let answer;
+  if (s.answered) {
+    answer = `<button class="cta" data-action="sc-next">${icon('chev')} ${s.i + 1 >= s.turns.length ? 'Finish' : 'Next'}</button>`;
+  } else if (mode === 'build') {
+    if (!s.build) {
+      const others = shuffle(L.phrases.filter((x) => !x.missing && x.id !== t.p.id)).slice(0, 12).map((x) => x.target);
+      s.build = { tiles: buildTiles(t.p.target, { decoyFrom: others }), picked: [] };
+    }
+    const { tiles, picked } = s.build;
+    const byId = new Map(tiles.map((x) => [x.id, x]));
+    answer = `<div class="bd-answer ${picked.length ? '' : 'empty'} ${s.shake ? 'shake' : ''}" ${nativeAttrs(lang)} aria-label="Your sentence">${picked.length
+      ? picked.map((id, k) => `<button class="bd-tile placed" data-action="sc-unpick" data-i="${k}">${esc(byId.get(id).text)}</button>`).join('')
+      : '<span class="bd-placeholder">Tap the words in order</span>'}</div>
+      <div class="bd-bank" ${nativeAttrs(lang)}>${tiles.map((x) => `<button class="bd-tile" data-action="sc-pick-tile" data-id="${x.id}" ${picked.includes(x.id) ? 'disabled' : ''}>${esc(x.text)}</button>`).join('')}</div>
+      <button class="cta pp-next" data-action="sc-check" ${picked.length ? '' : 'disabled'}>Check</button>`;
+  } else {
+    if (!s.options) s.options = sceneOptions(t);
+    answer = `<div class="lc-opts">${s.options.map((o, k) => `<button class="lc-opt ${s.wrong.has(k) ? 'wrong shake' : ''}" data-action="sc-pick" data-i="${k}" ${s.wrong.has(k) ? 'disabled' : ''} ${nativeAttrs(lang)}>${withSlots(o.p.target)}<small class="sc-opt-pron">${esc(o.p.pron || '')}</small></button>`).join('')}</div>`;
+  }
+  const log = s.log.map((x) => bubble(x.who, x.p)).join('');
+  page('home', `${stage}
+    <div class="fc-progress"><span style="width:${Math.round(((nth - (s.answered ? 0 : 1)) / total) * 100)}%"></span></div>
+    <div class="sc-log" aria-live="polite">${log}</div>
+    ${s.answered ? '' : `<section class="sc-cue"><span class="fc-label">Your turn ${nth} of ${total}</span><p class="fc-en">${esc(t.cue)}</p></section>`}
+    ${s.tries ? `<p class="fine center sc-nudge">${s.tries >= 2 ? 'Here it is: the right answer is shown.' : 'Not quite. Try again.'}</p>` : ''}
+    ${answer}
+  `, { back, focus: true });
+  document.querySelector('.sc-log')?.lastElementChild?.scrollIntoView?.({ block: 'nearest' });
+}
+
+// Right answer: it joins the conversation, you hear it, then they reply.
+function sceneRight(first) {
+  const s = scene;
+  const t = s.turns[s.i];
+  s.asked++;
+  if (first) s.firstTry++;
+  s.log.push(t);
+  s.answered = true;
+  if (first) sfx.right(); else sfx.tap();
+  if (canSpeak()) speakPhrase(t.p.id);
+  drawScene();
+}
+
+function sceneWrong() {
+  const s = scene;
+  s.tries++;
+  sfx.wrong();
+  if (s.tries >= 2) { sceneRight(false); return; } // two misses: show it and move on, it just isn't a first try
+  s.shake = true;
+  drawScene();
+  s.shake = false;
+}
+
+function sceneNext() {
+  const s = scene;
+  s.answered = false;
+  tts.stop();
+  sceneAdvance();
+  if (s.i >= s.turns.length) sceneFinish();
+  drawScene();
+}
+
+function sceneFinish() {
+  const s = scene;
+  if (s.result) return;
+  const pct = s.asked ? s.firstTry / s.asked : 0;
+  s.result = { pass: pct >= SCENE_PASS, pct };
+  sfx.stopAmbience();
+  if (s.result.pass) {
+    const code = L.lang.code;
+    const all = store.prefs().badges || {};
+    const mine = { ...(all[code] || {}) };
+    const key = `${s.sitId}:${s.lvl}`;
+    s.result.fresh = !mine[key];
+    mine[key] = mine[key] || Date.now();
+    store.setPref('badges', { ...all, [code]: mine });
+    sfx.done();
+  } else sfx.tap();
+  if (s.quiz && session) { session.right = (session.right || 0) + s.firstTry; session.sceneAsked = s.asked; session.sceneState = 'done'; }
+}
+
+function drawSceneDone(stage) {
+  const s = scene;
+  const lang = L.lang;
+  const sit = C.scenarios.find((x) => x.id === s.sitId);
+  const r = s.result || { pass: false, pct: 0 };
+  const next2 = s.lvl === 1 && level2Open() && sceneFor(s.sitId, 2) && !s.quiz;
+  page('home', `${stage}
+    <section class="done">
+      ${mascot(r.pass ? 'cheer' : 'happy', 'done-mascot')}
+      ${r.pass ? `<div class="sc-badge" aria-hidden="true"><span>${sit.icon}</span><b>${s.lvl}</b></div>` : ''}
+      <h1>${r.pass ? `${esc(sit.label)} · Level ${s.lvl} badge` : 'Nearly there'}</h1>
+      <p>${s.firstTry} of ${s.asked} right the first time. ${r.pass ? (r.fresh ? 'Badge earned.' : 'You already had this badge.') : `You need ${Math.ceil(s.asked * SCENE_PASS)} for the badge. Run it again; they say the same things.`}</p>
+    </section>
+    <div class="done-actions">
+      ${s.quiz ? `<button class="cta" data-action="sc-quiz-finish">See your test result</button>` : `
+      ${next2 ? `<button class="cta" data-action="sc-go2">${icon('play')} Level 2 conversation</button>` : ''}
+      ${r.pass ? '' : `<button class="cta" data-action="sc-again">${icon('replay')} Try again</button>`}
+      <a class="more-btn" href="#/${lang.code}/scenario/${esc(s.sitId)}">Back to ${esc(sit.label)}</a>`}
+    </div>`, { back: sceneBack(), focus: true });
+}
+
+// The card on a situation page: start the conversation, or see the badge.
+function sceneCard(sit, lvl) {
+  const sc = sceneFor(sit.id, lvl);
+  if (!sc) return '';
+  const got = hasBadge(sit.id, lvl);
+  return `<section class="sc-card ${got ? 'done' : ''}">
+    <span class="sc-card-ic">${got ? `<span class="sc-badge small" aria-hidden="true"><span>${sit.icon}</span><b>${lvl}</b></span>` : sc.def.avatar || '💬'}</span>
+    <span class="sc-card-text"><b>${got ? `Badge earned ✓` : 'Conversation'}</b><small>${esc(sc.title)} · ${sc.turns.filter((t) => t.who === 'you').length} turns</small></span>
+    <button class="pill-btn" data-action="sc-open" data-id="${esc(sit.id)}" data-level="${lvl}">${icon('play')}<span>${got ? 'Again' : 'Start'}</span></button>
+  </section>`;
+}
+const sitBadges = (sit) => [1, 2].filter((n) => hasBadge(sit.id, n)).map((n) => `<span class="sit-badge" title="Level ${n} conversation badge">${n}</span>`).join('');
+
+// Last part of the Level 2 test: a conversation from a situation that has one.
+function quizScene() {
+  const s = session;
+  if (s.sceneSit === undefined) {
+    const opts = shuffle(C.scenarios.filter((x) => sceneFor(x.id, 1)));
+    s.sceneSit = opts[0]?.id || null;
+  }
+  return s.sceneSit;
+}
+function drawQuizScene() {
+  const lang = L.lang;
+  const sitId = session.sceneSit;
+  const sit = C.scenarios.find((x) => x.id === sitId);
+  session.sceneState = 'pending';
+  page('home', `<section class="done">${mascot('happy', 'done-mascot')}<h1>Last part: a conversation</h1>
+    <p>${sit.icon} ${esc(sit.label)}. They speak ${esc(lang.name)}; you answer. Your first-try answers count toward the test result.</p></section>
+    <div class="done-actions"><button class="cta" data-action="sc-quiz-start">${icon('play')} Start</button></div>`, { back: `#/${lang.code}`, focus: true });
 }
 
 /* ---------- flight prep: Core crash course, rescue kit, cheat sheet ---------- */
@@ -2710,6 +2949,36 @@ document.addEventListener('click', (e) => {
     go(`#/${L.lang.code}/session`);
   } else if (a === 'sit-quiz') {
     startQuiz();
+  } else if (a === 'sc-open') {
+    startScene(btn.dataset.id, Number(btn.dataset.level));
+  } else if (a === 'sc-start') {
+    scene.i = -1; sceneAdvance(); sfx.ambience(scene.def.ambience); drawScene();
+  } else if (a === 'sc-sound') {
+    if (sfx.ambienceOn()) sfx.stopAmbience(); else sfx.ambience(scene.def.ambience);
+    drawScene();
+  } else if (a === 'sc-pick') {
+    const o = scene.options[Number(btn.dataset.i)];
+    if (o.ok) sceneRight(scene.tries === 0); else { scene.wrong.add(Number(btn.dataset.i)); sceneWrong(); }
+  } else if (a === 'sc-pick-tile') {
+    if (scene?.build) { scene.build.picked.push(btn.dataset.id); sfx.tap(); drawScene(); }
+  } else if (a === 'sc-unpick') {
+    if (scene?.build) { scene.build.picked.splice(Number(btn.dataset.i), 1); drawScene(); }
+  } else if (a === 'sc-check') {
+    const t = scene.turns[scene.i];
+    const byId = new Map(scene.build.tiles.map((x) => [x.id, x]));
+    const words = scene.build.picked.map((id) => byId.get(id).text);
+    if (buildIsRight(t.p.target, words)) sceneRight(scene.tries === 0);
+    else { scene.build.picked = []; sceneWrong(); }
+  } else if (a === 'sc-next') {
+    sceneNext();
+  } else if (a === 'sc-again') {
+    startScene(scene.sitId, scene.lvl);
+  } else if (a === 'sc-go2') {
+    startScene(scene.sitId, 2);
+  } else if (a === 'sc-quiz-start') {
+    startScene(session.sceneSit, 1, { quiz: true });
+  } else if (a === 'sc-quiz-finish') {
+    go(`#/${L.lang.code}/session`);
   } else if (a === 'sit-level') {
     sitLevel[btn.dataset.id] = Number(btn.dataset.level);
     viewScenario(btn.dataset.id);
@@ -2900,6 +3169,7 @@ async function route() {
   stopPlayerAudio();
   pl = null;
   const { parts, query } = parseRoute();
+  if (parts[1] !== 'scene') sfx.stopAmbience();
   const [code, sectionName, arg] = parts;
 
   if (!code) {
@@ -2924,6 +3194,7 @@ async function route() {
   else if (sectionName === 'phrases') viewPhrases(query);
   else if (sectionName === 'scenarios') viewScenarios();
   else if (sectionName === 'scenario') viewScenario(arg);
+  else if (sectionName === 'scene') viewScene(arg, parts[3]);
   else if (sectionName === 'more') viewMore();
   else if (sectionName === 'race') viewRace();
   else if (sectionName === 'progress') viewProgress();

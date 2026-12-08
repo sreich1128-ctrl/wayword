@@ -44,9 +44,10 @@ export async function loadContent() {
     getJSON('flight.json').catch(() => ({ rescue: [] })),
   ]);
   // Word banks and replies (2026-10-13 expansion). Optional: the app works without them.
-  const [vocab, replies] = await Promise.all([
+  const [vocab, replies, scenes] = await Promise.all([
     getJSON('vocab.json').catch(() => ({ banks: {}, words: [] })),
     getJSON('replies.json').catch(() => ({ replies: [] })),
+    getJSON('scenes.json').catch(() => ({ scenes: {} })),
   ]);
 
   const conceptById = new Map(concepts.map((c, i) => [c.id, { ...c, order: i }]));
@@ -73,6 +74,7 @@ export async function loadContent() {
     flight,
     vocab,
     replies: replies.replies || [],
+    scenes: scenes.scenes || {},
   };
 }
 

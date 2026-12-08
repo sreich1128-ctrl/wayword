@@ -35,7 +35,70 @@ function note(freq, start, dur = 0.14, gain = 0.12, type = 'sine') {
 // Only after a real tap (browsers refuse otherwise); iPhones don't vibrate for web apps at all.
 const buzz = (pattern) => { try { if (navigator.userActivation?.hasBeenActive !== false) navigator.vibrate?.(pattern); } catch { /* not supported */ } };
 
+// Room tone for a conversation scene: a soft murmur with the odd cup clink, footstep and
+// espresso hiss. Synthesised (no files). Starts from a tap; muted with More → Sounds.
+let amb = null;
+function noiseBuffer(a) {
+  const buf = a.createBuffer(1, a.sampleRate * 2, a.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  return buf;
+}
+function burst(a, dest, { type, freq, dur, gain, delay = 0 }) {
+  const t = a.currentTime + delay;
+  const src = a.createBufferSource(); src.buffer = noiseBuffer(a);
+  const f = a.createBiquadFilter(); f.type = type; f.frequency.value = freq;
+  const g = a.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(gain, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(f).connect(g).connect(dest);
+  src.start(t); src.stop(t + dur + 0.05);
+}
+const AMBIENCE = {
+  cafe: {
+    murmur: [520, 0.05],
+    events: [
+      (a, d) => { const t = a.currentTime; [2637, 3520].forEach((fr, i) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = fr; g.gain.setValueAtTime(0.0001, t + i * 0.05); g.gain.exponentialRampToValueAtTime(0.03, t + i * 0.05 + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.05 + 0.35); o.connect(g).connect(d); o.start(t + i * 0.05); o.stop(t + i * 0.05 + 0.4); }); },
+      (a, d) => { burst(a, d, { type: 'lowpass', freq: 240, dur: 0.12, gain: 0.07 }); burst(a, d, { type: 'lowpass', freq: 240, dur: 0.12, gain: 0.06, delay: 0.42 }); burst(a, d, { type: 'lowpass', freq: 240, dur: 0.12, gain: 0.05, delay: 0.84 }); },
+      (a, d) => burst(a, d, { type: 'highpass', freq: 3500, dur: 1.1, gain: 0.025 }),
+    ],
+  },
+};
+
 export const sfx = {
+  // Room tone for a scene ('cafe'). Safe to call twice; stop() fades it out.
+  ambience(kind) {
+    this.stopAmbience();
+    const def = AMBIENCE[kind];
+    const a = on() && def ? audio() : null;
+    if (!a) return;
+    const master = a.createGain(); master.gain.value = 0.0001; master.connect(a.destination);
+    master.gain.exponentialRampToValueAtTime(1, a.currentTime + 1.2);
+    const src = a.createBufferSource(); src.buffer = noiseBuffer(a); src.loop = true;
+    const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = def.murmur[0]; bp.Q.value = 0.7;
+    const g = a.createGain(); g.gain.value = def.murmur[1];
+    const lfo = a.createOscillator(); lfo.frequency.value = 0.18;
+    const lg = a.createGain(); lg.gain.value = def.murmur[1] * 0.5;
+    lfo.connect(lg).connect(g.gain);
+    src.connect(bp).connect(g).connect(master);
+    src.start(); lfo.start();
+    amb = { a, master, src, lfo, timer: 0, on: true };
+    const next = () => {
+      if (!amb?.on) return;
+      def.events[Math.floor(Math.random() * def.events.length)](a, master);
+      amb.timer = setTimeout(next, 1800 + Math.random() * 3800);
+    };
+    amb.timer = setTimeout(next, 1500);
+  },
+  stopAmbience() {
+    if (!amb) return;
+    const { a, master, src, lfo, timer } = amb;
+    amb.on = false; clearTimeout(timer);
+    try { master.gain.setTargetAtTime(0.0001, a.currentTime, 0.15); src.stop(a.currentTime + 0.8); lfo.stop(a.currentTime + 0.8); } catch { /* already stopped */ }
+    amb = null;
+  },
+  ambienceOn() { return !!amb; },
   enabled: on,
   set(onOff) { store.setPref('sfx', !!onOff); },
   // A light tick for placing a tile or a chip.

@@ -100,6 +100,22 @@ for (const s of scenarios) {
   for (const id of s.concepts) if (!ids.has(id)) errors.push(`scenario ${s.id}: unknown concept ${id}`);
   for (const id of s.counts || []) if (!s.concepts.includes(id)) errors.push(`scenario ${s.id}: counts ${id}, which isn't in its concepts`);
 }
+const replyIds = new Set(replies.map((r) => r.id));
+const sitIds = new Set(scenarios.map((x) => x.id));
+const scenes = existsSync(new URL('../content/scenes.json', import.meta.url)) ? read('scenes.json').scenes : {};
+for (const [sid, sc] of Object.entries(scenes)) {
+  if (!sitIds.has(sid)) errors.push(`scenes.json: unknown situation ${sid}`);
+  for (const lvl of ['1', '2']) {
+    const turns = sc[lvl]?.turns;
+    if (!turns) continue;
+    if (!turns.some((t) => t.who === 'you')) errors.push(`scene ${sid}/${lvl}: no turn for you`);
+    for (const t of turns) {
+      if (t.who === 'them') { if (!replyIds.has(t.reply) && !ids.has(t.reply)) errors.push(`scene ${sid}/${lvl}: unknown line ${t.reply}`); }
+      else if (t.who === 'you') { if (!ids.has(t.say)) errors.push(`scene ${sid}/${lvl}: unknown concept ${t.say}`); if (!t.cue) errors.push(`scene ${sid}/${lvl}: ${t.say} needs a cue`); for (const x of t.also || []) if (!ids.has(x)) errors.push(`scene ${sid}/${lvl}: unknown also ${x}`); }
+      else errors.push(`scene ${sid}/${lvl}: a turn needs who: you or them`);
+    }
+  }
+}
 for (const w of vocab.words) for (const b of w.banks) if (!vocab.banks[b]) errors.push(`vocab ${w.id}: unknown bank ${b}`);
 for (const r of replies) if (r.same_as && !ids.has(r.same_as)) errors.push(`reply ${r.id}: same_as unknown concept ${r.same_as}`);
 for (const id of flight.rescue || []) if (!ids.has(id)) errors.push(`flight.json: unknown rescue concept ${id}`);
