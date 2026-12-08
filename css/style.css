@@ -1303,3 +1303,8 @@ h1, h2, .row-title, .fc-en, .native { letter-spacing: -.01em; }
 .sc-card-text small { color: var(--muted); }
 .sit-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-left: 6px; border-radius: 50%; font-size: 11px; font-weight: 800; color: #5b3a00; background: #fbbf24; vertical-align: 1px; }
 @media (prefers-reduced-motion: reduce) { .sc-backdrop span, .sc-avatar, .sc-badge { animation: none; } }
+
+.sc-mic { margin: 8px 0 4px; }
+.sc-voice-toggle { margin: 6px 0; }
+.sc-model { display: grid; gap: 4px; padding: 12px 14px; margin: 8px 0; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+.sc-self { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }

@@ -1687,7 +1687,7 @@ const sceneBack = () => (scene?.quiz ? `#/${L.lang.code}/session` : `#/${L.lang.
 // Move to the next "you" turn, letting them speak first. Call from a tap so audio is allowed.
 function sceneAdvance() {
   const s = scene;
-  s.tries = 0; s.wrong = new Set(); s.build = null; s.options = null;
+  s.tries = 0; s.wrong = new Set(); s.build = null; s.options = null; s.mic = null; s.heard = '';
   s.i++;
   let last = null;
   while (s.i < s.turns.length && s.turns[s.i].who === 'them') { last = s.turns[s.i]; s.log.push(last); s.i++; }
@@ -1697,6 +1697,41 @@ function sceneAdvance() {
 function sceneAnswerMode(t) {
   if (scene.lvl === 2 && canBuildPhrase(t.p.target, !!L.lang.meta.no_spaces)) return 'build';
   return 'pick';
+}
+
+// Answering out loud. Marked automatically when this phone's speech check gives words back;
+// otherwise you hear the right version and rate yourself (not allowed inside the test).
+const sceneGradable = () => mic.canRecognize && ['recognize', 'both'].includes(mic.micMode());
+const sceneCanSpeak = () => canPracticeAloud() && (!scene?.quiz || sceneGradable());
+const sceneSpeakPref = () => { const v = store.prefs().sceneSpeak; return v === undefined ? sceneGradable() : !!v; };
+const sceneSpeaking = () => sceneCanSpeak() && sceneSpeakPref() && scene.optionsTurn !== scene.i;
+const SPOKEN_PASS = 0.75;
+
+function sceneMic() {
+  const s = scene;
+  if (s.mic?.rec) { s.mic.finishing = true; drawScene(); capture?.stop(); return; }
+  const wasOn = sfx.ambienceOn(); // the room tone would drown out the speech check
+  if (wasOn) sfx.stopAmbience();
+  const run = { rec: true, live: false, finishing: false, interim: '', err: '' };
+  s.mic = run;
+  const here = () => scene === s && s.mic === run && /\/scene\//.test(location.hash);
+  startCapture((text) => { if (here()) { run.interim = text; drawScene(); } }, (take) => {
+    if (wasOn && /\/scene\//.test(location.hash) && !s.result) sfx.ambience(s.def.ambience);
+    if (!here()) return;
+    run.rec = false; run.finishing = false; run.interim = '';
+    const t = s.turns[s.i];
+    if (take.transcript) {
+      const options = [t.p, ...(t.also || []).map((id) => L.byId.get(id)).filter(Boolean)];
+      const score = Math.max(...options.map((o) => mic.compare(o.target, take.transcript, { charMode: !!L.lang.meta.no_spaces, alt: o.reading }).score));
+      s.heard = take.transcript;
+      if (score >= SPOKEN_PASS) { s.mic = null; sceneRight(s.tries === 0); } else sceneWrong();
+      return;
+    }
+    if (take.url) { run.take = take; if (canSpeak()) speakPhrase(t.p.id); drawScene(); return; } // no words came back: hear it, then rate yourself
+    run.err = mic.explain(take) || 'Nothing came through. Tap the mic and try again.';
+    drawScene();
+  }, () => { if (here()) { run.live = true; drawScene(); } });
+  drawScene();
 }
 
 function sceneOptions(t) {
@@ -1734,6 +1769,7 @@ function drawScene() {
         <p class="ns-k">Conversation</p>
         <h2>${esc(s.title)}</h2>
         <p class="ns-sub">${s.turns.filter((t) => t.who === 'you').length} turns. They speak ${esc(lang.name)}; you answer with what you've learned. You'll see what to do in English, never the answer.${s.quiz ? ' Your first-try answers count toward the test.' : ''}</p>
+        ${sceneCanSpeak() ? `<button class="pill-btn sc-voice-toggle" data-action="sc-speak-toggle">${icon('mic')}<span>Answer out loud: ${sceneSpeakPref() ? 'On' : 'Off'}</span></button><p class="fine">${sceneGradable() ? 'Your phone checks what you say.' : 'Your phone can’t check words here, so you hear the right version and rate yourself.'} You can switch to tapping at any turn.</p>` : ''}
         <button class="cta" data-action="sc-start">${icon('play')} Walk in</button>
       </section>`, { back, focus: true });
     return;
@@ -1746,6 +1782,16 @@ function drawScene() {
   let answer;
   if (s.answered) {
     answer = `<button class="cta" data-action="sc-next">${icon('chev')} ${s.i + 1 >= s.turns.length ? 'Finish' : 'Next'}</button>`;
+  } else if (sceneSpeaking()) {
+    const m = s.mic || {};
+    answer = m.take ? `<section class="sc-model"><span class="fc-label">How it's said</span><b class="sc-target" ${nativeAttrs(lang)}>${withSlots(t.p.target)}</b><small class="sc-pron">${esc(t.p.pron || '')}</small>
+        <div class="sc-self"><button class="pill-btn" data-action="hear-me">${icon('play')}<span>Hear yourself</span></button><button class="pill-btn" data-action="speak" data-id="${esc(t.p.id)}" data-key="${esc(t.p.key)}">${icon('play')}<span>Hear it again</span></button></div></section>
+      <p class="fine center">Did you say it like that?</p>
+      <div class="fc-actions rate"><button class="fc-btn again" data-action="sc-self" data-ok="0"><b>Not yet</b></button><button class="fc-btn got" data-action="sc-self" data-ok="1"><b>Got it</b></button></div>`
+      : `<div class="pp-stage sc-mic"><button class="mic-big pp-big ${m.rec ? (m.live ? 'rec' : 'rec warming') : ''} ${m.finishing ? 'finishing' : ''}" data-action="sc-mic" aria-label="${m.rec ? 'Stop' : 'Start speaking'}">${icon(m.rec ? 'stop' : 'mic')}</button>
+        <span class="pp-hint">${micState(m.rec, m.finishing, m.interim, 'Tap, then say it out loud', m.live)}</span>
+        ${m.err ? `<p class="take-verdict">${esc(m.err)}</p>` : ''}${m.rec ? '' : micPrimer()}</div>
+      <button class="more-btn" data-action="sc-options">Use the options instead</button>`;
   } else if (mode === 'build') {
     if (!s.build) {
       const others = shuffle(L.phrases.filter((x) => !x.missing && x.id !== t.p.id)).slice(0, 12).map((x) => x.target);
@@ -1762,15 +1808,16 @@ function drawScene() {
     if (!s.options) s.options = sceneOptions(t);
     answer = `<div class="lc-opts">${s.options.map((o, k) => `<button class="lc-opt ${s.wrong.has(k) ? 'wrong shake' : ''}" data-action="sc-pick" data-i="${k}" ${s.wrong.has(k) ? 'disabled' : ''} ${nativeAttrs(lang)}>${withSlots(o.p.target)}<small class="sc-opt-pron">${esc(o.p.pron || '')}</small></button>`).join('')}</div>`;
   }
+  if (!s.answered && !sceneSpeaking() && sceneCanSpeak() && sceneSpeakPref()) answer += `<button class="more-btn" data-action="sc-voice">${icon('mic')} Answer out loud instead</button>`;
   const log = s.log.map((x) => bubble(x.who, x.p)).join('');
   page('home', `${stage}
     <div class="fc-progress"><span style="width:${Math.round(((nth - (s.answered ? 0 : 1)) / total) * 100)}%"></span></div>
     <div class="sc-log" aria-live="polite">${log}</div>
     ${s.answered ? '' : `<section class="sc-cue"><span class="fc-label">Your turn ${nth} of ${total}</span><p class="fc-en">${esc(t.cue)}</p></section>`}
-    ${s.tries ? `<p class="fine center sc-nudge">${s.tries >= 2 ? 'Here it is: the right answer is shown.' : 'Not quite. Try again.'}</p>` : ''}
+    ${s.tries && !s.answered ? `<p class="fine center sc-nudge">${s.heard ? `I heard “${esc(s.heard)}”. ` : ''}Not quite. Try again.${sceneSpeaking() && t.p.pron ? ` Hint: <b>${esc(t.p.pron)}</b>` : ''}</p>` : ''}
     ${answer}
   `, { back, focus: true });
-  document.querySelector('.sc-log')?.lastElementChild?.scrollIntoView?.({ block: 'nearest' });
+  (document.querySelector('.sc-cue') || document.querySelector('.sc-log')?.lastElementChild)?.scrollIntoView?.({ block: s.answered ? 'nearest' : 'center' });
 }
 
 // Right answer: it joins the conversation, you hear it, then they reply.
@@ -2971,6 +3018,17 @@ document.addEventListener('click', (e) => {
     else { scene.build.picked = []; sceneWrong(); }
   } else if (a === 'sc-next') {
     sceneNext();
+  } else if (a === 'sc-mic') {
+    sceneMic();
+  } else if (a === 'sc-options') {
+    capture?.stop(); scene.optionsTurn = scene.i; scene.mic = null; drawScene();
+  } else if (a === 'sc-voice') {
+    scene.optionsTurn = -1; scene.mic = null; drawScene();
+  } else if (a === 'sc-speak-toggle') {
+    store.setPref('sceneSpeak', !sceneSpeakPref()); drawScene();
+  } else if (a === 'sc-self') {
+    scene.mic = null;
+    if (btn.dataset.ok === '1') sceneRight(scene.tries === 0); else sceneWrong();
   } else if (a === 'sc-again') {
     startScene(scene.sitId, scene.lvl);
   } else if (a === 'sc-go2') {
