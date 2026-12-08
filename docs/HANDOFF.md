@@ -1,8 +1,8 @@
-# Wayword handoff, updated 2026-12-05 (v61)
+# Wayword handoff, updated 2026-12-05 (v62)
 
 A short orientation for whoever picks this up next (human or AI). **Read "Current state" first.** The sections below it were written in October and are kept for the code map and history; where they disagree with "Current state", "Current state" wins.
 
-## Current state (2026-12-05, v61)
+## Current state (2026-12-05, v62)
 
 **What the app is now.** A speaking-first travel phrasebook in 9 languages, with a cartoony, game-like feel (mascot, 3D buttons, sounds, combo, scoreboard). Two levels per language:
 - **Level 1 · Basic:** 155 phrases in 15 situations, with swap-in variations and replies you'll hear.
@@ -35,7 +35,7 @@ A short orientation for whoever picks this up next (human or AI). **Read "Curren
 **Open items, in rough priority.**
 1. **Owner's lost progress.** Offered: a restore file marking Level 1 as learned in the languages he had at Level 2 (Spanish and Portuguese; Hebrew and French in progress). Waiting for him to say which.
 2. **Quality of the drafts.** Everything added since October is unchecked by a native speaker: about 229 draft phrases, 84 replies and 173 variations per language. Not yet done: a ChatGPT review pass of Level 1 repairs and Level 2 (review sheets: `node scripts/review-sheets.mjs`), the Tatoeba check for Level 2 batches 3–4 (`node scripts/crosscheck.mjs`, slow), native review of lines whose `qa` starts with PRIORITY REVIEW.
-3. **Brazilian Portuguese (all text drafted 2026-12-05, v61).** Hidden, draft-only: 285 phrases, 86 replies, 173 variations, 73 words in `content/added/pt-BR.json`, complete against the concept lists. See `docs/PTBR_NOTES.md`. Preview with `?preview=1`; not in `sw.js` `LANGS`; do not ship until a native check and the recording (sound guide done; voices chosen: Fernanda L1, Davi L2, by voice_id, not yet recorded).
+3. **Brazilian Portuguese (all text drafted 2026-12-05, v62).** Hidden, draft-only: 285 phrases, 86 replies, 173 variations, 73 words in `content/added/pt-BR.json`, complete against the concept lists. See `docs/PTBR_NOTES.md`. Preview with `?preview=1`; not in `sw.js` `LANGS`; do not ship until a native check and the recording (sound guide done; voices chosen: Fernanda L1, Davi L2, by voice_id, not yet recorded).
 3b. **More recorded voices.** Portuguese drafts and Level 2; then the other languages (the owner's ElevenLabs account has voices for it, ru, ja, ar, ro; French is done; Hebrew failed an earlier listening test). Ask before spending credits and do a 3-phrase listening test first.
 4. **Karaoke word timings.** `scripts/align-audio.mjs` is ready, but the ElevenLabs key lacks the Forced Alignment permission; until then timing is estimated.
 5. **Hearing-aid mic bug** (owner's dad): not reproduced; the app now says when the mic switches mid-take. Needs his phone and hearing-aid details and a Mic check result.
@@ -169,5 +169,5 @@ Use `docs/ADD_A_LANGUAGE_PROMPT.md` with the owner's AI tool. Copy the file verb
 Then run `npm run validate`.
 
 
-## Conversations (pilot, 2026-12-08, v61)
-End-of-situation practice: `content/scenes.json` (language-free scripts: `them` = reply/concept ids, `you` = concept ids + English cue), player in js/app.js ("conversations" section; route `#/<lang>/scene/<sit>/<level>`), room tone in js/sfx.js (`sfx.ambience('cafe')`, synthesised). Level 1 = pick the answer, Level 2 = build it from tiles. 80% first-try earns a badge (`prefs.badges[lang]['cafe:1']`), shown on the situation page and rows. The Level 2 test ends with a Level 1 conversation whose first-try answers add to the score. Only the Cafe has scenes so far; they work in every language that has the phrases, with existing recordings. See docs/CONVERSATIONS.md.
+## Conversations (pilot, 2026-12-08, v62)
+End-of-situation practice: `content/scenes.json` (language-free scripts: `them` = reply/concept ids, `you` = concept ids + English cue), player in js/app.js ("conversations" section; route `#/<lang>/scene/<sit>/<level>`), room tone in js/sfx.js (`sfx.ambience('cafe')`, synthesised). Level 1 = pick the answer, Level 2 = build it from tiles. 80% first-try earns a badge (`prefs.badges[lang]['cafe:1']`), shown on the situation page and rows. The Level 2 test ends with a Level 1 conversation whose first-try answers add to the score. All 15 situations have scenes (both levels); they work in every language that has the phrases, with existing recordings. See docs/CONVERSATIONS.md.

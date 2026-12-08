@@ -1726,7 +1726,7 @@ function drawScene() {
       <div class="sc-backdrop" aria-hidden="true">${(s.def.backdrop || []).map((e, i) => `<span style="--i:${i}">${e}</span>`).join('')}</div>
       <div class="sc-avatar" aria-hidden="true">${s.def.avatar || '🙂'}</div>
       <div class="sc-place"><b>${esc(sit.label)} · Level ${s.lvl}</b><small>${esc(s.def.place || '')}</small></div>
-      ${sfx.enabled() ? `<button class="sc-sound ${sfx.ambienceOn() ? 'on' : ''}" data-action="sc-sound" aria-label="Room sounds">${sfx.ambienceOn() ? '🔊' : '🔈'}</button>` : ''}
+      ${sfx.enabled() && s.def.ambience ? `<button class="sc-sound ${sfx.ambienceOn() ? 'on' : ''}" data-action="sc-sound" aria-label="Room sounds">${sfx.ambienceOn() ? '🔊' : '🔈'}</button>` : ''}
     </section>`;
   if (s.i === -1) {
     page('home', `${stage}

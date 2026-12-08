@@ -1,4 +1,4 @@
-# Conversations (pilot: Cafe, 2026-12-08)
+# Conversations (all 15 situations, 2026-12-08)
 
 **What:** a short scripted exchange at the end of each situation and level. They speak (existing reply recordings), you answer with what you've learned. Picture header, avatar, synthesised room tone (muted with More → Sounds or the speaker button).
 
@@ -8,4 +8,8 @@
 
 **Test:** the Level 2 test finishes with a Level 1 conversation from a random situation that has a scene; its first-try answers add to the 20 questions (pass = 80% of all).
 
-**Not done:** scenes for the other 14 situations (about 5 to 8 turns each, both levels); the Level 2 conversation isn't in the test; no spoken answers yet (mic); real artwork instead of emoji; ambience only for the cafe (add kinds in `AMBIENCE` in js/sfx.js); a passport page of badges; whether badges should gate Level 2 (not now).
+**Coverage:** every situation has a Level 1 and a Level 2 scene (30 in all, 5 to 6 turns each); all 30 resolve in all 10 languages (checked from the data; 'sceneFor' still hides any scene a language can't fully play). Played through end to end in Spanish for all 30. Ambience kinds in js/sfx.js: cafe, restaurant, bar, station, airport, street, hotel, shop, barber; Basics and Help & emergencies are silent on purpose.
+
+**Writing rules learned:** only whole phrases for 'you' turns (the validator rejects patterns with a blank); put near-duplicates in 'also' so a second right answer is never marked wrong; 'them' lines come from replies.json (recorded) or any concept id. Flirting teaches taking a no gracefully (okay / nice meeting you). Help & emergencies scenes are practice only and should get a native check like the rest of that situation.
+
+**Not done:** spoken answers (mic); real artwork instead of emoji; a passport page of badges; scenes only use existing replies, so some exchanges are a little loose (e.g. a reply fits the situation but not exactly the question). Add a reply to content/replies.json plus a draft per language if a scene needs a tighter line. Whether badges should gate Level 2 is still open (not now). Level 2 conversation isn't part of the Level 2 test (Level 1 only).

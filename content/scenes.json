@@ -128,6 +128,1647 @@
         "🪴",
         "🧁"
       ]
+    },
+    "basics": {
+      "place": "A friendly stranger on a quiet street",
+      "ambience": null,
+      "avatar": "🙂",
+      "backdrop": [
+        "👋",
+        "💬",
+        "🌤️",
+        "🌳"
+      ],
+      "1": {
+        "title": "Get by when you don't understand",
+        "turns": [
+          {
+            "who": "them",
+            "reply": "hello"
+          },
+          {
+            "who": "you",
+            "say": "hello",
+            "cue": "Greet them back.",
+            "also": [
+              "good_morning",
+              "good_evening"
+            ]
+          },
+          {
+            "who": "them",
+            "reply": "how_are_you"
+          },
+          {
+            "who": "you",
+            "say": "and_you",
+            "cue": "Ask how they are.",
+            "also": [
+              "how_are_you"
+            ]
+          },
+          {
+            "who": "them",
+            "reply": "how_long_staying"
+          },
+          {
+            "who": "you",
+            "say": "say_again",
+            "cue": "Ask them to say that again.",
+            "also": [
+              "dont_understand"
+            ]
+          },
+          {
+            "who": "them",
+            "reply": "how_long_staying"
+          },
+          {
+            "who": "you",
+            "say": "speak_slowly",
+            "cue": "Ask them to go more slowly."
+          },
+          {
+            "who": "them",
+            "reply": "youre_welcome"
+          },
+          {
+            "who": "you",
+            "say": "thank_you",
+            "cue": "Thank them for being patient."
+          },
+          {
+            "who": "them",
+            "reply": "goodbye"
+          },
+          {
+            "who": "you",
+            "say": "goodbye",
+            "cue": "Say goodbye."
+          }
+        ]
+      },
+      "2": {
+        "title": "Keep a conversation going",
+        "turns": [
+          {
+            "who": "them",
+            "reply": "how_long_staying"
+          },
+          {
+            "who": "you",
+            "say": "l2_didnt_catch",
+            "cue": "Say you missed the last part."
+          },
+          {
+            "who": "them",
+            "reply": "l2_which_part"
+          },
+          {
+            "who": "you",
+            "say": "l2_last_word",
+            "cue": "Ask for the last word again."
+          },
+          {
+            "who": "them",
+            "reply": "l2_thats_right"
+          },
+          {
+            "who": "you",
+            "say": "l2_and_then",
+            "cue": "Ask what comes next."
+          },
+          {
+            "who": "you",
+            "say": "l2_someone_english",
+            "cue": "Ask if someone speaks English."
+          },
+          {
+            "who": "them",
+            "reply": "l2_let_me_ask"
+          },
+          {
+            "who": "you",
+            "say": "thank_you",
+            "cue": "Thank them."
+          },
+          {
+            "who": "you",
+            "say": "l2_never_mind",
+            "cue": "Say never mind, thank you."
+          }
+        ]
+      }
+    },
+    "emergency": {
+      "place": "A passer-by stops to help",
+      "ambience": null,
+      "avatar": "🧑‍⚕️",
+      "backdrop": [
+        "🆘",
+        "🚑",
+        "🏥",
+        "💊"
+      ],
+      "1": {
+        "title": "Ask for help",
+        "turns": [
+          {
+            "who": "you",
+            "say": "help_me",
+            "cue": "Ask a passer-by for help.",
+            "also": [
+              "help_shout"
+            ]
+          },
+          {
+            "who": "them",
+            "reply": "what_happened"
+          },
+          {
+            "who": "you",
+            "say": "not_well",
+            "cue": "Say you don't feel well."
+          },
+          {
+            "who": "them",
+            "reply": "where_hurt"
+          },
+          {
+            "who": "you",
+            "say": "hurts_here",
+            "cue": "Say it hurts here."
+          },
+          {
+            "who": "you",
+            "say": "need_ambulance",
+            "cue": "Ask for an ambulance.",
+            "also": [
+              "need_doctor"
+            ]
+          },
+          {
+            "who": "them",
+            "reply": "wait_here"
+          },
+          {
+            "who": "you",
+            "say": "okay",
+            "cue": "Say okay."
+          }
+        ]
+      },
+      "2": {
+        "title": "Describe what's wrong",
+        "turns": [
+          {
+            "who": "them",
+            "reply": "where_hurt"
+          },
+          {
+            "who": "you",
+            "say": "hurts_here",
+            "cue": "Say it hurts here."
+          },
+          {
+            "who": "them",
+            "reply": "l2_when_start"
+          },
+          {
+            "who": "you",
+            "say": "l2_dont_know_when",
+            "cue": "Say you don't know exactly when."
+          },
+          {
+            "who": "them",
+            "reply": "l2_any_allergies"
+          },
+          {
+            "who": "you",
+            "say": "no",
+            "cue": "Say no."
+          },
+          {
+            "who": "them",
+            "reply": "l2_have_insurance"
+          },
+          {
+            "who": "you",
+            "say": "yes",
+            "cue": "Say yes."
+          },
+          {
+            "who": "them",
+            "reply": "wait_here"
+          },
+          {
+            "who": "you",
+            "say": "l2_getting_worse",
+            "cue": "Say it's getting worse."
+          },
+          {
+            "who": "you",
+            "say": "l2_urgent_help",
+            "cue": "Say you need urgent medical attention."
+          }
+        ]
+      }
+    },
+    "restaurant": {
+      "place": "A small restaurant at lunchtime",
+      "ambience": "restaurant",
+      "avatar": "🧑‍🍳",
+      "backdrop": [
+        "🍝",
+        "🍷",
+        "🥖",
+        "🕯️"
+      ],
+      "1": {
+        "title": "Order and pay",
+        "turns": [
+          {
+            "who": "them",
+            "reply": "hello"
+          },
+          {
+            "who": "you",
+            "say": "menu_please",
+            "cue": "Ask for the menu."
+          },
+          {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
+            "who": "you",
+            "say": "water",
+            "cue": "Ask for water."
+          },
+          {
+            "who": "them",
+            "reply": "here_you_go"
+          },
+          {
+            "who": "you",
+            "say": "thank_you",
+            "cue": "Thank them."
+          },
+          {
+            "who": "them",
+            "reply": "anything_else"
+          },
+          {
+            "who": "you",
+            "say": "bill",
+            "cue": "Ask for the check.",
+            "also": [
+              "no_thank_you"
+            ]
+          },
+          {
+            "who": "them",
+            "reply": "card_or_cash"
+          },
+          {
+            "who": "you",
+            "say": "pay_card",
+            "cue": "Ask to pay by card.",
+            "also": [
+              "apple_pay"
+            ]
+          },
+          {
+            "who": "them",
+            "reply": "receipt_question"
+          },
+          {
+            "who": "you",
+            "say": "no_thank_you",
+            "cue": "Say no, thanks."
+          }
+        ]
+      },
+      "2": {
+        "title": "Dietary needs and a bill mistake",
+        "turns": [
+          {
+            "who": "you",
+            "say": "l2_wait_table",
+            "cue": "Ask how long the wait is."
+          },
+          {
+            "who": "them",
+            "reply": "l2_about_twenty"
+          },
+          {
+            "who": "you",
+            "say": "l2_name_down",
+            "cue": "Ask them to put your name down."
+          },
+          {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
+            "who": "you",
+            "say": "dairy",
+            "cue": "Ask if this has dairy."
+          },
+          {
+            "who": "them",
+            "reply": "l2_yes_it_does"
+          },
+          {
+            "who": "you",
+            "say": "l2_cant_eat_dairy",
+            "cue": "Say you can't eat dairy."
+          },
+          {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
+            "who": "you",
+            "say": "l2_bill_mistake",
+            "cue": "Say there's a mistake on the bill."
+          },
+          {
+            "who": "them",
+            "reply": "l2_which_item"
+          },
+          {
+            "who": "you",
+            "say": "l2_didnt_order",
+            "cue": "Say you didn't order this."
+          }
+        ]
+      }
+    },
+    "transport": {
+      "place": "A busy train station",
+      "ambience": "station",
+      "avatar": "🧑‍✈️",
+      "backdrop": [
+        "🚆",
+        "🎫",
+        "🚌",
+        "🧳"
+      ],
+      "1": {
+        "title": "Buy a ticket",
+        "turns": [
+          {
+            "who": "you",
+            "say": "excuse_me",
+            "cue": "Get the clerk's attention."
+          },
+          {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
+            "who": "you",
+            "say": "next_departure",
+            "cue": "Ask when the next one leaves."
+          },
+          {
+            "who": "them",
+            "reply": "starts_at"
+          },
+          {
+            "who": "you",
+            "say": "which_platform",
+            "cue": "Ask which platform."
+          },
+          {
+            "who": "you",
+            "say": "how_long_trip",
+            "cue": "Ask how long it takes."
+          },
+          {
+            "who": "them",
+            "reply": "cash_or_card"
+          },
+          {
+            "who": "you",
+            "say": "pay_card",
+            "cue": "Ask to pay by card.",
+            "also": [
+              "apple_pay"
+            ]
+          },
+          {
+            "who": "them",
+            "reply": "here_you_go"
+          },
+          {
+            "who": "you",
+            "say": "thank_you",
+            "cue": "Thank them."
+          }
+        ]
+      },
+      "2": {
+        "title": "Connections and a taxi ride",
+        "turns": [
+          {
+            "who": "you",
+            "say": "l2_ticket_machine",
+            "cue": "Ask where the ticket machine is."
+          },
+          {
+            "who": "them",
+            "reply": "l2_only_machine"
+          },
+          {
+            "who": "you",
+            "say": "l2_change_trains",
+            "cue": "Ask if you need to change trains."
+          },
+          {
+            "who": "them",
+            "reply": "l2_next_station"
+          },
+          {
+            "who": "you",
+            "say": "l2_last_bus",
+            "cue": "Ask if this is the last bus."
+          },
+          {
+            "who": "them",
+            "reply": "l2_one_at_midnight"
+          },
+          {
+            "who": "you",
+            "say": "l2_use_meter",
+            "cue": "Ask the taxi driver to use the meter."
+          },
+          {
+            "who": "them",
+            "reply": "l2_fixed_price"
+          },
+          {
+            "who": "you",
+            "say": "thank_you",
+            "cue": "Thank them."
+          }
+        ]
+      }
+    },
+    "directions": {
+      "place": "A street corner, not sure where you are",
+      "ambience": "street",
+      "avatar": "🚶",
+      "backdrop": [
+        "🗺️",
+        "🧭",
+        "🚦",
+        "🏙️"
+      ],
+      "1": {
+        "title": "Find your way",
+        "turns": [
+          {
+            "who": "you",
+            "say": "excuse_me",
+            "cue": "Get someone's attention."
+          },
+          {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
+            "who": "you",
+            "say": "im_lost",
+            "cue": "Say you're lost."
+          },
+          {
+            "who": "them",
+            "reply": "straight_ahead"
+          },
+          {
+            "who": "you",
+            "say": "say_again",
+            "cue": "Ask them to say that again.",
+            "also": [
+              "speak_slowly"
+            ]
+          },
+          {
+            "who": "them",
+            "reply": "left"
+          },
+          {
+            "who": "you",
+            "say": "is_far",
+            "cue": "Ask if it's far.",
+            "also": [
+              "near_here"
+            ]
+          },
+          {
+            "who": "them",
+            "reply": "this_way"
+          },
+          {
+            "who": "you",
+            "say": "thanks_help",
+            "cue": "Thank them for their help.",
+            "also": [
+              "thank_you",
+              "very_helpful"
+            ]
+          }
+        ]
+      },
+      "2": {
+        "title": "Check you're on the right route",
+        "turns": [
+          {
+            "who": "you",
+            "say": "l2_right_way",
+            "cue": "Ask if you're going the right way."
+          },
+          {
+            "who": "them",
+            "reply": "straight_ahead"
+          },
+          {
+            "who": "you",
+            "say": "l2_after_intersection",
+            "cue": "Ask about after the intersection."
+          },
+          {
+            "who": "them",
+            "reply": "l2_left_at_light"
+          },
+          {
+            "who": "you",
+            "say": "l2_walk_there",
+            "cue": "Ask if you can walk there."
+          },
+          {
+            "who": "them",
+            "reply": "l2_ten_minutes"
+          },
+          {
+            "who": "you",
+            "say": "l2_which_exit",
+            "cue": "Ask which exit to take."
+          },
+          {
+            "who": "them",
+            "reply": "l2_exit_three"
+          },
+          {
+            "who": "you",
+            "say": "thanks_help",
+            "cue": "Thank them for their help.",
+            "also": [
+              "thank_you",
+              "very_helpful"
+            ]
+          }
+        ]
+      }
+    },
+    "hotel": {
+      "place": "A hotel front desk, late afternoon",
+      "ambience": "hotel",
+      "avatar": "🧑‍💼",
+      "backdrop": [
+        "🛎️",
+        "🔑",
+        "🛏️",
+        "🧳"
+      ],
+      "1": {
+        "title": "Check in",
+        "turns": [
+          {
+            "who": "them",
+            "reply": "have_booking"
+          },
+          {
+            "who": "you",
+            "say": "have_reservation",
+            "cue": "Say you have a reservation."
+          },
+          {
+            "who": "them",
+            "reply": "passport_please"
+          },
+          {
+            "who": "you",
+            "say": "okay",
+            "cue": "Say okay and hand it over."
+          },
+          {
+            "who": "them",
+            "reply": "here_you_go"
+          },
+          {
+            "who": "you",
+            "say": "thank_you",
+            "cue": "Thank them."
+          },
+          {
+            "who": "you",
+            "say": "wifi_password",
+            "cue": "Ask for the Wi-Fi password."
+          },
+          {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
+            "who": "you",
+            "say": "checkout_time",
+            "cue": "Ask what time checkout is."
+          },
+          {
+            "who": "you",
+            "say": "another_towel",
+            "cue": "Ask for another towel."
+          }
+        ]
+      },
+      "2": {
+        "title": "Early, late and a quieter room",
+        "turns": [
+          {
+            "who": "you",
+            "say": "l2_early_checkin",
+            "cue": "Ask for early check-in."
+          },
+          {
+            "who": "them",
+            "reply": "l2_room_not_ready"
+          },
+          {
+            "who": "you",
+            "say": "l2_when_ready",
+            "cue": "Ask when it will be ready."
+          },
+          {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
+            "who": "you",
+            "say": "l2_quieter_room",
+            "cue": "Ask for a quieter room."
+          },
+          {
+            "who": "them",
+            "reply": "l2_can_move_you"
+          },
+          {
+            "who": "you",
+            "say": "thank_you",
+            "cue": "Thank them."
+          },
+          {
+            "who": "you",
+            "say": "l2_late_checkout",
+            "cue": "Ask to check out later."
+          },
+          {
+            "who": "them",
+            "reply": "l2_extra_fee"
+          },
+          {
+            "who": "you",
+            "say": "l2_how_much_extra",
+            "cue": "Ask how much extra."
+          }
+        ]
+      }
+    },
+    "shopping": {
+      "place": "A small shop, mid-afternoon",
+      "ambience": "shop",
+      "avatar": "🧑‍💼",
+      "backdrop": [
+        "🛍️",
+        "👕",
+        "👟",
+        "🏷️"
+      ],
+      "1": {
+        "title": "Ask, try on and pay",
+        "turns": [
+          {
+            "who": "them",
+            "reply": "hello"
+          },
+          {
+            "who": "you",
+            "say": "just_looking",
+            "cue": "Say you're just looking."
+          },
+          {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
+            "who": "you",
+            "say": "how_much",
+            "cue": "Ask the price."
+          },
+          {
+            "who": "them",
+            "reply": "thats_altogether"
+          },
+          {
+            "who": "you",
+            "say": "ill_take_it",
+            "cue": "Say you'll take it."
+          },
+          {
+            "who": "them",
+            "reply": "card_or_cash"
+          },
+          {
+            "who": "you",
+            "say": "pay_card",
+            "cue": "Ask to pay by card.",
+            "also": [
+              "apple_pay"
+            ]
+          },
+          {
+            "who": "them",
+            "reply": "here_you_go"
+          },
+          {
+            "who": "you",
+            "say": "bag_please",
+            "cue": "Ask for a bag."
+          },
+          {
+            "who": "them",
+            "reply": "receipt_question"
+          },
+          {
+            "who": "you",
+            "say": "no_thank_you",
+            "cue": "Say no, thanks."
+          }
+        ]
+      },
+      "2": {
+        "title": "Compare, return and exchange",
+        "turns": [
+          {
+            "who": "you",
+            "say": "l2_which_recommend",
+            "cue": "Ask which one they'd recommend."
+          },
+          {
+            "who": "them",
+            "reply": "l2_this_better"
+          },
+          {
+            "who": "you",
+            "say": "l2_cheaper_option",
+            "cue": "Ask to see a cheaper one."
+          },
+          {
+            "who": "them",
+            "reply": "l2_let_me_check"
+          },
+          {
+            "who": "you",
+            "say": "l2_doesnt_fit",
+            "cue": "Say this one doesn't fit."
+          },
+          {
+            "who": "them",
+            "reply": "what_size"
+          },
+          {
+            "who": "you",
+            "say": "l2_larger_size",
+            "cue": "Ask to try a larger size."
+          },
+          {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
+            "who": "you",
+            "say": "l2_need_receipt",
+            "cue": "Ask if you need the receipt."
+          },
+          {
+            "who": "them",
+            "reply": "l2_within_days"
+          },
+          {
+            "who": "you",
+            "say": "l2_exchange_instead",
+            "cue": "Ask to exchange it instead."
+          }
+        ]
+      }
+    },
+    "meeting": {
+      "place": "A relaxed evening with new people",
+      "ambience": "street",
+      "avatar": "🙂",
+      "backdrop": [
+        "🌆",
+        "🍻",
+        "🎶",
+        "🌳"
+      ],
+      "1": {
+        "title": "Get to know someone",
+        "turns": [
+          {
+            "who": "them",
+            "reply": "hello"
+          },
+          {
+            "who": "you",
+            "say": "hello",
+            "cue": "Greet them.",
+            "also": [
+              "good_morning",
+              "good_evening"
+            ]
+          },
+          {
+            "who": "them",
+            "reply": "how_long_staying"
+          },
+          {
+            "who": "you",
+            "say": "im_visiting",
+            "cue": "Say you're visiting."
+          },
+          {
+            "who": "them",
+            "reply": "like_it_here"
+          },
+          {
+            "who": "you",
+            "say": "yes",
+            "cue": "Say yes."
+          },
+          {
+            "who": "you",
+            "say": "how_long_here",
+            "cue": "Ask how long they're here for."
+          },
+          {
+            "who": "them",
+            "reply": "here_for_a_week"
+          },
+          {
+            "who": "you",
+            "say": "interesting",
+            "cue": "Say that's interesting."
+          },
+          {
+            "who": "you",
+            "say": "nice_meeting",
+            "cue": "Say it was nice meeting them.",
+            "also": [
+              "goodbye"
+            ]
+          }
+        ]
+      },
+      "2": {
+        "title": "Keep it going and invite them",
+        "turns": [
+          {
+            "who": "you",
+            "say": "l2_what_brings",
+            "cue": "Ask what brings them here."
+          },
+          {
+            "who": "them",
+            "reply": "l2_here_for_work"
+          },
+          {
+            "who": "you",
+            "say": "l2_like_most",
+            "cue": "Ask what they like most about the city."
+          },
+          {
+            "who": "them",
+            "reply": "l2_food_people"
+          },
+          {
+            "who": "you",
+            "say": "l2_weekends",
+            "cue": "Ask what they do on weekends."
+          },
+          {
+            "who": "them",
+            "reply": "l2_go_hiking"
+          },
+          {
+            "who": "you",
+            "say": "l2_join_us",
+            "cue": "Invite them to join you."
+          },
+          {
+            "who": "them",
+            "reply": "l2_maybe_what_time"
+          },
+          {
+            "who": "you",
+            "say": "l2_no_worries",
+            "cue": "Say no worries if they're busy."
+          }
+        ]
+      }
+    },
+    "flirting": {
+      "place": "A lively place, easy conversation",
+      "ambience": "bar",
+      "avatar": "😊",
+      "backdrop": [
+        "✨",
+        "🎶",
+        "🍹",
+        "💬"
+      ],
+      "1": {
+        "title": "Start a friendly chat, take no gracefully",
+        "turns": [
+          {
+            "who": "them",
+            "reply": "hello"
+          },
+          {
+            "who": "you",
+            "say": "your_name",
+            "cue": "Ask their name."
+          },
+          {
+            "who": "you",
+            "say": "where_from",
+            "cue": "Ask where they're from."
+          },
+          {
+            "who": "them",
+            "reply": "interesting"
+          },
+          {
+            "who": "you",
+            "say": "like_talking",
+            "cue": "Say you like talking to them."
+          },
+          {
+            "who": "them",
+            "reply": "me_too"
+          },
+          {
+            "who": "you",
+            "say": "get_coffee",
+            "cue": "Ask if they'd like a coffee sometime."
+          },
+          {
+            "who": "them",
+            "reply": "maybe_another_time"
+          },
+          {
+            "who": "you",
+            "say": "okay",
+            "cue": "Take it well: say okay."
+          },
+          {
+            "who": "you",
+            "say": "nice_meeting",
+            "cue": "Say it was nice meeting them."
+          }
+        ]
+      },
+      "2": {
+        "title": "Make a plan",
+        "turns": [
+          {
+            "who": "you",
+            "say": "l2_do_something",
+            "cue": "Ask if they'd like to do something this weekend."
+          },
+          {
+            "who": "them",
+            "reply": "l2_busy_weekend"
+          },
+          {
+            "who": "you",
+            "say": "l2_next_week",
+            "cue": "Suggest next week instead."
+          },
+          {
+            "who": "them",
+            "reply": "id_love_to"
+          },
+          {
+            "who": "you",
+            "say": "l2_best_way_reach",
+            "cue": "Ask the best way to reach them."
+          },
+          {
+            "who": "them",
+            "reply": "l2_heres_number"
+          },
+          {
+            "who": "you",
+            "say": "thank_you",
+            "cue": "Thank them.",
+            "also": [
+              "l2_thanks_understanding",
+              "thanks_help"
+            ]
+          },
+          {
+            "who": "you",
+            "say": "l2_message_tomorrow",
+            "cue": "Ask if you can message tomorrow."
+          }
+        ]
+      }
+    },
+    "barber": {
+      "place": "A neighbourhood barbershop",
+      "ambience": "barber",
+      "avatar": "🧔",
+      "backdrop": [
+        "💈",
+        "✂️",
+        "🪞",
+        "🧴"
+      ],
+      "1": {
+        "title": "Ask for a haircut",
+        "turns": [
+          {
+            "who": "them",
+            "reply": "hello"
+          },
+          {
+            "who": "you",
+            "say": "haircut",
+            "cue": "Ask for a haircut."
+          },
+          {
+            "who": "them",
+            "reply": "how_would_you_like_it"
+          },
+          {
+            "who": "you",
+            "say": "shorter_sides",
+            "cue": "Ask for it shorter on the sides."
+          },
+          {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
+            "who": "you",
+            "say": "not_too_short",
+            "cue": "Say not too short."
+          },
+          {
+            "who": "you",
+            "say": "beard_trim",
+            "cue": "Ask for a beard trim too."
+          },
+          {
+            "who": "them",
+            "reply": "cash_or_card"
+          },
+          {
+            "who": "you",
+            "say": "pay_card",
+            "cue": "Ask to pay by card.",
+            "also": [
+              "apple_pay"
+            ]
+          },
+          {
+            "who": "you",
+            "say": "thank_you",
+            "cue": "Thank them."
+          }
+        ]
+      },
+      "2": {
+        "title": "Get exactly the cut you want",
+        "turns": [
+          {
+            "who": "you",
+            "say": "l2_walk_ins",
+            "cue": "Ask if they take walk-ins."
+          },
+          {
+            "who": "them",
+            "reply": "l2_fully_booked"
+          },
+          {
+            "who": "you",
+            "say": "l2_opening_later",
+            "cue": "Ask if there's an opening later."
+          },
+          {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
+            "who": "them",
+            "reply": "l2_how_short_sides"
+          },
+          {
+            "who": "you",
+            "say": "l2_little_shorter",
+            "cue": "Say a little shorter."
+          },
+          {
+            "who": "them",
+            "reply": "l2_trim_mustache"
+          },
+          {
+            "who": "you",
+            "say": "l2_mustache_longer",
+            "cue": "Say keep the mustache longer."
+          },
+          {
+            "who": "them",
+            "reply": "l2_exactly_like"
+          },
+          {
+            "who": "you",
+            "say": "l2_more_length_here",
+            "cue": "Ask for a little more length here."
+          },
+          {
+            "who": "you",
+            "say": "l2_short_enough",
+            "cue": "Say that's short enough."
+          }
+        ]
+      }
+    },
+    "airport": {
+      "place": "A check-in hall at the airport",
+      "ambience": "airport",
+      "avatar": "🧑‍✈️",
+      "backdrop": [
+        "✈️",
+        "🧳",
+        "🛄",
+        "🛫"
+      ],
+      "1": {
+        "title": "Ask for help with a missing bag",
+        "turns": [
+          {
+            "who": "you",
+            "say": "help_me",
+            "cue": "Ask for help."
+          },
+          {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
+            "who": "you",
+            "say": "luggage_missing",
+            "cue": "Say your luggage didn't arrive."
+          },
+          {
+            "who": "them",
+            "reply": "passport_please"
+          },
+          {
+            "who": "you",
+            "say": "okay",
+            "cue": "Say okay."
+          },
+          {
+            "who": "them",
+            "reply": "gate_changed"
+          },
+          {
+            "who": "you",
+            "say": "say_again",
+            "cue": "Ask them to say that again."
+          },
+          {
+            "who": "them",
+            "reply": "gate_changed"
+          },
+          {
+            "who": "you",
+            "say": "flight_delayed",
+            "cue": "Ask if your flight is delayed."
+          }
+        ]
+      },
+      "2": {
+        "title": "Check-in, connections and a lost bag",
+        "turns": [
+          {
+            "who": "you",
+            "say": "l2_check_bag",
+            "cue": "Ask if you can check this bag."
+          },
+          {
+            "who": "them",
+            "reply": "l2_over_weight"
+          },
+          {
+            "who": "you",
+            "say": "l2_rearrange",
+            "cue": "Ask if you can rearrange your luggage."
+          },
+          {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
+            "who": "you",
+            "say": "l2_make_connection",
+            "cue": "Ask if you'll make your connection."
+          },
+          {
+            "who": "them",
+            "reply": "l2_boarding_closes"
+          },
+          {
+            "who": "you",
+            "say": "l2_track_bag",
+            "cue": "Ask how to track your bag."
+          },
+          {
+            "who": "them",
+            "reply": "l2_deliver_tomorrow"
+          },
+          {
+            "who": "you",
+            "say": "l2_reference_number",
+            "cue": "Ask for a reference number."
+          },
+          {
+            "who": "them",
+            "reply": "l2_flying_home"
+          },
+          {
+            "who": "you",
+            "say": "l2_return_ticket",
+            "cue": "Say you can show your return ticket."
+          }
+        ]
+      }
+    },
+    "sightseeing": {
+      "place": "The entrance of a museum",
+      "ambience": "street",
+      "avatar": "🧑‍🏫",
+      "backdrop": [
+        "🏛️",
+        "🎟️",
+        "📸",
+        "🗿"
+      ],
+      "1": {
+        "title": "Visit a museum",
+        "turns": [
+          {
+            "who": "you",
+            "say": "what_time_open",
+            "cue": "Ask what time it opens."
+          },
+          {
+            "who": "them",
+            "reply": "starts_at"
+          },
+          {
+            "who": "you",
+            "say": "tour_english",
+            "cue": "Ask for a guided tour in English."
+          },
+          {
+            "who": "them",
+            "reply": "follow_me"
+          },
+          {
+            "who": "you",
+            "say": "how_much",
+            "cue": "Ask the price."
+          },
+          {
+            "who": "them",
+            "reply": "thats_altogether"
+          },
+          {
+            "who": "you",
+            "say": "pay_card",
+            "cue": "Ask to pay by card.",
+            "also": [
+              "apple_pay"
+            ]
+          },
+          {
+            "who": "them",
+            "reply": "here_you_go"
+          },
+          {
+            "who": "you",
+            "say": "what_time_close",
+            "cue": "Ask what time it closes."
+          }
+        ]
+      },
+      "2": {
+        "title": "Book, audio guides and access",
+        "turns": [
+          {
+            "who": "you",
+            "say": "l2_book_ahead",
+            "cue": "Ask if you need to book ahead."
+          },
+          {
+            "who": "them",
+            "reply": "l2_sold_out_today"
+          },
+          {
+            "who": "you",
+            "say": "l2_book_tomorrow",
+            "cue": "Ask if you can book for tomorrow."
+          },
+          {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
+            "who": "you",
+            "say": "l2_audio_guide",
+            "cue": "Ask if there's an audio guide in English."
+          },
+          {
+            "who": "them",
+            "reply": "l2_at_entrance"
+          },
+          {
+            "who": "you",
+            "say": "l2_step_free",
+            "cue": "Ask if there's a step-free route."
+          },
+          {
+            "who": "them",
+            "reply": "l2_stairs_only"
+          },
+          {
+            "who": "you",
+            "say": "thank_you",
+            "cue": "Thank them."
+          }
+        ]
+      }
+    },
+    "bar": {
+      "place": "A lively bar, evening",
+      "ambience": "bar",
+      "avatar": "🧑‍🍳",
+      "backdrop": [
+        "🍹",
+        "🍺",
+        "🎶",
+        "✨"
+      ],
+      "1": {
+        "title": "Order and pay",
+        "turns": [
+          {
+            "who": "them",
+            "reply": "what_can_i_get"
+          },
+          {
+            "who": "you",
+            "say": "on_tap",
+            "cue": "Ask what's on tap."
+          },
+          {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
+            "who": "you",
+            "say": "non_alcoholic",
+            "cue": "Change your mind: something non-alcoholic."
+          },
+          {
+            "who": "them",
+            "reply": "here_you_go"
+          },
+          {
+            "who": "you",
+            "say": "cheers",
+            "cue": "Say cheers."
+          },
+          {
+            "who": "them",
+            "reply": "last_call"
+          },
+          {
+            "who": "you",
+            "say": "another_one",
+            "cue": "Ask for another one."
+          },
+          {
+            "who": "you",
+            "say": "bill",
+            "cue": "Ask for the check."
+          },
+          {
+            "who": "them",
+            "reply": "card_or_cash"
+          },
+          {
+            "who": "you",
+            "say": "pay_card",
+            "cue": "Ask to pay by card.",
+            "also": [
+              "apple_pay"
+            ]
+          }
+        ]
+      },
+      "2": {
+        "title": "Local drinks, music and a safe ride home",
+        "turns": [
+          {
+            "who": "you",
+            "say": "l2_local_specialty",
+            "cue": "Ask what the local specialty is."
+          },
+          {
+            "who": "them",
+            "reply": "l2_house_cocktail"
+          },
+          {
+            "who": "you",
+            "say": "l2_how_strong",
+            "cue": "Ask how strong it is."
+          },
+          {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
+            "who": "you",
+            "say": "l2_something_lighter",
+            "cue": "Say you'd prefer something lighter."
+          },
+          {
+            "who": "you",
+            "say": "l2_live_music",
+            "cue": "Ask if there's live music tonight."
+          },
+          {
+            "who": "them",
+            "reply": "l2_band_at_nine"
+          },
+          {
+            "who": "you",
+            "say": "l2_call_taxi",
+            "cue": "Ask them to call you a taxi."
+          },
+          {
+            "who": "them",
+            "reply": "l2_ten_minutes_here"
+          },
+          {
+            "who": "you",
+            "say": "l2_where_wait",
+            "cue": "Ask where to wait."
+          }
+        ]
+      }
+    },
+    "numbers": {
+      "place": "A market stall",
+      "ambience": "shop",
+      "avatar": "🧑‍💼",
+      "backdrop": [
+        "🔢",
+        "💶",
+        "⏰",
+        "🧾"
+      ],
+      "1": {
+        "title": "Prices and times",
+        "turns": [
+          {
+            "who": "you",
+            "say": "how_much",
+            "cue": "Ask the price."
+          },
+          {
+            "who": "them",
+            "reply": "thats_altogether"
+          },
+          {
+            "who": "you",
+            "say": "what_time_is_it",
+            "cue": "Ask what time it is."
+          },
+          {
+            "who": "them",
+            "reply": "starts_at"
+          },
+          {
+            "who": "you",
+            "say": "checkout_time",
+            "cue": "Ask what time checkout is."
+          },
+          {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
+            "who": "you",
+            "say": "pay_card",
+            "cue": "Ask to pay by card.",
+            "also": [
+              "apple_pay"
+            ]
+          },
+          {
+            "who": "them",
+            "reply": "here_you_go"
+          },
+          {
+            "who": "you",
+            "say": "thank_you",
+            "cue": "Thank them."
+          }
+        ]
+      },
+      "2": {
+        "title": "Totals, tax and change",
+        "turns": [
+          {
+            "who": "you",
+            "say": "l2_total_price",
+            "cue": "Ask if that's the total price."
+          },
+          {
+            "who": "them",
+            "reply": "thats_altogether"
+          },
+          {
+            "who": "you",
+            "say": "l2_including_tax",
+            "cue": "Ask how much it is with tax."
+          },
+          {
+            "who": "them",
+            "reply": "l2_tax_extra"
+          },
+          {
+            "who": "you",
+            "say": "l2_per_person",
+            "cue": "Ask if that's per person."
+          },
+          {
+            "who": "them",
+            "reply": "l2_yes_per_person"
+          },
+          {
+            "who": "you",
+            "say": "l2_how_early",
+            "cue": "Ask how early to arrive."
+          },
+          {
+            "who": "them",
+            "reply": "l2_seven_evening"
+          },
+          {
+            "who": "you",
+            "say": "l2_change_for",
+            "cue": "Ask if they have change for this."
+          },
+          {
+            "who": "them",
+            "reply": "l2_no_change"
+          },
+          {
+            "who": "you",
+            "say": "l2_pay_card_then",
+            "cue": "Say you'll pay by card, then."
+          }
+        ]
+      }
     }
   }
 }

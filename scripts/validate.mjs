@@ -100,6 +100,7 @@ for (const s of scenarios) {
   for (const id of s.concepts) if (!ids.has(id)) errors.push(`scenario ${s.id}: unknown concept ${id}`);
   for (const id of s.counts || []) if (!s.concepts.includes(id)) errors.push(`scenario ${s.id}: counts ${id}, which isn't in its concepts`);
 }
+const patternIds = new Set(concepts.filter((c) => c.type === 'pattern').map((c) => c.id));
 const replyIds = new Set(replies.map((r) => r.id));
 const sitIds = new Set(scenarios.map((x) => x.id));
 const scenes = existsSync(new URL('../content/scenes.json', import.meta.url)) ? read('scenes.json').scenes : {};
@@ -111,7 +112,7 @@ for (const [sid, sc] of Object.entries(scenes)) {
     if (!turns.some((t) => t.who === 'you')) errors.push(`scene ${sid}/${lvl}: no turn for you`);
     for (const t of turns) {
       if (t.who === 'them') { if (!replyIds.has(t.reply) && !ids.has(t.reply)) errors.push(`scene ${sid}/${lvl}: unknown line ${t.reply}`); }
-      else if (t.who === 'you') { if (!ids.has(t.say)) errors.push(`scene ${sid}/${lvl}: unknown concept ${t.say}`); if (!t.cue) errors.push(`scene ${sid}/${lvl}: ${t.say} needs a cue`); for (const x of t.also || []) if (!ids.has(x)) errors.push(`scene ${sid}/${lvl}: unknown also ${x}`); }
+      else if (t.who === 'you') { if (!ids.has(t.say)) errors.push(`scene ${sid}/${lvl}: unknown concept ${t.say}`); if (patternIds.has(t.say)) errors.push(`scene ${sid}/${lvl}: ${t.say} is a pattern with a blank; use a whole phrase`); if (!t.cue) errors.push(`scene ${sid}/${lvl}: ${t.say} needs a cue`); for (const x of t.also || []) if (!ids.has(x)) errors.push(`scene ${sid}/${lvl}: unknown also ${x}`); }
       else errors.push(`scene ${sid}/${lvl}: a turn needs who: you or them`);
     }
   }
