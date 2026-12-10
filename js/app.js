@@ -785,6 +785,7 @@ function viewMore() {
       ${row({ action: 'check-update', ic: 'replay', title: 'Check for updates', sub: 'Updates arrive on their own. You never need to remove the app' })}
     </div>`)}
     ${scoreboardHtml()}
+    ${section('Badge case', `<div class="group">${row({ href: `#/${code}/badges`, ic: 'star', title: 'Badge case', sub: `${Object.keys(badges()).length} conversation badges earned in ${esc(lang.name)}` })}</div>`)}
     ${section('Stay on it', `<div class="group">
       ${row({ action: 'toggle-type', ic: 'keyboard', title: `Typing in ${esc(lang.name)}`, sub: typingSub(), attrs: 'id="type-row"' })}
       ${row({ action: 'toggle-sfx', ic: 'sound', title: 'Sounds', sub: sfx.enabled() ? 'On: a ding for right, a soft note for not quite' : 'Off', attrs: 'id="sfx-row"' })}
@@ -1752,6 +1753,22 @@ function bubble(who, p, extra = '') {
     </div>${extra}</div>`;
 }
 
+// Before you walk in: every line they'll say, in English too, and any answer that isn't from this
+// section, so nothing in the conversation is a surprise.
+function sceneBrief(s, sit) {
+  const seen = new Set();
+  const uniq = (list) => list.filter((p) => !seen.has(p.id) && seen.add(p.id));
+  const hear = uniq(s.turns.filter((t) => t.who === 'them').map((t) => t.p));
+  const pool = new Set([...sit.concepts, ...(sit.level2 || [])]);
+  const earlier = uniq(s.turns.filter((t) => t.who === 'you' && !pool.has(t.p.id)).map((t) => t.p));
+  const line = (p) => `<div class="sb-line"><span class="sb-text"><b ${nativeAttrs(L.lang)}>${withSlots(p.target)}</b><small>${esc(p.pron || '')}</small><em>${withSlots(p.english)}</em></span>${canSpeak() ? `<button class="sc-hear listen" data-action="speak" data-id="${esc(p.id)}" data-key="${esc(p.key)}" data-state="idle" aria-label="Hear it">${icon('play', 'i-play')}${icon('pause', 'i-pause')}</button>` : ''}</div>`;
+  return `<details class="sc-brief" open><summary>Words in this conversation</summary>
+    <p class="fine">They say these. The English shows under every line they speak.</p>
+    <div class="sb-list">${hear.map(line).join('')}</div>
+    ${earlier.length ? `<p class="fine">You'll also use ${earlier.length === 1 ? 'one word' : 'a few words'} from earlier sections:</p><div class="sb-list">${earlier.map(line).join('')}</div>` : ''}
+    <p class="fine">Everything else you say comes from the ${esc(sit.label)} section.</p></details>`;
+}
+
 function drawScene() {
   const s = scene;
   const lang = L.lang;
@@ -1770,6 +1787,7 @@ function drawScene() {
         <h2>${esc(s.title)}</h2>
         <p class="ns-sub">${s.turns.filter((t) => t.who === 'you').length} turns. They speak ${esc(lang.name)}; you answer with what you've learned. You'll see what to do in English, never the answer.${s.quiz ? ' Your first-try answers count toward the test.' : ''}</p>
         ${sceneCanSpeak() ? `<button class="pill-btn sc-voice-toggle" data-action="sc-speak-toggle">${icon('mic')}<span>Answer out loud: ${sceneSpeakPref() ? 'On' : 'Off'}</span></button><p class="fine">${sceneGradable() ? 'Your phone checks what you say.' : 'Your phone can’t check words here, so you hear the right version and rate yourself.'} You can switch to tapping at any turn.</p>` : ''}
+        ${sceneBrief(s, sit)}
         <button class="cta" data-action="sc-start">${icon('play')} Walk in</button>
       </section>`, { back, focus: true });
     return;
@@ -1904,6 +1922,22 @@ function sceneCard(sit, lvl) {
   </section>`;
 }
 const sitBadges = (sit) => [1, 2].filter((n) => hasBadge(sit.id, n)).map((n) => `<span class="sit-badge" title="Level ${n} conversation badge">${n}</span>`).join('');
+
+// The badge case: one slot per situation and level, like gym badges. Empty slots open the situation.
+function viewBadges() {
+  const code = L.lang.code;
+  const have = badges();
+  const slots = C.scenarios.flatMap((sit) => [1, 2].filter((n) => sceneFor(sit.id, n)).map((n) => ({ sit, n, at: have[`${sit.id}:${n}`] })));
+  const got = slots.filter((x) => x.at).length;
+  const cell = ({ sit, n, at }) => `<a class="bc-slot ${at ? 'got' : ''}" href="#/${code}/scenario/${esc(sit.id)}" aria-label="${esc(sit.label)} level ${n}${at ? ', earned' : ', not yet'}">
+      <span class="${at ? 'sc-badge small' : 'bc-empty'}" aria-hidden="true"><span>${sit.icon}</span><b>${n}</b></span>
+      <small>${esc(sit.label)}</small></a>`;
+  page('more', `
+    <section class="page-head"><h1>Badge case</h1><p class="ns-sub">${got} of ${slots.length} ${esc(L.lang.name)} badges. Finish a conversation with 80% right the first time to earn one.</p></section>
+    <div class="fc-progress"><span style="width:${Math.round((got / Math.max(slots.length, 1)) * 100)}%"></span></div>
+    ${[1, 2].map((n) => `<section class="bc-shelf"><h2>Level ${n}</h2><div class="bc-grid">${slots.filter((x) => x.n === n).map(cell).join('')}</div></section>`).join('')}
+  `, { back: `#/${code}/more` });
+}
 
 // Last part of the Level 2 test: a conversation from a situation that has one.
 function quizScene() {
@@ -3254,6 +3288,7 @@ async function route() {
   else if (sectionName === 'scenario') viewScenario(arg);
   else if (sectionName === 'scene') viewScene(arg, parts[3]);
   else if (sectionName === 'more') viewMore();
+  else if (sectionName === 'badges') viewBadges();
   else if (sectionName === 'race') viewRace();
   else if (sectionName === 'progress') viewProgress();
   else if (sectionName === 'patterns') viewPatterns();

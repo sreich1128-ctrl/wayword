@@ -1,8 +1,8 @@
-# Wayword handoff, updated 2026-12-05 (v63)
+# Wayword handoff, updated 2026-12-05 (v64)
 
 A short orientation for whoever picks this up next (human or AI). **Read "Current state" first.** The sections below it were written in October and are kept for the code map and history; where they disagree with "Current state", "Current state" wins.
 
-## Current state (2026-12-05, v63)
+## Current state (2026-12-10, v64)
 
 **What the app is now.** A speaking-first travel phrasebook in 9 languages, with a cartoony, game-like feel (mascot, 3D buttons, sounds, combo, scoreboard). Two levels per language:
 - **Level 1 · Basic:** 155 phrases in 15 situations, with swap-in variations and replies you'll hear.

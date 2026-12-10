@@ -1308,3 +1308,23 @@ h1, h2, .row-title, .fc-en, .native { letter-spacing: -.01em; }
 .sc-voice-toggle { margin: 6px 0; }
 .sc-model { display: grid; gap: 4px; padding: 12px 14px; margin: 8px 0; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
 .sc-self { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+
+/* conversations: the word list, always-on English for their lines, the badge case */
+.sc-line.them .sc-bubble [data-peek="en"] { filter: none !important; opacity: 1 !important; cursor: default; }
+.sc-brief { margin: 12px 0; padding: 10px 14px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); text-align: left; }
+.sc-brief > summary { font-weight: 800; cursor: pointer; }
+.sb-list { display: grid; gap: 6px; margin: 8px 0; }
+.sb-line { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: var(--tint); }
+.sb-text { flex: 1; display: grid; gap: 1px; }
+.sb-text small { color: var(--accent-ink); font-weight: 600; }
+.sb-text em { color: var(--muted); font-style: normal; font-size: 14px; }
+.bc-shelf { margin: 18px 0; }
+.bc-shelf h2 { font-size: 15px; margin: 0 0 8px; }
+.bc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px; padding: 14px 10px; border-radius: 20px; background: color-mix(in srgb, var(--ink) 8%, var(--surface)); box-shadow: inset 0 3px 8px rgba(0,0,0,.18); }
+.bc-slot { display: grid; justify-items: center; gap: 6px; text-decoration: none; color: inherit; text-align: center; }
+.bc-slot small { font-size: 12px; font-weight: 700; color: var(--muted); }
+.bc-slot.got small { color: inherit; }
+.bc-slot .sc-badge.small { width: 58px; height: 58px; font-size: 28px; }
+.bc-empty { position: relative; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; font-size: 28px; border: 3px dashed var(--edge); }
+.bc-empty > span { filter: grayscale(1); opacity: .3; }
+.bc-empty b { position: absolute; right: -4px; bottom: -4px; min-width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; background: var(--faint); color: var(--surface); }
