@@ -1328,3 +1328,4 @@ h1, h2, .row-title, .fc-en, .native { letter-spacing: -.01em; }
 .bc-empty { position: relative; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; font-size: 28px; border: 3px dashed var(--edge); }
 .bc-empty > span { filter: grayscale(1); opacity: .3; }
 .bc-empty b { position: absolute; right: -4px; bottom: -4px; min-width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; background: var(--faint); color: var(--surface); }
+.sc-opt-en { display: block; color: var(--muted); font-weight: 500; font-size: 13px; margin-top: 2px; }

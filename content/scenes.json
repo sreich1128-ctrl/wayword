@@ -71,8 +71,8 @@
           },
           {
             "who": "you",
-            "say": "l2_oat_milk",
-            "cue": "Ask for it with oat milk."
+            "say": "coffee",
+            "cue": "Ask for a coffee."
           },
           {
             "who": "them",
@@ -85,16 +85,16 @@
           },
           {
             "who": "them",
-            "reply": "l2_only_inside"
+            "reply": "for_here_or_to_go"
           },
           {
             "who": "you",
-            "say": "l2_how_long_wait",
-            "cue": "Ask how long the wait is."
+            "say": "l2_sit_outside",
+            "cue": "Ask if you can sit outside."
           },
           {
             "who": "them",
-            "reply": "for_here_or_to_go"
+            "reply": "l2_only_inside"
           },
           {
             "who": "you",
@@ -149,11 +149,11 @@
           {
             "who": "you",
             "say": "hello",
-            "cue": "Greet them back.",
             "also": [
               "good_morning",
               "good_evening"
-            ]
+            ],
+            "cue": "Greet them back."
           },
           {
             "who": "them",
@@ -162,10 +162,10 @@
           {
             "who": "you",
             "say": "and_you",
-            "cue": "Ask how they are.",
             "also": [
               "how_are_you"
-            ]
+            ],
+            "cue": "Ask how they are."
           },
           {
             "who": "them",
@@ -173,11 +173,8 @@
           },
           {
             "who": "you",
-            "say": "say_again",
-            "cue": "Ask them to say that again.",
-            "also": [
-              "dont_understand"
-            ]
+            "say": "dont_understand",
+            "cue": "Say you don't understand."
           },
           {
             "who": "them",
@@ -186,25 +183,10 @@
           {
             "who": "you",
             "say": "speak_slowly",
+            "also": [
+              "say_again"
+            ],
             "cue": "Ask them to go more slowly."
-          },
-          {
-            "who": "them",
-            "reply": "youre_welcome"
-          },
-          {
-            "who": "you",
-            "say": "thank_you",
-            "cue": "Thank them for being patient."
-          },
-          {
-            "who": "them",
-            "reply": "goodbye"
-          },
-          {
-            "who": "you",
-            "say": "goodbye",
-            "cue": "Say goodbye."
           }
         ]
       },
@@ -231,17 +213,12 @@
           },
           {
             "who": "them",
-            "reply": "l2_thats_right"
-          },
-          {
-            "who": "you",
-            "say": "l2_and_then",
-            "cue": "Ask what comes next."
+            "reply": "how_long_staying"
           },
           {
             "who": "you",
             "say": "l2_someone_english",
-            "cue": "Ask if someone speaks English."
+            "cue": "Still lost: ask if someone speaks English."
           },
           {
             "who": "them",
@@ -251,11 +228,6 @@
             "who": "you",
             "say": "thank_you",
             "cue": "Thank them."
-          },
-          {
-            "who": "you",
-            "say": "l2_never_mind",
-            "cue": "Say never mind, thank you."
           }
         ]
       }
@@ -276,10 +248,10 @@
           {
             "who": "you",
             "say": "help_me",
-            "cue": "Ask a passer-by for help.",
             "also": [
               "help_shout"
-            ]
+            ],
+            "cue": "Ask a passer-by for help."
           },
           {
             "who": "them",
@@ -298,14 +270,6 @@
             "who": "you",
             "say": "hurts_here",
             "cue": "Say it hurts here."
-          },
-          {
-            "who": "you",
-            "say": "need_ambulance",
-            "cue": "Ask for an ambulance.",
-            "also": [
-              "need_doctor"
-            ]
           },
           {
             "who": "them",
@@ -365,11 +329,6 @@
             "who": "you",
             "say": "l2_getting_worse",
             "cue": "Say it's getting worse."
-          },
-          {
-            "who": "you",
-            "say": "l2_urgent_help",
-            "cue": "Say you need urgent medical attention."
           }
         ]
       }
@@ -398,15 +357,6 @@
           },
           {
             "who": "them",
-            "reply": "one_moment"
-          },
-          {
-            "who": "you",
-            "say": "water",
-            "cue": "Ask for water."
-          },
-          {
-            "who": "them",
             "reply": "here_you_go"
           },
           {
@@ -416,15 +366,24 @@
           },
           {
             "who": "them",
+            "reply": "what_can_i_get"
+          },
+          {
+            "who": "you",
+            "say": "water",
+            "cue": "Ask for water."
+          },
+          {
+            "who": "them",
             "reply": "anything_else"
           },
           {
             "who": "you",
             "say": "bill",
-            "cue": "Ask for the check.",
             "also": [
               "no_thank_you"
-            ]
+            ],
+            "cue": "Ask for the check."
           },
           {
             "who": "them",
@@ -433,10 +392,10 @@
           {
             "who": "you",
             "say": "pay_card",
-            "cue": "Ask to pay by card.",
             "also": [
               "apple_pay"
-            ]
+            ],
+            "cue": "Ask if you can pay by card."
           },
           {
             "who": "them",
@@ -471,6 +430,10 @@
             "reply": "one_moment"
           },
           {
+            "who": "them",
+            "reply": "what_can_i_get"
+          },
+          {
             "who": "you",
             "say": "dairy",
             "cue": "Ask if this has dairy."
@@ -486,7 +449,7 @@
           },
           {
             "who": "them",
-            "reply": "one_moment"
+            "reply": "anything_else"
           },
           {
             "who": "you",
@@ -521,6 +484,9 @@
           {
             "who": "you",
             "say": "excuse_me",
+            "also": [
+              "hello"
+            ],
             "cue": "Get the clerk's attention."
           },
           {
@@ -529,22 +495,15 @@
           },
           {
             "who": "you",
-            "say": "next_departure",
-            "cue": "Ask when the next one leaves."
+            "say": "how_much",
+            "also": [
+              "how_much_is"
+            ],
+            "cue": "Ask the price of a ticket."
           },
           {
             "who": "them",
-            "reply": "starts_at"
-          },
-          {
-            "who": "you",
-            "say": "which_platform",
-            "cue": "Ask which platform."
-          },
-          {
-            "who": "you",
-            "say": "how_long_trip",
-            "cue": "Ask how long it takes."
+            "reply": "thats_altogether"
           },
           {
             "who": "them",
@@ -553,10 +512,10 @@
           {
             "who": "you",
             "say": "pay_card",
-            "cue": "Ask to pay by card.",
             "also": [
               "apple_pay"
-            ]
+            ],
+            "cue": "Ask if you can pay by card."
           },
           {
             "who": "them",
@@ -566,12 +525,39 @@
             "who": "you",
             "say": "thank_you",
             "cue": "Thank them."
+          },
+          {
+            "who": "them",
+            "reply": "youre_welcome"
+          },
+          {
+            "who": "you",
+            "say": "which_platform",
+            "cue": "Ask which platform."
+          },
+          {
+            "who": "them",
+            "reply": "this_way"
+          },
+          {
+            "who": "you",
+            "say": "thank_you",
+            "cue": "Thank them."
           }
         ]
       },
       "2": {
-        "title": "Connections and a taxi ride",
+        "title": "Tickets and connections",
         "turns": [
+          {
+            "who": "you",
+            "say": "l2_ticket_on_board",
+            "cue": "Ask if you can buy a ticket on the bus."
+          },
+          {
+            "who": "them",
+            "reply": "l2_only_machine"
+          },
           {
             "who": "you",
             "say": "l2_ticket_machine",
@@ -579,7 +565,16 @@
           },
           {
             "who": "them",
-            "reply": "l2_only_machine"
+            "reply": "this_way"
+          },
+          {
+            "who": "you",
+            "say": "thank_you",
+            "cue": "Thank them."
+          },
+          {
+            "who": "them",
+            "reply": "youre_welcome"
           },
           {
             "who": "you",
@@ -593,7 +588,10 @@
           {
             "who": "you",
             "say": "l2_last_bus",
-            "cue": "Ask if this is the last bus."
+            "also": [
+              "l2_platform_change"
+            ],
+            "cue": "Later: ask if this is the last bus."
           },
           {
             "who": "them",
@@ -601,17 +599,8 @@
           },
           {
             "who": "you",
-            "say": "l2_use_meter",
-            "cue": "Ask the taxi driver to use the meter."
-          },
-          {
-            "who": "them",
-            "reply": "l2_fixed_price"
-          },
-          {
-            "who": "you",
-            "say": "thank_you",
-            "cue": "Thank them."
+            "say": "l2_miss_it",
+            "cue": "Ask what happens if you miss it."
           }
         ]
       }
@@ -632,11 +621,14 @@
           {
             "who": "you",
             "say": "excuse_me",
+            "also": [
+              "hello"
+            ],
             "cue": "Get someone's attention."
           },
           {
             "who": "them",
-            "reply": "one_moment"
+            "reply": "hello"
           },
           {
             "who": "you",
@@ -648,12 +640,20 @@
             "reply": "straight_ahead"
           },
           {
+            "who": "them",
+            "reply": "left"
+          },
+          {
             "who": "you",
             "say": "say_again",
-            "cue": "Ask them to say that again.",
             "also": [
               "speak_slowly"
-            ]
+            ],
+            "cue": "Ask them to say that again."
+          },
+          {
+            "who": "them",
+            "reply": "straight_ahead"
           },
           {
             "who": "them",
@@ -661,24 +661,12 @@
           },
           {
             "who": "you",
-            "say": "is_far",
-            "cue": "Ask if it's far.",
-            "also": [
-              "near_here"
-            ]
-          },
-          {
-            "who": "them",
-            "reply": "this_way"
-          },
-          {
-            "who": "you",
             "say": "thanks_help",
-            "cue": "Thank them for their help.",
             "also": [
               "thank_you",
               "very_helpful"
-            ]
+            ],
+            "cue": "Thank them for their help."
           }
         ]
       },
@@ -724,11 +712,11 @@
           {
             "who": "you",
             "say": "thanks_help",
-            "cue": "Thank them for their help.",
             "also": [
               "thank_you",
               "very_helpful"
-            ]
+            ],
+            "cue": "Thank them for their help."
           }
         ]
       }
@@ -761,8 +749,11 @@
           },
           {
             "who": "you",
-            "say": "okay",
-            "cue": "Say okay and hand it over."
+            "say": "here_you_go",
+            "also": [
+              "okay"
+            ],
+            "cue": "Hand over your passport."
           },
           {
             "who": "them",
@@ -774,23 +765,26 @@
             "cue": "Thank them."
           },
           {
+            "who": "them",
+            "reply": "youre_welcome"
+          },
+          {
             "who": "you",
-            "say": "wifi_password",
-            "cue": "Ask for the Wi-Fi password."
+            "say": "another_towel",
+            "cue": "Ask for another towel."
           },
           {
             "who": "them",
             "reply": "one_moment"
           },
           {
-            "who": "you",
-            "say": "checkout_time",
-            "cue": "Ask what time checkout is."
+            "who": "them",
+            "reply": "here_you_go"
           },
           {
             "who": "you",
-            "say": "another_towel",
-            "cue": "Ask for another towel."
+            "say": "thank_you",
+            "cue": "Thank them."
           }
         ]
       },
@@ -817,8 +811,8 @@
           },
           {
             "who": "you",
-            "say": "l2_quieter_room",
-            "cue": "Ask for a quieter room."
+            "say": "l2_room_noisy",
+            "cue": "Later: say your room is too noisy."
           },
           {
             "who": "them",
@@ -828,6 +822,10 @@
             "who": "you",
             "say": "thank_you",
             "cue": "Thank them."
+          },
+          {
+            "who": "them",
+            "reply": "youre_welcome"
           },
           {
             "who": "you",
@@ -860,13 +858,12 @@
         "title": "Ask, try on and pay",
         "turns": [
           {
-            "who": "them",
-            "reply": "hello"
-          },
-          {
             "who": "you",
-            "say": "just_looking",
-            "cue": "Say you're just looking."
+            "say": "excuse_me",
+            "also": [
+              "hello"
+            ],
+            "cue": "Get the assistant's attention."
           },
           {
             "who": "them",
@@ -893,19 +890,10 @@
           {
             "who": "you",
             "say": "pay_card",
-            "cue": "Ask to pay by card.",
             "also": [
               "apple_pay"
-            ]
-          },
-          {
-            "who": "them",
-            "reply": "here_you_go"
-          },
-          {
-            "who": "you",
-            "say": "bag_please",
-            "cue": "Ask for a bag."
+            ],
+            "cue": "Ask if you can pay by card."
           },
           {
             "who": "them",
@@ -915,6 +903,15 @@
             "who": "you",
             "say": "no_thank_you",
             "cue": "Say no, thanks."
+          },
+          {
+            "who": "them",
+            "reply": "here_you_go"
+          },
+          {
+            "who": "you",
+            "say": "thank_you",
+            "cue": "Thank them."
           }
         ]
       },
@@ -942,7 +939,7 @@
           {
             "who": "you",
             "say": "l2_doesnt_fit",
-            "cue": "Say this one doesn't fit."
+            "cue": "They bring another. Say this one doesn't fit."
           },
           {
             "who": "them",
@@ -959,8 +956,8 @@
           },
           {
             "who": "you",
-            "say": "l2_need_receipt",
-            "cue": "Ask if you need the receipt."
+            "say": "l2_return_this",
+            "cue": "Later: it still isn't right. Ask to return it."
           },
           {
             "who": "them",
@@ -994,11 +991,11 @@
           {
             "who": "you",
             "say": "hello",
-            "cue": "Greet them.",
             "also": [
               "good_morning",
               "good_evening"
-            ]
+            ],
+            "cue": "Greet them."
           },
           {
             "who": "them",
@@ -1019,6 +1016,10 @@
             "cue": "Say yes."
           },
           {
+            "who": "them",
+            "reply": "me_too"
+          },
+          {
             "who": "you",
             "say": "how_long_here",
             "cue": "Ask how long they're here for."
@@ -1033,12 +1034,16 @@
             "cue": "Say that's interesting."
           },
           {
+            "who": "them",
+            "reply": "goodbye"
+          },
+          {
             "who": "you",
             "say": "nice_meeting",
-            "cue": "Say it was nice meeting them.",
             "also": [
               "goodbye"
-            ]
+            ],
+            "cue": "Say it was nice meeting them."
           }
         ]
       },
@@ -1108,17 +1113,15 @@
           },
           {
             "who": "you",
-            "say": "your_name",
-            "cue": "Ask their name."
-          },
-          {
-            "who": "you",
-            "say": "where_from",
-            "cue": "Ask where they're from."
+            "say": "like_style",
+            "also": [
+              "like_talking"
+            ],
+            "cue": "Pay them a compliment."
           },
           {
             "who": "them",
-            "reply": "interesting"
+            "reply": "thank_you"
           },
           {
             "who": "you",
@@ -1141,11 +1144,18 @@
           {
             "who": "you",
             "say": "okay",
-            "cue": "Take it well: say okay."
+            "cue": "Say okay."
+          },
+          {
+            "who": "them",
+            "reply": "goodbye"
           },
           {
             "who": "you",
             "say": "nice_meeting",
+            "also": [
+              "goodbye"
+            ],
             "cue": "Say it was nice meeting them."
           }
         ]
@@ -1165,6 +1175,9 @@
           {
             "who": "you",
             "say": "l2_next_week",
+            "also": [
+              "l2_another_time"
+            ],
             "cue": "Suggest next week instead."
           },
           {
@@ -1183,16 +1196,24 @@
           {
             "who": "you",
             "say": "thank_you",
-            "cue": "Thank them.",
             "also": [
               "l2_thanks_understanding",
               "thanks_help"
-            ]
+            ],
+            "cue": "Thank them."
+          },
+          {
+            "who": "them",
+            "reply": "youre_welcome"
           },
           {
             "who": "you",
             "say": "l2_message_tomorrow",
             "cue": "Ask if you can message tomorrow."
+          },
+          {
+            "who": "them",
+            "reply": "id_love_to"
           }
         ]
       }
@@ -1226,21 +1247,12 @@
           {
             "who": "you",
             "say": "shorter_sides",
-            "cue": "Ask for it shorter on the sides."
-          },
-          {
-            "who": "them",
-            "reply": "one_moment"
-          },
-          {
-            "who": "you",
-            "say": "not_too_short",
-            "cue": "Say not too short."
-          },
-          {
-            "who": "you",
-            "say": "beard_trim",
-            "cue": "Ask for a beard trim too."
+            "also": [
+              "not_too_short",
+              "just_trim",
+              "like_this"
+            ],
+            "cue": "Tell them how you want it cut."
           },
           {
             "who": "them",
@@ -1249,10 +1261,14 @@
           {
             "who": "you",
             "say": "pay_card",
-            "cue": "Ask to pay by card.",
             "also": [
               "apple_pay"
-            ]
+            ],
+            "cue": "When it's done: ask to pay by card."
+          },
+          {
+            "who": "them",
+            "reply": "here_you_go"
           },
           {
             "who": "you",
@@ -1310,9 +1326,13 @@
             "cue": "Ask for a little more length here."
           },
           {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
             "who": "you",
             "say": "l2_short_enough",
-            "cue": "Say that's short enough."
+            "cue": "Near the end: say that's short enough."
           }
         ]
       }
@@ -1333,6 +1353,9 @@
           {
             "who": "you",
             "say": "help_me",
+            "also": [
+              "help_shout"
+            ],
             "cue": "Ask for help."
           },
           {
@@ -1350,8 +1373,33 @@
           },
           {
             "who": "you",
-            "say": "okay",
-            "cue": "Say okay."
+            "say": "here_you_go",
+            "also": [
+              "okay"
+            ],
+            "cue": "Hand over your passport."
+          },
+          {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
+            "who": "them",
+            "reply": "here_you_go"
+          },
+          {
+            "who": "you",
+            "say": "thank_you",
+            "cue": "Thank them."
+          },
+          {
+            "who": "them",
+            "reply": "youre_welcome"
+          },
+          {
+            "who": "you",
+            "say": "flight_delayed",
+            "cue": "Ask if your flight is delayed."
           },
           {
             "who": "them",
@@ -1361,15 +1409,6 @@
             "who": "you",
             "say": "say_again",
             "cue": "Ask them to say that again."
-          },
-          {
-            "who": "them",
-            "reply": "gate_changed"
-          },
-          {
-            "who": "you",
-            "say": "flight_delayed",
-            "cue": "Ask if your flight is delayed."
           }
         ]
       },
@@ -1397,7 +1436,7 @@
           {
             "who": "you",
             "say": "l2_make_connection",
-            "cue": "Ask if you'll make your connection."
+            "cue": "At the gate: ask if you'll make your connection."
           },
           {
             "who": "them",
@@ -1405,8 +1444,17 @@
           },
           {
             "who": "you",
+            "say": "l2_security_again",
+            "cue": "Ask if you need to go through security again."
+          },
+          {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
+            "who": "you",
             "say": "l2_track_bag",
-            "cue": "Ask how to track your bag."
+            "cue": "At baggage services: ask how to track your bag."
           },
           {
             "who": "them",
@@ -1416,15 +1464,6 @@
             "who": "you",
             "say": "l2_reference_number",
             "cue": "Ask for a reference number."
-          },
-          {
-            "who": "them",
-            "reply": "l2_flying_home"
-          },
-          {
-            "who": "you",
-            "say": "l2_return_ticket",
-            "cue": "Say you can show your return ticket."
           }
         ]
       }
@@ -1444,21 +1483,12 @@
         "turns": [
           {
             "who": "you",
-            "say": "what_time_open",
-            "cue": "Ask what time it opens."
-          },
-          {
-            "who": "them",
-            "reply": "starts_at"
-          },
-          {
-            "who": "you",
             "say": "tour_english",
             "cue": "Ask for a guided tour in English."
           },
           {
             "who": "them",
-            "reply": "follow_me"
+            "reply": "starts_at"
           },
           {
             "who": "you",
@@ -1472,10 +1502,10 @@
           {
             "who": "you",
             "say": "pay_card",
-            "cue": "Ask to pay by card.",
             "also": [
               "apple_pay"
-            ]
+            ],
+            "cue": "Ask if you can pay by card."
           },
           {
             "who": "them",
@@ -1483,8 +1513,20 @@
           },
           {
             "who": "you",
-            "say": "what_time_close",
-            "cue": "Ask what time it closes."
+            "say": "thank_you",
+            "cue": "Thank them."
+          },
+          {
+            "who": "them",
+            "reply": "follow_me"
+          },
+          {
+            "who": "you",
+            "say": "okay",
+            "also": [
+              "thank_you"
+            ],
+            "cue": "Say okay and follow."
           }
         ]
       },
@@ -1512,11 +1554,20 @@
           {
             "who": "you",
             "say": "l2_audio_guide",
-            "cue": "Ask if there's an audio guide in English."
+            "cue": "At the entrance: ask about an audio guide in English."
           },
           {
             "who": "them",
             "reply": "l2_at_entrance"
+          },
+          {
+            "who": "you",
+            "say": "how_much",
+            "cue": "Ask the price."
+          },
+          {
+            "who": "them",
+            "reply": "thats_altogether"
           },
           {
             "who": "you",
@@ -1559,7 +1610,7 @@
           },
           {
             "who": "them",
-            "reply": "one_moment"
+            "reply": "what_can_i_get"
           },
           {
             "who": "you",
@@ -1585,8 +1636,19 @@
             "cue": "Ask for another one."
           },
           {
+            "who": "them",
+            "reply": "here_you_go"
+          },
+          {
+            "who": "them",
+            "reply": "anything_else"
+          },
+          {
             "who": "you",
             "say": "bill",
+            "also": [
+              "no_thank_you"
+            ],
             "cue": "Ask for the check."
           },
           {
@@ -1596,10 +1658,10 @@
           {
             "who": "you",
             "say": "pay_card",
-            "cue": "Ask to pay by card.",
             "also": [
               "apple_pay"
-            ]
+            ],
+            "cue": "Ask if you can pay by card."
           }
         ]
       },
@@ -1617,31 +1679,30 @@
           },
           {
             "who": "you",
-            "say": "l2_how_strong",
-            "cue": "Ask how strong it is."
+            "say": "l2_something_lighter",
+            "cue": "Say you'd prefer something lighter."
           },
           {
             "who": "them",
             "reply": "one_moment"
           },
           {
-            "who": "you",
-            "say": "l2_something_lighter",
-            "cue": "Say you'd prefer something lighter."
+            "who": "them",
+            "reply": "here_you_go"
           },
           {
             "who": "you",
-            "say": "l2_live_music",
-            "cue": "Ask if there's live music tonight."
+            "say": "thank_you",
+            "cue": "Thank them."
           },
           {
             "who": "them",
-            "reply": "l2_band_at_nine"
+            "reply": "last_call"
           },
           {
             "who": "you",
             "say": "l2_call_taxi",
-            "cue": "Ask them to call you a taxi."
+            "cue": "Later: ask them to call you a taxi."
           },
           {
             "who": "them",
@@ -1670,6 +1731,18 @@
         "turns": [
           {
             "who": "you",
+            "say": "excuse_me",
+            "also": [
+              "hello"
+            ],
+            "cue": "Get their attention."
+          },
+          {
+            "who": "them",
+            "reply": "one_moment"
+          },
+          {
+            "who": "you",
             "say": "how_much",
             "cue": "Ask the price."
           },
@@ -1679,29 +1752,11 @@
           },
           {
             "who": "you",
-            "say": "what_time_is_it",
-            "cue": "Ask what time it is."
-          },
-          {
-            "who": "them",
-            "reply": "starts_at"
-          },
-          {
-            "who": "you",
-            "say": "checkout_time",
-            "cue": "Ask what time checkout is."
-          },
-          {
-            "who": "them",
-            "reply": "one_moment"
-          },
-          {
-            "who": "you",
             "say": "pay_card",
-            "cue": "Ask to pay by card.",
             "also": [
               "apple_pay"
-            ]
+            ],
+            "cue": "Ask if you can pay by card."
           },
           {
             "who": "them",
@@ -1711,6 +1766,19 @@
             "who": "you",
             "say": "thank_you",
             "cue": "Thank them."
+          },
+          {
+            "who": "them",
+            "reply": "youre_welcome"
+          },
+          {
+            "who": "you",
+            "say": "what_time_open",
+            "cue": "Ask what time it opens."
+          },
+          {
+            "who": "them",
+            "reply": "starts_at"
           }
         ]
       },
@@ -1746,17 +1814,8 @@
           },
           {
             "who": "you",
-            "say": "l2_how_early",
-            "cue": "Ask how early to arrive."
-          },
-          {
-            "who": "them",
-            "reply": "l2_seven_evening"
-          },
-          {
-            "who": "you",
             "say": "l2_change_for",
-            "cue": "Ask if they have change for this."
+            "cue": "At the till: ask if they have change."
           },
           {
             "who": "them",

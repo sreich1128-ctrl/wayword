@@ -1645,6 +1645,7 @@ function sessionRate(got) {
 }
 
 /* ---------- conversations: the practice at the end of a situation ---------- */
+const scenePhrase = (id) => L.byId.get(id) || L.extraById.get(`reply~${id}`); // an answer can be a concept or a reply line (e.g. handing over a passport)
 // A scene is a short scripted exchange (content/scenes.json). They speak with recordings the app
 // already has; you answer with what you learned. First-try answers decide the badge (80%).
 let scene = null;
@@ -1658,7 +1659,7 @@ function sceneFor(sitId, lvl) {
   const sc = def?.[String(lvl)];
   if (!sc) return null;
   const turns = sc.turns.map((t) => {
-    if (t.who === 'you') { const p = L.byId.get(t.say); return p && !p.missing ? { ...t, p } : null; }
+    if (t.who === 'you') { const p = scenePhrase(t.say); return p && !p.missing ? { ...t, p } : null; }
     const p = L.extraById.get(`reply~${t.reply}`) || L.byId.get(t.reply);
     return p && !p.missing ? { ...t, p } : null;
   });
@@ -1688,7 +1689,7 @@ const sceneBack = () => (scene?.quiz ? `#/${L.lang.code}/session` : `#/${L.lang.
 // Move to the next "you" turn, letting them speak first. Call from a tap so audio is allowed.
 function sceneAdvance() {
   const s = scene;
-  s.tries = 0; s.wrong = new Set(); s.build = null; s.options = null; s.mic = null; s.heard = '';
+  s.tries = 0; s.wrong = new Set(); s.build = null; s.options = null; s.mic = null; s.heard = ''; s.help = false;
   s.i++;
   let last = null;
   while (s.i < s.turns.length && s.turns[s.i].who === 'them') { last = s.turns[s.i]; s.log.push(last); s.i++; }
@@ -1722,7 +1723,7 @@ function sceneMic() {
     run.rec = false; run.finishing = false; run.interim = '';
     const t = s.turns[s.i];
     if (take.transcript) {
-      const options = [t.p, ...(t.also || []).map((id) => L.byId.get(id)).filter(Boolean)];
+      const options = [t.p, ...(t.also || []).map(scenePhrase).filter(Boolean)];
       const score = Math.max(...options.map((o) => mic.compare(o.target, take.transcript, { charMode: !!L.lang.meta.no_spaces, alt: o.reading }).score));
       s.heard = take.transcript;
       if (score >= SPOKEN_PASS) { s.mic = null; sceneRight(s.tries === 0); } else sceneWrong();
@@ -1759,14 +1760,15 @@ function sceneBrief(s, sit) {
   const seen = new Set();
   const uniq = (list) => list.filter((p) => !seen.has(p.id) && seen.add(p.id));
   const hear = uniq(s.turns.filter((t) => t.who === 'them').map((t) => t.p));
-  const pool = new Set([...sit.concepts, ...(sit.level2 || [])]);
-  const earlier = uniq(s.turns.filter((t) => t.who === 'you' && !pool.has(t.p.id)).map((t) => t.p));
+  const fresh = uniq(s.turns.filter((t) => t.who === 'you' && !store.isLearned(t.p.key)).map((t) => t.p));
   const line = (p) => `<div class="sb-line"><span class="sb-text"><b ${nativeAttrs(L.lang)}>${withSlots(p.target)}</b><small>${esc(p.pron || '')}</small><em>${withSlots(p.english)}</em></span>${canSpeak() ? `<button class="sc-hear listen" data-action="speak" data-id="${esc(p.id)}" data-key="${esc(p.key)}" data-state="idle" aria-label="Hear it">${icon('play', 'i-play')}${icon('pause', 'i-pause')}</button>` : ''}</div>`;
-  return `<details class="sc-brief" open><summary>Words in this conversation</summary>
-    <p class="fine">They say these. The English shows under every line they speak.</p>
+  return `<details class="sc-brief" open><summary>Before you walk in</summary>
+    <p class="fine"><b>They'll say</b> (the English shows under every line they speak):</p>
     <div class="sb-list">${hear.map(line).join('')}</div>
-    ${earlier.length ? `<p class="fine">You'll also use ${earlier.length === 1 ? 'one word' : 'a few words'} from earlier sections:</p><div class="sb-list">${earlier.map(line).join('')}</div>` : ''}
-    <p class="fine">Everything else you say comes from the ${esc(sit.label)} section.</p></details>`;
+    ${fresh.length ? `<p class="fine"><b>You'll need ${fresh.length === 1 ? 'one phrase' : `${fresh.length} phrases`} you haven't started.</b> Hear ${fresh.length === 1 ? 'it' : 'them'} now:</p><div class="sb-list">${fresh.map(line).join('')}</div>
+      <button class="pill-btn" data-action="sc-learn" data-ids="${esc(fresh.map((p) => p.id).join(','))}">${icon('check')}<span>Add ${fresh.length === 1 ? 'it' : 'them'} to my practice</span></button>`
+      : '<p class="fine">You\'ve started every phrase you\'ll say.</p>'}
+    <p class="fine">Stuck on a turn? Tap “Show me the meanings”; it just won't count as a first try.</p></details>`;
 }
 
 function drawScene() {
@@ -1824,8 +1826,10 @@ function drawScene() {
       <button class="cta pp-next" data-action="sc-check" ${picked.length ? '' : 'disabled'}>Check</button>`;
   } else {
     if (!s.options) s.options = sceneOptions(t);
-    answer = `<div class="lc-opts">${s.options.map((o, k) => `<button class="lc-opt ${s.wrong.has(k) ? 'wrong shake' : ''}" data-action="sc-pick" data-i="${k}" ${s.wrong.has(k) ? 'disabled' : ''} ${nativeAttrs(lang)}>${withSlots(o.p.target)}<small class="sc-opt-pron">${esc(o.p.pron || '')}</small></button>`).join('')}</div>`;
+    answer = `<div class="lc-opts">${s.options.map((o, k) => `<button class="lc-opt ${s.wrong.has(k) ? 'wrong shake' : ''}" data-action="sc-pick" data-i="${k}" ${s.wrong.has(k) ? 'disabled' : ''} ${nativeAttrs(lang)}>${withSlots(o.p.target)}<small class="sc-opt-pron">${esc(o.p.pron || '')}</small>${s.help ? `<small class="sc-opt-en">${withSlots(o.p.english)}</small>` : ''}</button>`).join('')}</div>`;
   }
+  if (!s.answered && !s.help) answer += `<button class="more-btn" data-action="sc-help">Show me the meanings</button>`;
+  if (!s.answered && s.help && (mode === 'build' || sceneSpeaking())) answer = `<section class="sc-model"><span class="fc-label">It's said like this</span><b class="sc-target" ${nativeAttrs(lang)}>${withSlots(t.p.target)}</b><small class="sc-pron">${esc(t.p.pron || '')}</small><small class="sc-en">${withSlots(t.p.english)}</small></section>` + answer;
   if (!s.answered && !sceneSpeaking() && sceneCanSpeak() && sceneSpeakPref()) answer += `<button class="more-btn" data-action="sc-voice">${icon('mic')} Answer out loud instead</button>`;
   const log = s.log.map((x) => bubble(x.who, x.p)).join('');
   page('home', `${stage}
@@ -1843,6 +1847,7 @@ function sceneRight(first) {
   const s = scene;
   const t = s.turns[s.i];
   s.asked++;
+  first = first && !s.help;
   if (first) s.firstTry++;
   s.log.push(t);
   s.answered = true;
@@ -3034,6 +3039,11 @@ document.addEventListener('click', (e) => {
     startScene(btn.dataset.id, Number(btn.dataset.level));
   } else if (a === 'sc-start') {
     scene.i = -1; sceneAdvance(); sfx.ambience(scene.def.ambience); drawScene();
+  } else if (a === 'sc-help') {
+    scene.help = true; drawScene();
+  } else if (a === 'sc-learn') {
+    for (const id of btn.dataset.ids.split(',')) { const p = L.byId.get(id); if (p && !store.isLearned(p.key)) store.setLearned(p.key, true, 'conversation'); }
+    btn.disabled = true; btn.querySelector('span').textContent = 'Added'; sfx.tap();
   } else if (a === 'sc-sound') {
     if (sfx.ambienceOn()) sfx.stopAmbience(); else sfx.ambience(scene.def.ambience);
     drawScene();

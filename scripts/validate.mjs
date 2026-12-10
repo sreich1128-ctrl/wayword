@@ -103,6 +103,9 @@ for (const s of scenarios) {
 const patternIds = new Set(concepts.filter((c) => c.type === 'pattern').map((c) => c.id));
 const replyIds = new Set(replies.map((r) => r.id));
 const sitIds = new Set(scenarios.map((x) => x.id));
+const sceneShape = (sid, lvl, turns) => {
+  turns.forEach((t, i) => { if (t.who === 'you' && turns[i - 1]?.who === 'you') errors.push(`scene ${sid}/${lvl}: two answers in a row at turn ${i + 1}; they should reply in between`); });
+};
 const scenes = existsSync(new URL('../content/scenes.json', import.meta.url)) ? read('scenes.json').scenes : {};
 for (const [sid, sc] of Object.entries(scenes)) {
   if (!sitIds.has(sid)) errors.push(`scenes.json: unknown situation ${sid}`);
@@ -110,9 +113,10 @@ for (const [sid, sc] of Object.entries(scenes)) {
     const turns = sc[lvl]?.turns;
     if (!turns) continue;
     if (!turns.some((t) => t.who === 'you')) errors.push(`scene ${sid}/${lvl}: no turn for you`);
+    sceneShape(sid, lvl, turns);
     for (const t of turns) {
       if (t.who === 'them') { if (!replyIds.has(t.reply) && !ids.has(t.reply)) errors.push(`scene ${sid}/${lvl}: unknown line ${t.reply}`); }
-      else if (t.who === 'you') { if (!ids.has(t.say)) errors.push(`scene ${sid}/${lvl}: unknown concept ${t.say}`); if (patternIds.has(t.say)) errors.push(`scene ${sid}/${lvl}: ${t.say} is a pattern with a blank; use a whole phrase`); if (!t.cue) errors.push(`scene ${sid}/${lvl}: ${t.say} needs a cue`); for (const x of t.also || []) if (!ids.has(x)) errors.push(`scene ${sid}/${lvl}: unknown also ${x}`); }
+      else if (t.who === 'you') { if (!ids.has(t.say) && !replyIds.has(t.say)) errors.push(`scene ${sid}/${lvl}: unknown concept ${t.say}`); if (patternIds.has(t.say)) errors.push(`scene ${sid}/${lvl}: ${t.say} is a pattern with a blank; use a whole phrase`); if (!t.cue) errors.push(`scene ${sid}/${lvl}: ${t.say} needs a cue`); for (const x of t.also || []) if (!ids.has(x) && !replyIds.has(x)) errors.push(`scene ${sid}/${lvl}: unknown also ${x}`); }
       else errors.push(`scene ${sid}/${lvl}: a turn needs who: you or them`);
     }
   }
