@@ -413,7 +413,7 @@ function viewHome() {
           <span class="stamp-region">${esc(l.region)}</span>
           <span class="stamp-glyph" lang="${esc(l.meta.bcp47)}" dir="${esc(l.direction)}">${esc(l.meta.glyph)}</span>
           <span class="stamp-native" lang="${esc(l.meta.bcp47)}" dir="${esc(l.direction)}">${esc(l.native_name)}</span>
-          <span class="stamp-name">${esc(l.name)}</span>
+          <span class="stamp-name">${esc(l.name)}</span>${l.draft_only ? '<span class="stamp-draft" title="Not yet checked by a native speaker">Draft</span>' : ''}
           <span class="stamp-foot">${foot}</span>
         </a>`;
       }).join('')}

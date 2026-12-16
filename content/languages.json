@@ -7,6 +7,14 @@
     "direction": "ltr"
   },
   {
+    "code": "pt-BR",
+    "name": "Brazilian Portuguese",
+    "native_name": "Português (Brasil)",
+    "region": "Brazil",
+    "direction": "ltr",
+    "draft_only": true
+  },
+  {
     "code": "es",
     "name": "Spanish",
     "native_name": "Español",
@@ -61,14 +69,5 @@
     "native_name": "Română",
     "region": "Romania",
     "direction": "ltr"
-  },
-  {
-    "code": "pt-BR",
-    "name": "Brazilian Portuguese",
-    "native_name": "Português (Brasil)",
-    "region": "Brazil",
-    "direction": "ltr",
-    "hidden": true,
-    "draft_only": true
   }
 ]

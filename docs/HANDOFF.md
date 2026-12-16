@@ -1,8 +1,8 @@
-# Wayword handoff, updated 2026-12-05 (v66)
+# Wayword handoff, updated 2026-12-05 (v68)
 
 A short orientation for whoever picks this up next (human or AI). **Read "Current state" first.** The sections below it were written in October and are kept for the code map and history; where they disagree with "Current state", "Current state" wins.
 
-## Current state (2026-12-10, v66)
+## Current state (2026-12-10, v68)
 
 **What the app is now.** A speaking-first travel phrasebook in 9 languages, with a cartoony, game-like feel (mascot, 3D buttons, sounds, combo, scoreboard). Two levels per language:
 - **Level 1 · Basic:** 155 phrases in 15 situations, with swap-in variations and replies you'll hear.
@@ -171,3 +171,8 @@ Then run `npm run validate`.
 
 ## Conversations (pilot, 2026-12-08, v63)
 End-of-situation practice: `content/scenes.json` (language-free scripts: `them` = reply/concept ids, `you` = concept ids + English cue), player in js/app.js ("conversations" section; route `#/<lang>/scene/<sit>/<level>`), room tone in js/sfx.js (`sfx.ambience('cafe')`, synthesised). Level 1 = pick the answer, Level 2 = build it from tiles. 80% first-try earns a badge (`prefs.badges[lang]['cafe:1']`), shown on the situation page and rows. The Level 2 test ends with a Level 1 conversation whose first-try answers add to the score. All 15 situations have scenes (both levels); they work in every language that has the phrases, with existing recordings. See docs/CONVERSATIONS.md.
+
+## Brazilian Portuguese visible, voices, pronunciation check (2026-12-15, v67)
+- pt-BR is no longer hidden: its own stamp next to European Portuguese, marked **Draft** (not yet checked by a native speaker). Still `draft_only` (all text in content/added/pt-BR.json); precached via explicit entries in sw.js.
+- Robot voice = no recording, so the phone's voice plays. Recorded in full: es, fr, pt-BR. pt-PT now recorded in full too (Claudia, 536 clips; the missing 362 recorded 2026-12-16, ~8.4k characters). No recordings at all: it (~12.5k chars), ru (~11.8k), ar-levantine (~8.9k), ja (~6.3k), ro (~12k), he (no voice set up). Ask before spending ElevenLabs credits.
+- `scripts/pron-consistency.py` lists words whose pronunciation line is spelled more than one way (report: docs/PRON_CONSISTENCY.md). pt-BR: fixed dia/dias (JEE-ah) and boletim (boh-leh-CHEENG).

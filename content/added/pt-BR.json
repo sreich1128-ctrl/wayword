@@ -1008,7 +1008,7 @@
     {
       "id": "l2_file_report",
       "target": "Onde posso registrar um boletim de ocorrência?",
-      "pronunciation_easy": "OHN-jee POH-soo heh-zhees-TRAR oong boh-leh-TEENG jee oh-koh-HEN-see-ah",
+      "pronunciation_easy": "OHN-jee POH-soo heh-zhees-TRAR oong boh-leh-CHEENG jee oh-koh-HEN-see-ah",
       "qa": "In Brazil the police report is a 'boletim de ocorrência' (B.O.). Native check on wording."
     },
     {
@@ -2576,12 +2576,12 @@
       {
         "word": "day",
         "target": "Começou há um dia.",
-        "pronunciation_easy": "koh-meh-SOH ah oong DEE-ah"
+        "pronunciation_easy": "koh-meh-SOH ah oong JEE-ah"
       },
       {
         "word": "three_days",
         "target": "Começou há três dias.",
-        "pronunciation_easy": "koh-meh-SOH ah trays DEE-ahs"
+        "pronunciation_easy": "koh-meh-SOH ah trays JEE-ahs"
       }
     ],
     "l2_booking_nights": [
