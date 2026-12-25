@@ -48,7 +48,7 @@ A short orientation for whoever picks this up next (human or AI). **Read "Curren
 
 A mobile-first travel phrasebook for 9 languages: European Portuguese, Spanish, French, Italian, Russian, Levantine Arabic, Hebrew, Japanese and Romanian. Plain HTML/CSS/JS with no build step; it works offline after the first visit.
 
-- Repo: `~/Projects/wayword` → github.com/sreich1128-ctrl/wayword (public).
+- Repo: `~/04-Projects-and-Code/Claude-Code-Download/Language-apps/wayword` → github.com/sreich1128-ctrl/wayword (public).
 - Live: https://sreich1128-ctrl.github.io/wayword/ and https://wayword-sigma.vercel.app. Pushing to `main` redeploys both; Vercel is git-connected.
 - Local preview: `python3 -m http.server 5180`, or the `wayword` entry in the session's launch config.
 
