@@ -2,3 +2,9 @@
 *.local
 *.keys.info*
 .cache/
+
+# Hosting files: never upload
+infra/
+server/
+scripts/dev-accounts.mjs
+scripts/rehearse/

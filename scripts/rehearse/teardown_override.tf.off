@@ -1,0 +1,9 @@
+# Rehearsal only: the real setup refuses to be deleted, so the guards come off before the teardown.
+resource "aws_dynamodb_table" "progress" {
+  deletion_protection_enabled = false
+  lifecycle { prevent_destroy = false }
+}
+resource "aws_cognito_user_pool" "people" {
+  deletion_protection = "INACTIVE"
+  lifecycle { prevent_destroy = false }
+}

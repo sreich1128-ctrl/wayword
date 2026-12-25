@@ -6,12 +6,17 @@ import { shortVoiceName } from './voices.js';
 import { sfx } from './sfx.js';
 import { checkTyped, checkTypedChars } from './typecheck.js';
 import { DAY, gapFor, lockTime, parseDate, daysUntil, todayIso, endOfToday } from './schedule.js';
+import { ACCOUNTS } from './config.js';
+import { makeAccount } from './account.js';
+import { makeAccountUi } from './account-ui.js';
 import { planSession, requeue, readiness, reviewMode, LADDER, buildTiles, buildIsRight, canBuildPhrase, buildPrompt } from './plan.js';
 
 const $app = document.getElementById('app');
 let C = null; // content model
 let L = null; // current language bundle
 let practice = null; // running flashcard session
+
+const account = makeAccount({ config: ACCOUNTS, store, storage: localStorage, fetch: (...a) => fetch(...a) });
 
 /* ---------- helpers ---------- */
 
@@ -419,7 +424,7 @@ function viewHome() {
       }).join('')}
       </div>
     </section>
-    <p class="fine">Progress is saved on this device only. Removing the app deletes it: back it up first (More → Back up).</p>
+    ${accountUi.homeLine() || '<p class="fine">Progress is saved on this device only. Removing the app deletes it: back it up first (More → Back up).</p>'}
   </main>`;
   maybeIntro();
 }
@@ -542,6 +547,7 @@ function nextStepCard() {
 
 // Once there's progress worth keeping and no recent backup, say so (it lives on this phone only).
 function backupNudge() {
+  if (account.status().signedIn) return ''; // the account keeps a copy
   const n = Object.keys(store.get().learned).length;
   const t = store.prefs().lastBackup || 0;
   if (n < 10 || Date.now() - t < 14 * 86400000) return '';
@@ -610,11 +616,11 @@ function focusSheetHtml() {
 }
 
 // Backup and restore: progress lives only on this phone, and removing the app deletes it.
-const backupSub = () => { const t = store.prefs().lastBackup; return t ? `Last backup ${new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}. Save a copy before removing the app or changing phones` : 'Never backed up. Progress lives on this phone only: save a copy before removing the app or changing phones'; };
+const backupSub = () => { const t = store.prefs().lastBackup; if (account.email()) return 'Your account keeps a copy. You can also save your own'; return t ? `Last backup ${new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}. Save a copy before removing the app or changing phones` : 'Never backed up. Progress lives on this phone only: save a copy before removing the app or changing phones'; };
 function backupSheetHtml() {
   const n = Object.keys(store.get().learned).length;
   return `<div class="sheet-head"><h2>Back up your progress</h2><button class="icon-btn quiet" data-action="close-sheet" aria-label="Close">${icon('x')}</button></div>
-    <p class="help-lead">Your progress (${n} phrase${n === 1 ? '' : 's'} started, every language, your levels and settings) is stored only on this phone. If you remove Wayword from your Home Screen, clear Safari’s data or change phones, it’s gone unless you have a backup.</p>
+    <p class="help-lead">Your progress (${n} phrase${n === 1 ? '' : 's'} started, every language, your levels and settings) ${account.email() ? 'is on this phone and in your account. A backup file is a spare copy of your own.' : `is stored only on this phone. If you remove Wayword from your Home Screen, clear Safari’s data or change phones, it’s gone unless you have a backup.`}</p>
     <button class="cta" data-action="backup-save">${icon('download')} Save a backup file</button>
     <button class="more-btn" data-action="backup-copy">Copy the backup as text</button>
     <p class="fine">Keep the file in Files or iCloud, or paste the text into Notes.</p>
@@ -780,6 +786,7 @@ function viewMore() {
   page('more', `
     <section class="page-head"><h1>More</h1></section>
     ${section('Your progress', `<div class="group">
+      ${account.on ? row({ action: 'account', ic: 'person', title: account.email() ? 'Your account' : 'Sign in or create an account', sub: accountUi.rowSub(), attrs: 'id="account-row"' }) : ''}
       ${row({ href: `#/${code}/progress`, ic: 'list', title: 'Progress', sub: 'Every session, the last 14 days, and your phrases by stage' })}
       ${row({ action: 'backup-sheet', ic: 'download', title: 'Back up or restore progress', sub: backupSub() })}
       ${row({ action: 'check-update', ic: 'replay', title: 'Check for updates', sub: 'Updates arrive on their own. You never need to remove the app' })}
@@ -807,7 +814,7 @@ function viewMore() {
       ${L.generalNotes.map((n) => `<p class="about-row"><span class="note-k">${esc(n.key)}</span>${esc(n.text)}</p>`).join('')}
     </div>`) : ''}
     <div class="group">${row({ action: 'help', ic: 'help', title: 'How Wayword works' })}</div>
-    <p class="fine">Progress is saved on this device only. Removing the app from your Home Screen deletes it, so back it up first. <span id="app-version"></span></p>
+    <p class="fine">${account.email() ? 'Progress is saved on this device and in your account.' : 'Progress is saved on this device only. Removing the app from your Home Screen deletes it, so back it up first.'} <span id="app-version"></span></p>
   `);
   fetch('./sw.js').then((r) => r.text()).then((t) => {
     const v = t.match(/wayword-v(\d+)/);
@@ -2666,6 +2673,8 @@ function closeSheet() {
   if (pl?.where === 'sheet') { stopPlayerAudio(); pl = null; }
   document.getElementById('sheet')?.classList.remove('open');
   document.body.classList.remove('sheet-open');
+  accountUi.closed();
+  if (stale) refresh();
 }
 
 function renderPlayer() {
@@ -2833,6 +2842,35 @@ function toast(text, ms = 7000) {
   toastTimer = setTimeout(() => el.classList.remove('show'), ms);
 }
 
+/* ---------- accounts ---------- */
+
+const accountUi = makeAccountUi({ account, store, esc, icon, openSheet, closeSheet, toast });
+
+// Progress arrived from another device: redraw, but never in the middle of something.
+let stale = false;
+function refresh() {
+  const { parts } = parseRoute();
+  if (document.body.classList.contains('sheet-open') || (parts[1] && !['more', 'progress', 'badges'].includes(parts[1]))) { stale = true; return; }
+  const y = window.scrollY;
+  Promise.resolve(route()).then(() => window.scrollTo(0, y));
+}
+let drawnAs = account.email();
+account.subscribe((changed) => {
+  const who = account.email();
+  if (changed || who !== drawnAs) { drawnAs = who; refresh(); } // signing in or out changes what the page says too
+  const sub = document.querySelector('#account-row .row-sub');
+  if (sub) sub.textContent = accountUi.rowSub();
+});
+function startSyncing() {
+  if (!account.on) return;
+  account.sync();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' ? Date.now() - account.status().last > 60_000 : store.sync.pending()) account.sync();
+  });
+  window.addEventListener('online', () => account.sync());
+  window.addEventListener('storage', (e) => { if (e.key === 'wayword:account') account.reload(); });
+}
+
 /* ---------- events ---------- */
 
 document.addEventListener('submit', (e) => {
@@ -2879,6 +2917,7 @@ document.addEventListener('click', (e) => {
   const card = btn.closest('.card');
   const key = card && card.dataset.key;
   const a = btn.dataset.action;
+  if (accountUi.click(a, btn)) return;
 
   if (a === 'fav' && key) {
     store.toggleFav(key);
@@ -3261,6 +3300,7 @@ document.addEventListener('pointercancel', (e) => endDrag(e, false));
 /* ---------- router ---------- */
 
 async function route() {
+  stale = false;
   mic.releaseWarm();
   document.body.classList.remove('has-fb');
   clearInterval(raceTimer);
@@ -3323,6 +3363,7 @@ async function boot() {
   }
   window.addEventListener('hashchange', route);
   route();
+  startSyncing();
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     const hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('./sw.js').then((reg) => reg.update()).catch(() => {});

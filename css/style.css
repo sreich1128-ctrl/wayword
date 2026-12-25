@@ -1330,3 +1330,17 @@ h1, h2, .row-title, .fc-en, .native { letter-spacing: -.01em; }
 .bc-empty b { position: absolute; right: -4px; bottom: -4px; min-width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; background: var(--faint); color: var(--surface); }
 .sc-opt-en { display: block; color: var(--muted); font-weight: 500; font-size: 13px; margin-top: 2px; }
 .stamp-draft { position: absolute; top: 8px; right: 8px; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); border: 1.5px dashed var(--accent); background: var(--surface); }
+
+/* ---------- accounts ---------- */
+.acct form { display: grid; gap: 14px; margin: 14px 0 6px; }
+.acct .more-btn { width: 100%; margin-top: 14px; }
+.acct .more-btn small { display: block; font-weight: 600; font-size: 13px; color: var(--muted); }
+.acct-field { display: grid; gap: 6px; font-weight: 700; font-size: 15px; }
+.acct-field input { width: 100%; min-height: 52px; padding: 0 14px; border-radius: 14px; border: 2px solid var(--edge); background: var(--surface); color: var(--ink); font-size: 17px; font-weight: 500; }
+.acct-field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--tint-strong); }
+.acct-field small { color: var(--muted); font-weight: 500; font-size: 13px; }
+.acct-error, .acct-note { margin: 10px 0; padding: 12px 14px; border-radius: 14px; font-weight: 600; font-size: 15px; background: var(--surface-2); }
+.acct-error { background: color-mix(in srgb, #d92d20 12%, var(--surface)); }
+.acct-status { margin: 4px 0 14px; font-weight: 600; }
+.cta.danger { background: #c4281c; --lip: #8f1b12; color: #fff; }
+.link-btn { color: var(--accent-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
