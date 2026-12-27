@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Plan: a word of the day card</title>
+<!--
+HOW CLAUDE USES THIS TEMPLATE
+1. Copy it to <app>/planning/plans/YYYY-MM-DD-short-name.html (never edit the template for one plan).
+2. Replace every part marked FILL. The text here now is a made-up example. Delete the "Example" ribbon.
+3. Diagrams: keep only the levels the change touches. Delete the other figure blocks. Give each box one class:
+     same = untouched (grey)   changed = orange   fresh = new (yellow)
+   Plain words in every box: name, what it is, what it does. In labels write &lt;br/&gt; for a line break.
+   Keep every group see-through with a "style" line, as below. Mermaid's own pale yellow would look like "new".
+4. Open the page in the browser, check the diagram drew, add the plan to planning/README.md, then STOP.
+   Code only after Steven's clear yes.
+No secrets, personal notes or money details: some of these repos are public.
+Mermaid is pinned to 12.4.1 with a checksum. To move to a new version, change both, then re-check the page.
+-->
+<style>
+:root{--bg:#f6f4ff;--card:#fff;--ink:#1b1836;--soft:#57536f;--line:#ddd8f3;--violet:#6250d6;--pink:#e0367a;--teal:#007f8c;--green:#0c7d55;--red:#b3341f;
+ --new:#ffd84d;--newline:#a37800;--chg:#ff9f5a;--chgline:#a84a00;--same:#dcdce6;--sameline:#77778c}
+@media(prefers-color-scheme:dark){:root{--bg:#121022;--card:#1d1a33;--ink:#f3f1ff;--soft:#b9b4d6;--line:#39345a;--violet:#a99cff;--pink:#ff86b3;--teal:#55d3e0;--green:#5fdca8;--red:#ff9d88}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 80px;display:grid;gap:26px}
+main>*{min-width:0}
+.hero{background:linear-gradient(135deg,#6250d6,#c22c78);color:#fff;border-radius:28px;padding:34px 32px}
+.hero p{margin:0}.hero .meta{font-size:16px;font-weight:650}
+.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:10px 0 16px;text-wrap:balance}
+.hero .why{font-size:clamp(20px,3vw,25px);line-height:1.4;max-width:34em}
+.ribbon{background:#ffd84d;color:#2c2200;border-radius:16px;padding:12px 18px;font-weight:700}
+section{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 28px}
+h2{font-size:29px;line-height:1.2;margin:0 0 14px}h3{font-size:21px;margin:0 0 6px}
+p{margin:0 0 12px}ul{margin:0;padding-left:1.2em}li{margin:6px 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.tile{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--bg)}
+.tile b{display:block;font-size:16px;color:var(--soft)}.tile strong{display:block;font-size:25px;line-height:1.25;margin:2px 0 4px}
+.tile span{font-size:17px;color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 16px;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:9px;margin:0}
+.sw{width:30px;height:20px;border-radius:6px;border:2px solid}
+.sw.fresh{background:var(--new);border-color:var(--newline)}.sw.changed{background:var(--chg);border-color:var(--chgline)}.sw.same{background:var(--same);border-color:var(--sameline)}
+figure{margin:0 0 22px}figure:last-child{margin:0}figcaption{margin:0 0 10px}
+.draw{overflow-x:auto;border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--bg)}
+.draw pre{margin:0;font-size:15px;white-space:pre-wrap}.draw svg{display:block;margin:0 auto;height:auto}
+.fail{color:var(--red);font-weight:700}
+.adr{border:3px solid var(--violet)}
+.badge{display:inline-block;border-radius:99px;padding:4px 14px;font-size:17px;font-weight:700;background:#ffd84d;color:#2c2200}
+dl{margin:0}dt{font-weight:750;font-size:21px;margin:18px 0 4px}dd{margin:0}
+.sides{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:6px}
+.win,.cost{border-radius:18px;padding:16px 18px;border:2px solid}.win{border-color:var(--green)}.cost{border-color:var(--red)}
+.win h3{color:var(--green)}.cost h3{color:var(--red)}
+.review{border:3px solid var(--pink)}
+.pick{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border:0;padding:0;margin:0 0 16px}
+.pick legend{padding:0;margin:0 0 10px}
+.pick label{display:block;border:2px solid var(--line);border-radius:18px;padding:16px 18px;cursor:pointer;background:var(--bg)}
+.pick label:has(input:checked){border-color:var(--pink);box-shadow:inset 0 0 0 2px var(--pink)}
+.pick b{font-size:23px;margin-left:6px}.pick span{display:block;font-size:17px;color:var(--soft)}
+input[type=radio]{width:20px;height:20px;accent-color:var(--pink)}
+textarea{width:100%;min-height:100px;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+button{font:inherit;font-weight:750;font-size:21px;color:#fff;background:#b02468;border:0;border-radius:16px;padding:14px 26px;cursor:pointer;margin-top:12px}
+:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+#said{min-height:1.6em;margin:12px 0 0;font-weight:650}
+@media(max-width:600px){section,.hero{padding:22px 18px}body{font-size:18px}}
+@media print{button,textarea{display:none}}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <p class="meta">Plan for Wayword · December 27, 2026 · <b>Approved</b> in chat the same day</p>
+  <h1>Branch, three checks, a preview, then the owner merges</h1>
+  <p class="why">No change reaches the live app until three automatic checks pass and the owner has tried it on a preview and pressed Merge.</p>
+</header>
+
+<section>
+  <h2>What it costs</h2>
+  <div class="grid">
+    <div class="tile"><b>Money</b><strong>None</strong><span>GitHub Actions and branch rules are free on public repos. Gitleaks is free for personal accounts. Vercel previews come with Hobby (non-commercial; Pro is $20 a month if the app ever charges).</span></div>
+    <div class="tile"><b>Time</b><strong>About 2 minutes a push</strong><span>Plus about a minute to try the preview and merge. About an hour once to set up.</span></div>
+    <div class="tile"><b>Upkeep</b><strong>Low</strong><span>Update the smoke test when the home screen or Start changes; update Playwright about twice a year.</span></div>
+    <div class="tile"><b>Risk</b><strong>Low</strong><span>A check can fail for no real reason now and then. It retries once by itself.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>What changes in the picture</h2>
+  <ul class="legend">
+    <li><i class="sw fresh"></i>New</li><li><i class="sw changed"></i>Changed</li><li><i class="sw same"></i>Untouched</li>
+  </ul>
+  <figure>
+    <figcaption><h3>Level 1: people and outside services</h3>How a change travels from the Mac to people's phones.</figcaption>
+    <div class="draw"><pre class="mermaid">
+flowchart LR
+  claude(["Claude on the Mac&lt;br/&gt;works on a branch"]):::changed
+  gh["GitHub&lt;br/&gt;the branch and its pull request"]:::changed
+  checks["Three checks&lt;br/&gt;opens · Start works · no secrets"]:::fresh
+  preview["Vercel preview&lt;br/&gt;private, empty progress"]:::fresh
+  owner(["The owner&lt;br/&gt;tries it, presses Merge"]):::fresh
+  main["main&lt;br/&gt;no direct pushes"]:::changed
+  live["GitHub Pages and Vercel&lt;br/&gt;the live app"]:::same
+  phones(["Phones&lt;br/&gt;update on next open"]):::same
+  claude -->|push| gh
+  gh --> checks
+  gh --> preview
+  preview --> owner
+  checks -->|all pass| owner
+  owner -->|merge| main
+  main -->|deploy by itself| live
+  live --> phones
+  classDef fresh fill:#ffd84d,stroke:#a37800,stroke-width:3px,color:#1b1836
+  classDef changed fill:#ff9f5a,stroke:#a84a00,stroke-width:3px,color:#1b1836
+  classDef same fill:#dcdce6,stroke:#77778c,stroke-width:2px,color:#1b1836
+    </pre></div>
+  </figure>
+</section>
+
+<section class="adr">
+  <h2>The decision (ADR)</h2>
+  <dl>
+    <dt>Title</dt><dd>Every change goes through a branch, three checks, a preview and the owner's merge</dd>
+    <dt>Status</dt><dd><span class="badge">Accepted</span> · <code>planning/decisions/0001-branch-checks-preview-merge.md</code></dd>
+    <dt>Context</dt><dd>Every push to main went straight to two live addresses with nothing checked first. Options: keep it; checks that only warn; branch, checks, preview and a protected main; or a separate staging site.</dd>
+    <dt>Decision</dt><dd>Branches and pull requests. Three GitHub Actions checks must pass. Vercel builds a private preview. The owner merges after trying it. main refuses direct pushes, admins included. Claude never merges.</dd>
+    <dt>Consequences</dt>
+    <dd><div class="sides">
+      <div class="win"><h3>Wins</h3><ul><li>A broken home screen, a broken Start or a leaked key can't reach main</li><li>Every change can be tried on a phone first</li><li>Each release is one pull request, undone in one step</li></ul></div>
+      <div class="cost"><h3>Costs</h3><ul><li>About 3 minutes more per change</li><li>Previews need a Vercel sign-in and start with empty progress</li><li>GitHub Pages has no preview or instant rollback</li><li>When accounts go live, previews need their own test setup</li></ul></div>
+    </div></dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Going back if a release breaks</h2>
+  <ul>
+    <li><b>Seconds, Vercel only:</b> Deployments → the last good one → Instant Rollback.</li>
+    <li><b>Minutes, both addresses:</b> a revert pull request that also bumps <code>VERSION</code> in <code>sw.js</code>.</li>
+    <li>Progress on phones is never touched by going back.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What is left out</h2>
+  <ul><li>The existing unit tests and content validator as required checks (easy to add later)</li><li>A separate staging site</li><li>Test setup for accounts, until accounts are switched on</li></ul>
+</section>
+
+<section>
+  <h2>How we'll check it works</h2>
+  <ul>
+    <li><code>npm run smoke</code> passes on the Mac.</li>
+    <li>A throwaway branch that hides the Start button fails "The main button works".</li>
+    <li>A throwaway branch with a fake key fails "Nothing secret in the code".</li>
+    <li>A direct push to main is refused.</li>
+    <li>The first real change goes through: preview tried, merged, both addresses show the new version.</li>
+  </ul>
+</section>
+
+</main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" integrity="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO" crossorigin="anonymous"></script>
+<script>
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const figs = [...document.querySelectorAll("pre.mermaid")].map(el => ({ box: el.parentElement, src: el.textContent.trim() }));
+async function draw() {
+  for (const [i, f] of figs.entries()) {
+    try {
+      if (!window.mermaid) throw new Error("The drawing tool didn't load. Check your connection and reload.");
+      mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: dark.matches ? "dark" : "default", themeVariables: { fontSize: "18px" }, flowchart: { htmlLabels: true, useMaxWidth: true } });
+      const { svg } = await mermaid.render("fig" + i, f.src);
+      f.box.innerHTML = svg;
+    } catch (e) {
+      const p = document.createElement("p"), pre = document.createElement("pre");
+      p.className = "fail"; p.textContent = "The diagram couldn't be drawn. " + e.message; pre.textContent = f.src;
+      f.box.replaceChildren(p, pre);
+    }
+  }
+}
+draw(); dark.addEventListener("change", draw);
+
+</script>
+</body>
+</html>

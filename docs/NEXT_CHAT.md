@@ -3,7 +3,7 @@
 Paste this as the first message of the new chat:
 
 ```
-We're continuing work on Wayword, my travel phrasebook app, in ~/Projects/wayword.
+We're continuing work on Wayword, my travel phrasebook app, in ~/04-Projects-and-Code/Claude-Code-Download/Language-apps/wayword.
 Before doing anything, read docs/HANDOFF.md ("Current state" first), then docs/PRINCIPLES.md
 and docs/LEVEL2.md. Tell me in a few lines what state the app is in and what the open items are,
 then wait for me to pick what we do.

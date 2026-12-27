@@ -7,3 +7,15 @@ node_modules/
 *.local
 *.keys.info*
 .cache/
+
+# Terraform state can hold private values
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/*.tfvars
+infra/tfplan
+infra/.build/
+
+# Smoke test output
+test-results/
+playwright-report/
