@@ -8,3 +8,15 @@ infra/
 server/
 scripts/dev-accounts.mjs
 scripts/rehearse/
+
+# Planning notes: never upload
+planning/
+CLAUDE.md
+
+# Checks and tests: never upload
+.github/
+tests/
+playwright.config.mjs
+test-results/
+playwright-report/
+node_modules/
