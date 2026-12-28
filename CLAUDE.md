@@ -16,3 +16,4 @@ See `planning/decisions/0001-branch-checks-preview-merge.md`.
 - Vercel posts a preview link on the PR. It needs the owner's Vercel sign-in and starts with empty progress.
 - **Claude never merges.** The owner merges after trying the preview; merging to `main` updates GitHub Pages and Vercel by itself.
 - If the home screen or the Start button changes, update `tests/smoke.spec.mjs` in the same branch.
+- The checks run at phone size and laptop size. Computer-only styles live in the 1024px block at the end of `css/style.css` (ADR 0002); look at a new screen at both sizes.
