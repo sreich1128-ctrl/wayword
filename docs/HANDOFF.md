@@ -178,3 +178,12 @@ End-of-situation practice: `content/scenes.json` (language-free scripts: `them` 
 - pt-BR is no longer hidden: its own stamp next to European Portuguese, marked **Draft** (not yet checked by a native speaker). Still `draft_only` (all text in content/added/pt-BR.json); precached via explicit entries in sw.js.
 - Robot voice = no recording, so the phone's voice plays. Recorded in full: es, fr, pt-BR. pt-PT now recorded in full too (Claudia, 536 clips; the missing 362 recorded 2026-12-16, ~8.4k characters). No recordings at all: it (~12.5k chars), ru (~11.8k), ar-levantine (~8.9k), ja (~6.3k), ro (~12k), he (no voice set up). Ask before spending ElevenLabs credits.
 - `scripts/pron-consistency.py` lists words whose pronunciation line is spelled more than one way (report: docs/PRON_CONSISTENCY.md). pt-BR: fixed dia/dias (JEE-ah) and boletim (boh-leh-CHEENG).
+
+## Long phrases in pieces (2026-12-28, v71)
+From a tester: long sentences don't stick; pieces would work better. Plan and decision: `planning/plans/2026-12-28-phrases-in-pieces.html`, `planning/decisions/0003-long-phrases-in-pieces.md`.
+- `js/pieces.js` (pure, `tests/pieces.test.mjs`) cuts a phrase of 6+ words into 2 or 3 pieces by one rule (a comma, else near the middle, no short word left at the end of a piece). No language text is written. Frames with a blank and Japanese get none.
+- Lessons: a new long phrase is heard whole, then piece by piece (`step: 'piece'` in the phrase player, `plStartPieces` / `plNextPiece` in js/app.js), then said whole. "Skip the pieces" goes straight on.
+- Quick check: "Finish it" (`st.finish`): the first piece is placed, the rest is built from tiles, with a decoy even for two words (`decoyAt` in `buildTiles`).
+- Answers in checks and reviews show a small bar between pieces and an "In pieces" button.
+- Piece audio: the phone's voice (`tts.playPart`), until a recording has word timings; that cut-from-recording path is untested for lack of timings.
+- Not done: pieces on the lookup card's Practise sheet, hand-tuned cuts, recorded piece clips. To read every cut in a language, loop `piecesOf` over `content/lang/<code>.json` and `content/added/<code>.json`.

@@ -1224,6 +1224,13 @@ h1, h2, .row-title, .fc-en, .native { letter-spacing: -.01em; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stamp::after { background: rgb(255 255 255 / .22); } }
 
 /* Karaoke (js/karaoke.js): the word being said lights up; tappable words have a faint dotted line */
+/* Long phrases in pieces (ADR 0003): the piece being worked on is lit, the others wait dimmed. */
+.pc { border-radius: 8px; padding: 1px 3px; margin: 0 -3px; transition: opacity .2s, background-color .2s; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.pc.on { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.pc.dim { opacity: .32; }
+.pc-cut { display: inline-block; width: 3px; height: .8em; margin: 0 .04em; border-radius: 2px; vertical-align: -.05em; background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.bd-tile.fixed { display: inline-flex; align-items: center; opacity: .75; box-shadow: none; border-style: dashed; }
+@media (prefers-reduced-motion: reduce) { .pc { transition: none; } }
 .kw { border-radius: 6px; transition: background-color .12s, color .12s, box-shadow .12s; }
 .native[data-tap] .kw { cursor: pointer; text-decoration: underline dotted color-mix(in srgb, var(--accent) 30%, transparent); text-decoration-thickness: 2px; text-underline-offset: .22em; -webkit-tap-highlight-color: transparent; }
 .kw.kw-past { color: color-mix(in srgb, var(--accent) 70%, var(--ink)); }

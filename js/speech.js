@@ -297,6 +297,48 @@ function endClip() {
   emit();
 }
 
+// A piece of a long phrase (js/pieces.js): words from..to-1. Cut from the phrase recording when
+// there are word times, else the phone's voice says `text` (the piece's own words).
+export const canPlayPart = (item) => !!(naturalUrl(item) && recordedTimes(item)) || speechSupported;
+export function playPart(item, from, to, text) {
+  stop();
+  mediaMode();
+  const url = naturalUrl(item);
+  const times = url && recordedTimes(item);
+  if (times && times[from] && times[to - 1]) {
+    const s = times[from][0];
+    const e = times[to - 1][1];
+    audioEl ||= new Audio();
+    const a = audioEl;
+    const id = ++utterId;
+    clip = { key: item.key, i: -1, end: e + 0.06 };
+    a.onended = () => { if (id === utterId) endClip(); };
+    a.onerror = null;
+    const go = () => {
+      if (id !== utterId) return;
+      a.currentTime = Math.max(0, s - 0.04);
+      a.playbackRate = AUDIO_RATE[speed().id] || 1;
+      a.play().catch(() => endClip());
+      const watch = () => { if (clip && id === utterId) { if (a.currentTime >= clip.end) endClip(); else requestAnimationFrame(watch); } };
+      requestAnimationFrame(watch);
+    };
+    if (!a.src.endsWith(url.replace(/^\./, ''))) { a.src = url; a.preservesPitch = true; a.addEventListener('loadedmetadata', go, { once: true }); a.load(); } else go();
+    emit();
+    return;
+  }
+  if (!speechSupported || !text) return;
+  speechSynthesis.cancel();
+  const id = ++utterId;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = item.lang.bcp47;
+  u.voice = chosenVoice(item.lang);
+  u.rate = speed().rate * 0.9;
+  clip = { key: item.key, i: -1, end: Infinity };
+  u.onend = u.onerror = () => { if (id === utterId) endClip(); };
+  speechSynthesis.speak(u);
+  emit();
+}
+
 // Tap a word: play just that word. From the phrase recording when there are word times (the sound
 // inside the phrase, as you'd hear it), else the phone's voice says the word on its own.
 export function playWord(item, i) {
