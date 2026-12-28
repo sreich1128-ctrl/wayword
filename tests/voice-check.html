@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice check: every language</title>
+<!-- Listen to 5 phrases per language in the voice learners hear today, and mark each voice.
+     Open http://localhost:5180/tests/voice-check.html (not deployed: tests/ is in .vercelignore).
+     Recorded phrases play the file; anything without a file plays this device's own voice, as the app does. -->
+<style>
+  :root{color-scheme:light dark}
+  body{font:17px/1.45 system-ui,sans-serif;margin:0 auto;max-width:900px;padding:20px 16px 80px}
+  h1{font-size:26px;margin:0 0 6px} .muted{color:#777;font-size:14px}
+  .lang{border:1px solid #ccc5;border-radius:16px;padding:16px 18px;margin:18px 0}
+  .lang h2{font-size:20px;margin:0}.voice{font-size:14px;margin:2px 0 10px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+  .rec{background:#d1fae5;color:#065f46}.dev{background:#fde68a;color:#78350f}.mix{background:#e0e7ff;color:#3730a3}
+  .row{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #ccc4}
+  .row button.play{width:40px;height:40px;border-radius:50%;border:0;background:#4f46e5;color:#fff;font-size:16px;cursor:pointer}
+  .t{font-weight:650}.t[dir=rtl]{text-align:right}
+  .who{font-size:12px;color:#777}
+  fieldset{border:0;padding:0;margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  label{border:1px solid #ccc8;border-radius:10px;padding:6px 12px;cursor:pointer}
+  label:has(input:checked){outline:2px solid #4f46e5}
+  input[type=text]{flex:1;min-width:220px;font:inherit;padding:6px 10px;border-radius:10px;border:1px solid #ccc8}
+  .bar{position:sticky;bottom:0;background:Canvas;padding:12px 0;border-top:2px solid #ccc8;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .bar button{font:inherit;font-weight:700;padding:10px 18px;border-radius:12px;border:0;background:#b02468;color:#fff;cursor:pointer}
+  .cands{margin-top:10px;padding-top:10px;border-top:2px dashed #ccc6}.ch{font-size:15px;margin:0 0 6px}
+  .cand{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0}.cand b{min-width:150px}
+  .cand .btns{display:flex;gap:6px}.cand .play{width:34px;height:34px;border-radius:50%;border:0;background:#0f766e;color:#fff;font-weight:700;cursor:pointer}
+  .cand .all{font:inherit;font-size:14px;padding:5px 12px;border-radius:10px;border:1px solid #ccc8;background:none;cursor:pointer}
+  pre{white-space:pre-wrap;font-size:13px;background:#8881;padding:10px;border-radius:10px}
+</style></head><body>
+<h1>Voice check</h1>
+<p class="muted">Five phrases per language, in the voice the app plays today. <b>Recorded</b> means a file made once with ElevenLabs, the same on every phone. <b>Phone voice</b> means the device reads it aloud, so it can sound different on an iPhone, an Android phone and this Mac. Languages without recordings also have <b>test voices</b>: buttons 1 to 5 play the same five phrases, so you can compare and pick one. Your answers stay on this page until you copy them.</p>
+<p class="muted" id="device"></p>
+<div id="langs"></div>
+<div class="bar"><button id="copy">Copy my answers</button><span id="said" class="muted"></span></div>
+<pre id="out" hidden></pre>
+<script>
+const SAMPLES = ['hello', 'thank_you', 'bathroom', 'recommend_food', 'l2_bill_mistake'];
+const ROBOTIC = /eloquence|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|grandma|grandpa|rocko|shelley|flo|eddy|reed|sandy/i;
+const store = 'wayword-voice-check';
+const answers = (() => { try { return JSON.parse(localStorage.getItem(store) || '{}'); } catch { return {}; } })();
+const save = () => { try { localStorage.setItem(store, JSON.stringify(answers)); } catch {} };
+const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+
+let deviceVoices = [];
+const loadVoices = () => { deviceVoices = speechSynthesis.getVoices(); };
+if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+// Roughly how the app ranks phone voices (js/speech.js): this language, natural-sounding names first, novelty voices last.
+function bestDeviceVoice(bcp47) {
+  const base = bcp47.split('-')[0].toLowerCase();
+  const mine = deviceVoices.filter((v) => v.lang.toLowerCase().replace('_', '-').startsWith(base));
+  const score = (v) => (v.lang.toLowerCase().replace('_', '-') === bcp47.toLowerCase() ? 4 : 0) + (/premium|enhanced|neural|natural|siri|google/i.test(v.name) ? 6 : 0) - (ROBOTIC.test(v.name) ? 20 : 0);
+  return mine.sort((a, b) => score(b) - score(a))[0] || null;
+}
+let current = null;
+function playAll(urls) {
+  speechSynthesis?.cancel(); current?.pause();
+  const next = (i) => { if (i >= urls.length) return; current = new Audio(urls[i]); current.onended = () => setTimeout(() => next(i + 1), 500); current.play(); };
+  next(0);
+}
+function play(s, lang) {
+  speechSynthesis?.cancel(); current?.pause();
+  if (s.url) { current = new Audio(s.url); current.play(); return; }
+  const u = new SpeechSynthesisUtterance(s.target);
+  const v = bestDeviceVoice(lang.meta.bcp47);
+  if (v) u.voice = v; u.lang = v?.lang || lang.meta.bcp47;
+  speechSynthesis.speak(u);
+}
+
+(async () => {
+  const [cfg, metaAll] = await Promise.all([get('../content/languages.json'), get('../content/language-meta.json')]);
+  const concepts = await get('../content/concepts.json');
+  const english = new Map((Array.isArray(concepts) ? concepts : concepts.concepts || []).map((c) => [c.id, c.english]));
+  const metas = metaAll.languages || metaAll;
+  const langs = (cfg.languages || cfg).map((l) => ({ ...l, meta: { ...(metas.default || {}), ...(metas[l.code] || {}) } }));
+  const tests = (await get('voice-samples/index.json')) || {}; // made once by the sample script; git-ignored
+  const host = document.getElementById('langs');
+  for (const lang of langs) {
+    const [core, added, manifest] = await Promise.all([get(`../content/lang/${lang.code}.json`), get(`../content/added/${lang.code}.json`), get(`../content/audio/${lang.code}/manifest.json`)]);
+    const all = new Map([...(added?.entries || []), ...(core?.entries || [])].filter((e) => e.target).map((e) => [e.id, e]));
+    const vname = (slot) => manifest?.voices.find((v) => v.id === slot)?.name || slot;
+    const samples = SAMPLES.map((id) => all.get(id)).filter(Boolean).map((e) => {
+      const files = manifest?.files?.[e.id] || {};
+      const slot = Object.keys(files)[0];
+      return { ...e, url: slot ? `../content/audio/${lang.code}/${files[slot]}` : null, who: slot ? `Recorded · ${vname(slot)}` : 'Phone voice' };
+    });
+    const rec = samples.filter((s) => s.url).length;
+    const kind = rec === samples.length ? ['rec', 'Recorded'] : rec ? ['mix', 'Partly recorded'] : ['dev', 'Phone voice'];
+    const voices = manifest ? manifest.voices.map((v) => v.name).join(' and ') : '';
+    const box = document.createElement('section'); box.className = 'lang';
+    const cands = tests[lang.code] || [];
+    const choices = cands.length ? [...cands.map((c) => [`use ${c.name}`, `Use ${c.name}`]), ['none good enough', 'None good enough']]
+      : [['approved', 'Approved: sounds human'], ['not good', 'Not good enough']];
+    box.innerHTML = `<h2></h2><p class="voice"></p><div class="rows"></div><div class="cands"></div>
+      <fieldset>${choices.map(([v, label]) => `<label><input type="radio" name="v-${lang.code}" value="${v}"> ${label}</label>`).join('')}
+      <input type="text" placeholder="Notes (optional)" aria-label="Notes for ${lang.name}"></fieldset>`;
+    box.querySelector('h2').innerHTML = `${lang.name} <span class="tag ${kind[0]}">${kind[1]}</span>`;
+    box.querySelector('.voice').textContent = voices ? `Recorded voices: ${voices}.` : 'No recordings yet: the device reads every phrase aloud.';
+    const rows = box.querySelector('.rows');
+    for (const s of samples) {
+      const r = document.createElement('div'); r.className = 'row';
+      r.innerHTML = '<button class="play" aria-label="Play">▶</button><div><div class="t"></div><div class="who"></div></div>';
+      const t = r.querySelector('.t'); t.textContent = s.target; t.lang = lang.meta.bcp47; t.dir = lang.direction;
+      r.querySelector('.who').textContent = `${s.english || english.get(s.id) || ''} · ${s.who}${s.id.startsWith('l2_') ? ' · Level 2' : ''}`;
+      r.querySelector('button').addEventListener('click', () => play(s, lang));
+      rows.append(r);
+    }
+    if (cands.length) {
+      const c = box.querySelector('.cands');
+      c.innerHTML = '<h3 class="ch">Test voices: the same 5 phrases, recorded once to compare</h3>';
+      for (const v of cands) {
+        const line = document.createElement('div'); line.className = 'cand';
+        line.innerHTML = `<b></b><span class="who"></span><span class="btns"></span><button class="all">Play all 5</button>`;
+        line.querySelector('b').textContent = v.name;
+        line.querySelector('.who').textContent = v.model === 'eleven_v3' ? 'newer model (v3)' : '';
+        const urls = SAMPLES.map((id) => v.files[id] && `voice-samples/${v.files[id]}`);
+        SAMPLES.forEach((id, i) => {
+          if (!urls[i]) return;
+          const b = document.createElement('button'); b.className = 'play'; b.textContent = i + 1;
+          b.title = all.get(id)?.target || id; b.setAttribute('aria-label', `${v.name}: ${english.get(id) || id}`);
+          b.addEventListener('click', () => play({ url: urls[i] }, lang));
+          line.querySelector('.btns').append(b);
+        });
+        line.querySelector('.all').addEventListener('click', () => playAll(urls.filter(Boolean)));
+        c.append(line);
+      }
+    }
+    const a = answers[lang.code] || {};
+    const pick = a.verdict && [...box.querySelectorAll('input[type=radio]')].find((x) => x.value === a.verdict);
+    if (pick) pick.checked = true;
+    const note = box.querySelector('input[type=text]'); note.value = a.note || '';
+    box.addEventListener('change', () => { answers[lang.code] = { name: lang.name, verdict: box.querySelector('input[type=radio]:checked')?.value || '', note: note.value.trim() }; save(); });
+    note.addEventListener('input', () => box.dispatchEvent(new Event('change')));
+    host.append(box);
+  }
+  setTimeout(() => {
+    const names = langs.map((l) => `${l.name}: ${bestDeviceVoice(l.meta.bcp47)?.name || 'none on this device'}`);
+    document.getElementById('device').textContent = `Phone voices on this device: ${names.join(' · ')}`;
+  }, 600);
+})();
+
+document.getElementById('copy').addEventListener('click', async () => {
+  const lines = Object.entries(answers).filter(([, a]) => a.verdict).map(([, a]) => `${a.name}: ${a.verdict}${a.note ? ` (${a.note})` : ''}`);
+  const text = lines.length ? `Voice check\n${lines.join('\n')}` : '';
+  const said = document.getElementById('said'), out = document.getElementById('out');
+  if (!text) { said.textContent = 'Mark at least one language first.'; return; }
+  try { await navigator.clipboard.writeText(text); said.textContent = 'Copied. Paste it into the chat.'; }
+  catch { out.hidden = false; out.textContent = text; said.textContent = 'Copy the text below into the chat.'; }
+});
+</script>
+</body></html>
