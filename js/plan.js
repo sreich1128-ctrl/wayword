@@ -94,10 +94,11 @@ export function buildTokens(target) {
 export const canBuildPhrase = (target, noSpaces = false) => !noSpaces && !/_{2,}/.test(target) && buildTokens(target).length >= 2;
 
 // Shuffled tiles: the phrase's words plus, for 3+ words, one decoy from another phrase.
-export function buildTiles(target, { decoyFrom = [], rand = Math.random } = {}) {
+// (Finish it asks for the last piece only, so it gets a decoy from 2 words: decoyAt.)
+export function buildTiles(target, { decoyFrom = [], rand = Math.random, decoyAt = 3 } = {}) {
   const words = buildTokens(target);
   const tiles = words.map((text, i) => ({ id: `w${i}`, text }));
-  if (words.length >= 3) {
+  if (words.length >= decoyAt) {
     const lower = new Set(words.map((w) => w.toLowerCase()));
     const pool = decoyFrom.flatMap(buildTokens).filter((w) => !lower.has(w.toLowerCase()));
     if (pool.length) tiles.push({ id: 'decoy', text: pool[Math.floor(rand() * pool.length)], decoy: true });

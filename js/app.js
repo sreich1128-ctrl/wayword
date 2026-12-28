@@ -9,7 +9,8 @@ import { DAY, gapFor, lockTime, parseDate, daysUntil, todayIso, endOfToday } fro
 import { ACCOUNTS } from './config.js';
 import { makeAccount } from './account.js';
 import { makeAccountUi } from './account-ui.js';
-import { planSession, requeue, readiness, reviewMode, LADDER, buildTiles, buildIsRight, canBuildPhrase, buildPrompt } from './plan.js';
+import { planSession, requeue, readiness, reviewMode, LADDER, buildTiles, buildIsRight, canBuildPhrase, buildPrompt, buildTokens } from './plan.js';
+import { piecesOf, spokenPiece } from './pieces.js';
 
 const $app = document.getElementById('app');
 let C = null; // content model
@@ -1255,7 +1256,7 @@ function drawSession() {
   if (recall && !st.ask) st.ask = askFor(st);
   if (!pl || pl.p !== st.p || pl.where !== 'session') {
     mountPlayer(st.p, 'session', recall ? 'recall' : 'learn');
-    if (recall) Object.assign(pl, { ask: st.ask, reply: st.reply, hear: !!st.hear });
+    if (recall) Object.assign(pl, { ask: st.ask, reply: st.reply, hear: !!st.hear, finish: !!st.finish });
   }
   page('home', `${top}<div id="pp" class="pp">${playerInner()}</div>`, { back: home, focus: true });
 }
@@ -1558,7 +1559,10 @@ function askFor(st) {
     const canType = st.p.type !== 'pattern' && typingOn();
     const nth = session.steps.slice(0, session.i).filter((x) => x.kind === 'check').length;
     if (!canBuild) return canType ? 'type' : 'say';
-    return canType && nth % 2 === 1 ? 'type' : 'build';
+    const mode = canType && nth % 2 === 1 ? 'type' : 'build';
+    // A long phrase, just learned in pieces: its first piece is already in place ("Finish it").
+    if (mode === 'build') st.finish = finishWords(st.p).length > 0;
+    return mode;
   }
   if (st.kind !== 'review' && st.kind !== 'practice') return 'say';
   const r = store.get().srs[st.p.key];
@@ -2310,6 +2314,55 @@ function micReport() {
 // One big button follows the step. The phrase plays by itself when it appears (after a tap),
 // and after you record it plays native → you → native with one thing to listen for.
 
+/* Long phrases in pieces (js/pieces.js, ADR 0003): a phrase of 6 words or more is met one piece at
+   a time, then said whole. The pieces are the phrase's own words; nothing is written for them. */
+const piecesFor = (p) => (p && !p.missing && p.target ? piecesOf(p.target, p.pron, { noSpaces: !!L.lang.meta.no_spaces }) : []);
+// Pieces are heard, so they need a voice for this language.
+const canPiece = (p) => canSpeak() && tts.canPlayPart(speechItem(p));
+// Finish it: the words of the first piece, as Build it tiles (only when the two word counts agree).
+function finishWords(p) {
+  const ps = piecesFor(p);
+  const toks = buildTokens(p.target);
+  return ps.length && ps[ps.length - 1].to === toks.length ? toks.slice(0, ps[0].to) : [];
+}
+// The phrase with its pieces marked. at = the piece being worked on (the others are dimmed);
+// at = -1 only shows where the pieces are.
+function pieceLines(p, ps, at) {
+  const cls = (i) => (at < 0 ? '' : i === at ? ' on' : ' dim');
+  const row = (get) => ps.map((pc, i) => `<span class="pc${cls(i)}">${esc(get(pc))}</span>`).join(at < 0 ? ' <i class="pc-cut" aria-hidden="true"></i> ' : ' ');
+  return `<p class="native lg pc-line" ${nativeAttrs(L.lang)} ${sayAttrs(p, true)}>${row((pc) => pc.text)}</p>
+    <p class="pron lg pc-line" data-peek="pron">${ps[0].pron != null ? row((pc) => pc.pron) : withSlots(p.pron)}</p>
+    <p class="en lg" data-peek="en">${withSlots(p.english)}</p>`;
+}
+function plPlayPiece() {
+  const pc = pl?.pieces?.[pl.pieceI];
+  if (!pc) return;
+  takeAudio?.pause();
+  tts.playPart(speechItem(pl.p), pc.from, pc.to, spokenPiece(pl.p.target, pc.from, pc.to));
+}
+// Start the walk through the pieces. back = the step to land on after the last piece.
+function plStartPieces(back) {
+  const ps = pl && canPiece(pl.p) ? piecesFor(pl.p) : [];
+  if (!ps.length) return false;
+  capture?.stop();
+  Object.assign(pl, { pieces: ps, pieceI: 0, pieceBack: back, pieced: true, step: 'piece', guide: null });
+  drawPlayer();
+  return true;
+}
+function plNextPiece(skip = false) {
+  if (!pl?.pieces) return;
+  if (!skip && pl.pieceI < pl.pieces.length - 1) { pl.pieceI++; drawPlayer(); plPlayPiece(); return; }
+  tts.stop();
+  pl.step = pl.pieceBack === 'reveal' ? 'reveal' : canPracticeAloud() ? 'say' : 'done';
+  pl.pieces = null;
+  pl.walked = !skip;
+  drawPlayer();
+  if (!skip) plListen(); // all together: hear the whole phrase once more
+}
+// A new long phrase in a lesson is met in pieces, once, after its first full listen.
+const plMeetsInPieces = () => !!pl && pl.where === 'session' && pl.mode === 'learn' && !pl.view && !pl.echo && !pl.pieced
+  && session?.steps[session.i]?.kind === 'new' && session.steps[session.i].p === pl.p;
+
 let pl = null; // { p, where: 'session' | 'sheet', mode: 'learn' | 'recall', step, rec, finishing, interim, take, guide }
 
 // learn: listen → say → compare. recall (a phrase you've met): prompt → reveal (hear it, compare, rate).
@@ -2348,19 +2401,22 @@ function promptInner() {
     // Build it: tap the words in order; tap a placed word to take it back.
     if (!pl.build) {
       const others = shuffle(L.phrases.filter((x) => !x.missing && x.id !== p.id)).slice(0, 12).map((x) => x.target);
-      pl.build = { tiles: buildTiles(p.target, { decoyFrom: others }), picked: [] };
+      const fixed = pl.finish && !pl.hear ? finishWords(p) : [];
+      const rest = fixed.length ? buildTokens(p.target).slice(fixed.length).join(' ') : p.target;
+      pl.build = { tiles: buildTiles(rest, { decoyFrom: others, decoyAt: fixed.length ? 2 : 3 }), picked: [], fixed };
     }
-    const { tiles, picked } = pl.build;
+    const { tiles, picked, fixed } = pl.build;
+    const given = fixed.map((w) => `<span class="bd-tile placed fixed">${esc(w)}</span>`).join('');
     const byId = new Map(tiles.map((t) => [t.id, t]));
     const hasDecoy = tiles.some((t) => t.decoy);
     if (pl.hear && !pl.heard) { pl.heard = true; setTimeout(() => { if (pl?.p === p && pl.step === 'prompt') tts.play(speechItem(p)); }, 350); }
     const prompt = pl.hear
       ? `${promptHead('Listen, then build what you heard')}<div class="pp-stage"><button class="mic-big listen pp-big" data-action="speak" data-id="${esc(p.id)}" data-key="${esc(p.key)}" data-state="idle" aria-label="Listen">${icon('play', 'i-play')}${icon('pause', 'i-pause')}</button></div>`
-      : `${promptHead(`Build it in ${esc(lang.name)}`)}<p class="fc-en">${withSlots(p.english)}</p>`;
+      : `${promptHead(fixed.length ? `Finish it in ${esc(lang.name)}` : `Build it in ${esc(lang.name)}`)}<p class="fc-en">${withSlots(p.english)}</p>`;
     return `<article class="pp-phrase pp-prompt">${prompt}
-        <div class="bd-answer ${picked.length ? '' : 'empty'}" ${nativeAttrs(lang)} aria-label="Your sentence">${picked.length
+        <div class="bd-answer ${picked.length || given ? '' : 'empty'}" ${nativeAttrs(lang)} aria-label="Your sentence">${given}${picked.length
           ? picked.map((id, i) => `<button class="bd-tile placed" data-action="bd-unpick" data-i="${i}">${esc(byId.get(id).text)}</button>`).join('')
-          : '<span class="bd-placeholder">Tap the words in order</span>'}</div>
+          : `<span class="bd-placeholder">${given ? 'Tap the rest in order' : 'Tap the words in order'}</span>`}</div>
         <div class="bd-bank" ${nativeAttrs(lang)}>${tiles.map((t) => `<button class="bd-tile" data-action="bd-pick" data-id="${t.id}" ${picked.includes(t.id) ? 'disabled' : ''}>${esc(t.text)}</button>`).join('')}</div>
         ${hasDecoy ? '<p class="fine center">One word doesn’t belong.</p>' : ''}
       </article>
@@ -2408,7 +2464,7 @@ function plBuildCheck(reveal = false) {
   if (!pl?.build) return;
   const p = pl.p;
   const byId = new Map(pl.build.tiles.map((t) => [t.id, t]));
-  const words = pl.build.picked.map((id) => byId.get(id).text);
+  const words = [...(pl.build.fixed || []), ...pl.build.picked.map((id) => byId.get(id).text)];
   const ok = !reveal && buildIsRight(p.target, words);
   pl.typed = reveal ? '' : words.join(L.lang.meta.no_spaces ? '' : ' ');
   pl.built = true;
@@ -2443,12 +2499,18 @@ function playerInner() {
   const notes = [p.usage_note, p.regional_note].filter(Boolean).map((t) => `<p class="note">${esc(t)}</p>`).join('');
   const failed = pl.take && !pl.take.url && !pl.take.transcript;
 
+  const walk = step === 'piece' && pl.pieces ? pl.pieces : null;
+  // A long phrase you were asked to recall: the answer shows where its pieces are, with a way back through them.
+  const shown = !walk && pl.mode === 'recall' && step === 'reveal' && where === 'session' && !hl ? piecesFor(p) : [];
   let stage;
-  if (step === 'listen') {
+  if (walk) {
+    stage = `<button class="mic-big listen pp-big" data-action="pp-piece-play" aria-label="Hear this piece">${icon('play', 'i-play')}</button>
+      <span class="pp-hint">Hear this piece, then say it out loud</span>`;
+  } else if (step === 'listen') {
     stage = `<button class="mic-big listen pp-big" data-action="speak" data-id="${esc(p.id)}" data-key="${esc(p.key)}" data-state="idle" aria-label="Listen">${icon('play', 'i-play')}${icon('pause', 'i-pause')}</button>
       <span class="pp-hint">Listen and follow the pronunciation line</span>`;
   } else if (step === 'say' || (step === 'compare' && where === 'sheet') || pl.rec) {
-    const idle = failed ? esc(mic.explain(pl.take) || 'Nothing came through. Try again.') : step === 'compare' ? 'Tap to try again' : pl.echo ? 'Say it back, the way you heard it' : 'Your turn: tap, then say it';
+    const idle = failed ? esc(mic.explain(pl.take) || 'Nothing came through. Try again.') : step === 'compare' ? 'Tap to try again' : pl.echo ? 'Say it back, the way you heard it' : pl.walked && pl.mode === 'learn' ? 'All together now: tap, then say it' : 'Your turn: tap, then say it';
     stage = `<button class="mic-big pp-big ${pl.rec ? (pl.live ? 'rec' : 'rec warming') : ''} ${pl.finishing ? 'finishing' : ''}" data-action="pp-mic" aria-label="${pl.rec ? 'Stop' : 'Start speaking'}">${icon(pl.rec ? 'stop' : 'mic')}</button>
       <span class="pp-hint">${micState(pl.rec, pl.finishing, pl.interim, idle, pl.live)}</span>
       ${failed ? `<a class="link-btn" href="#/${L.lang.code}/mic">Run the Mic check ${icon('chev')}</a>` : ''}
@@ -2457,14 +2519,19 @@ function playerInner() {
 
   const compare = (step === 'compare' || step === 'reveal') && pl.take ? compareHtml() : '';
   const small = [
-    step !== 'listen' && canSpeak() ? `<button class="pill-btn" data-action="hear-native" data-id="${esc(p.id)}">${icon('play')}<span>Hear it</span></button>` : '',
+    step !== 'listen' && canSpeak() ? `<button class="pill-btn" data-action="hear-native" data-id="${esc(p.id)}">${icon('play')}<span>${walk ? 'Whole phrase' : 'Hear it'}</span></button>` : '',
+    shown.length && canPiece(p) ? `<button class="pill-btn" data-action="pp-pieces">${icon('loop')}<span>In pieces</span></button>` : '',
     canSpeak() ? `<button class="pill-btn speed-pill" data-action="speed-cycle" aria-label="Speed">${tts.speed().label}</button>` : '',
     step === 'listen' && canPracticeAloud() ? `<button class="pill-btn" data-action="pp-to-say">${icon('mic')}<span>Say it</span></button>` : '',
   ].join('');
   const ready = step === 'compare' || step === 'done';
   const upNext = session?.steps[session.i + 1]?.kind;
   let next = '';
-  if (where === 'session' && step === 'reveal' && pl.check) {
+  if (walk) {
+    const last = pl.pieceI >= walk.length - 1;
+    next = `<button class="cta pp-next" data-action="pp-piece-next">${last ? (pl.pieceBack === 'reveal' ? 'Back to the answer' : 'Now all together') : 'Next piece'} ${icon('arrow')}</button>
+      ${pl.pieceBack === 'reveal' ? '' : '<button class="link-btn center" data-action="pp-piece-skip">Skip the pieces</button>'}`;
+  } else if (where === 'session' && step === 'reveal' && pl.check) {
     // Typed: the checker decides. Exactly right (accents may be off) counts; anything else comes back sooner.
     const ok = ['correct', 'marks'].includes(pl.check.verdict);
     const kind = session?.steps[session.i]?.kind;
@@ -2485,7 +2552,13 @@ function playerInner() {
   // First phrase ever: how to read the three lines (replaces the old welcome tour).
   const howto = !store.prefs().readHint && pl.mode === 'learn'
     ? `<p class="pp-howto">How to read it: <b>how it’s written</b> · <b class="pron-k">how to say it</b>${/[A-Z]{2}/.test(p.pron || '') ? ' (CAPITALS = stress)' : ''} · <b>what it means</b></p>` : '';
-  return `${howto}<article class="pp-phrase">${pl.where === 'session' && pl.mode === 'learn' ? promptHead('New phrase! Say it with me.') : ''}${phraseLines(p, { size: 'lg', nativeHtml: hl })}
+  if (walk) {
+    return `<article class="pp-phrase">${promptHead(`Piece ${pl.pieceI + 1} of ${walk.length}. Say it with me.`)}${pieceLines(p, walk, pl.pieceI)}</article>
+      <div class="pp-stage">${stage}</div>
+      ${small ? `<div class="pp-small">${small}</div>` : ''}
+      ${next}`;
+  }
+  return `${howto}<article class="pp-phrase">${pl.where === 'session' && pl.mode === 'learn' ? promptHead('New phrase! Say it with me.') : ''}${shown.length ? pieceLines(p, shown, -1) : phraseLines(p, { size: 'lg', nativeHtml: hl })}
       ${p.draft ? `<p class="pp-draft">${draftTag(p)} ${p.native_match ? 'A native speaker wrote this exact sentence (Tatoeba).' : 'Not yet checked by a native speaker.'}</p>` : ''}
       ${cue ? `<p class="pp-cue"><span class="note-k">Listen for</span>${cue} <a class="note-link" href="#/${L.lang.code}/sounds">Sound guide</a></p>` : ''}
       ${notes ? `<div class="notes">${notes}</div>` : ''}
@@ -2578,7 +2651,11 @@ function plSync() {
   if (!pl) return;
   const st = tts.getState();
   if (st.status !== 'done' || st.item?.key !== (pl.view || pl.p).key) return;
-  if (pl.step === 'listen') { pl.step = canPracticeAloud() ? 'say' : 'done'; drawPlayer(); }
+  if (pl.step === 'listen') {
+    // A long new phrase: its pieces come next (the first one plays by itself; the big button replays it).
+    if (plMeetsInPieces() && plStartPieces('say')) { const run = pl; setTimeout(() => { if (pl === run && pl.step === 'piece' && pl.pieceI === 0) plPlayPiece(); }, 450); return; }
+    pl.step = canPracticeAloud() ? 'say' : 'done'; drawPlayer();
+  }
   else if (pl.guide === 'n2') { pl.guide = null; drawPlayer(); }
 }
 
@@ -2936,8 +3013,18 @@ document.addEventListener('click', (e) => {
   } else if (a === 'pp-to-say') {
     if (!pl) return;
     tts.stop();
+    pl.pieced = true; // chose to speak straight away: no pieces
     pl.step = 'say';
     drawPlayer();
+  } else if (a === 'pp-piece-play') {
+    plPlayPiece();
+  } else if (a === 'pp-piece-next' || a === 'pp-piece-skip') {
+    sfx.tap();
+    plNextPiece(a === 'pp-piece-skip');
+  } else if (a === 'pp-pieces') {
+    if (!pl) return;
+    stopPlayerAudio();
+    if (plStartPieces('reveal')) plPlayPiece();
   } else if (a === 'pp-guide') {
     if (pl && !pl.guide) plGuide();
   } else if (a === 'speed-cycle') {
@@ -3262,7 +3349,7 @@ document.addEventListener('keydown', (e) => {
   if (e.target.closest?.('input, textarea, select, button, a, [contenteditable="true"]')) return;
   const shown = (sel) => [...document.querySelectorAll(sel)].filter((el) => !el.disabled && el.getClientRects().length);
   let btn;
-  if (e.key === ' ') btn = shown('main [data-action="speak"], main [data-action="hear-native"]')[0];
+  if (e.key === ' ') btn = shown('main [data-action="pp-piece-play"], main [data-action="speak"], main [data-action="hear-native"]')[0];
   else if (e.key === 'Enter') btn = shown('main .fb-go, main [data-action="ss-next"], main .cta')[0];
   else if (/^[1-9]$/.test(e.key)) btn = shown('main .lc-opt')[Number(e.key) - 1];
   if (!btn) return;

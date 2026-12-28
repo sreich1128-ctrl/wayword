@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Plan: long phrases in pieces</title>
+<style>
+:root{--bg:#f6f4ff;--card:#fff;--ink:#1b1836;--soft:#57536f;--line:#ddd8f3;--violet:#6250d6;--pink:#e0367a;--teal:#007f8c;--green:#0c7d55;--red:#b3341f;
+ --new:#ffd84d;--newline:#a37800;--chg:#ff9f5a;--chgline:#a84a00;--same:#dcdce6;--sameline:#77778c}
+@media(prefers-color-scheme:dark){:root{--bg:#121022;--card:#1d1a33;--ink:#f3f1ff;--soft:#b9b4d6;--line:#39345a;--violet:#a99cff;--pink:#ff86b3;--teal:#55d3e0;--green:#5fdca8;--red:#ff9d88}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 80px;display:grid;gap:26px}
+main>*{min-width:0}
+.hero{background:linear-gradient(135deg,#6250d6,#c22c78);color:#fff;border-radius:28px;padding:34px 32px}
+.hero p{margin:0}.hero .meta{font-size:16px;font-weight:650}
+.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:10px 0 16px;text-wrap:balance}
+.hero .why{font-size:clamp(20px,3vw,25px);line-height:1.4;max-width:34em}
+.ribbon{background:#ffd84d;color:#2c2200;border-radius:16px;padding:12px 18px;font-weight:700}
+section{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 28px}
+h2{font-size:29px;line-height:1.2;margin:0 0 14px}h3{font-size:21px;margin:0 0 6px}
+p{margin:0 0 12px}ul{margin:0;padding-left:1.2em}li{margin:6px 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.tile{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--bg)}
+.tile b{display:block;font-size:16px;color:var(--soft)}.tile strong{display:block;font-size:25px;line-height:1.25;margin:2px 0 4px}
+.tile span{font-size:17px;color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 16px;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:9px;margin:0}
+.sw{width:30px;height:20px;border-radius:6px;border:2px solid}
+.sw.fresh{background:var(--new);border-color:var(--newline)}.sw.changed{background:var(--chg);border-color:var(--chgline)}.sw.same{background:var(--same);border-color:var(--sameline)}
+figure{margin:0 0 22px}figure:last-child{margin:0}figcaption{margin:0 0 10px}
+.draw{overflow-x:auto;border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--bg)}
+.draw pre{margin:0;font-size:15px;white-space:pre-wrap}.draw svg{display:block;margin:0 auto;height:auto}
+.fail{color:var(--red);font-weight:700}
+.adr{border:3px solid var(--violet)}
+.badge{display:inline-block;border-radius:99px;padding:4px 14px;font-size:17px;font-weight:700;background:#ffd84d;color:#2c2200}
+dl{margin:0}dt{font-weight:750;font-size:21px;margin:18px 0 4px}dd{margin:0}
+.sides{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:6px}
+.win,.cost{border-radius:18px;padding:16px 18px;border:2px solid}.win{border-color:var(--green)}.cost{border-color:var(--red)}
+.win h3{color:var(--green)}.cost h3{color:var(--red)}
+.review{border:3px solid var(--pink)}
+.pick{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border:0;padding:0;margin:0 0 16px}
+.pick legend{padding:0;margin:0 0 10px}
+.pick label{display:block;border:2px solid var(--line);border-radius:18px;padding:16px 18px;cursor:pointer;background:var(--bg)}
+.pick label:has(input:checked){border-color:var(--pink);box-shadow:inset 0 0 0 2px var(--pink)}
+.pick b{font-size:23px;margin-left:6px}.pick span{display:block;font-size:17px;color:var(--soft)}
+input[type=radio]{width:20px;height:20px;accent-color:var(--pink)}
+textarea{width:100%;min-height:100px;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+button{font:inherit;font-weight:750;font-size:21px;color:#fff;background:#b02468;border:0;border-radius:16px;padding:14px 26px;cursor:pointer;margin-top:12px}
+:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+#said{min-height:1.6em;margin:12px 0 0;font-weight:650}
+@media(max-width:600px){section,.hero{padding:22px 18px}body{font-size:18px}}
+@media print{button,textarea{display:none}}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <p class="meta">Plan for Wayword · December 28, 2026</p>
+  <h1>Long phrases in pieces</h1>
+  <p class="why">A tester said long sentences don't stick and that pieces would work better. So a long phrase is taught one piece at a time, then put back together and said whole.</p>
+</header>
+
+<section>
+  <h2>What the learner sees</h2>
+  <p>Only phrases of <b>6 words or more</b> change. That is about 1 in 6 Spanish phrases, 4 in 10 French ones and 1 in 25 Hebrew ones. Shorter phrases work exactly as today.</p>
+  <div class="grid">
+    <div class="tile"><b>1 · Meet it</b><strong>Hear the whole phrase</strong><span>As today, so the ear gets the full shape first.</span></div>
+    <div class="tile"><b>2 · First piece</b><strong>Hear it, say it</strong><span>The piece lights up in the phrase. The rest is dimmed.</span></div>
+    <div class="tile"><b>3 · Next piece</b><strong>Hear it, say it</strong><span>Two pieces for 6 to 8 words, three for 9 or more.</span></div>
+    <div class="tile"><b>4 · All together</b><strong>Say the whole phrase</strong><span>Then native, you, native, as today.</span></div>
+  </div>
+  <p style="margin-top:16px"><b>And to remember it:</b> the quick check right after shows the first piece already in place and asks you to finish the phrase with tiles ("Finish it"). Later reviews ask for the whole phrase as today. If you miss a long phrase in a review, the answer comes back shown in its pieces, with one button to walk through them again.</p>
+  <p>Speaking stays optional, and one "Skip the pieces" link goes straight to the whole phrase.</p>
+</section>
+
+<section>
+  <h2>What it costs</h2>
+  <div class="grid">
+    <div class="tile"><b>Money</b><strong>Nothing</strong><span>No new recordings, no new service.</span></div>
+    <div class="tile"><b>Time</b><strong>One session</strong><span>A guess: one small new file, changes to the phrase player.</span></div>
+    <div class="tile"><b>Upkeep</b><strong>Low</strong><span>One rule decides the cuts for every language.</span></div>
+    <div class="tile"><b>Risk</b><strong>Low to medium</strong><span>A rule can cut a phrase in an odd spot. See the costs below.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>What changes in the picture</h2>
+  <ul class="legend">
+    <li><i class="sw fresh"></i>New</li><li><i class="sw changed"></i>Changed</li><li><i class="sw same"></i>Untouched</li>
+  </ul>
+  <figure>
+    <figcaption><h3>Level 3: inside "Screens and practice"</h3>Levels 1 and 2 are not shown: no new person, outside service or main part. Phrases, recordings and saved progress are untouched.</figcaption>
+    <div class="draw"><pre class="mermaid">
+flowchart TB
+  learner(["Traveller&lt;br/&gt;learning a long phrase"]):::same
+  subgraph ui["Screens and practice"]
+    session["Session planner&lt;br/&gt;js/plan.js&lt;br/&gt;picks today's steps"]:::same
+    player["Phrase player&lt;br/&gt;in js/app.js&lt;br/&gt;adds the piece steps"]:::changed
+    build["Build it step&lt;br/&gt;in js/app.js&lt;br/&gt;adds Finish it"]:::changed
+    pieces["Piece cutter&lt;br/&gt;js/pieces.js&lt;br/&gt;cuts a phrase into 2 or 3 pieces"]:::fresh
+    voice["Audio player&lt;br/&gt;js/speech.js&lt;br/&gt;plays one piece"]:::changed
+  end
+  content["Phrases and recordings&lt;br/&gt;content/"]:::same
+  store[("Progress on this device&lt;br/&gt;js/store.js")]:::same
+  learner --> player
+  session -->|hands over a phrase| player
+  session --> build
+  player -->|asks where to cut| pieces
+  build -->|asks where to cut| pieces
+  player -->|plays a piece| voice
+  voice -->|reads| content
+  player -->|saves as today| store
+  style ui fill:transparent,stroke:#77778c,stroke-width:2px
+  classDef fresh fill:#ffd84d,stroke:#a37800,stroke-width:3px,color:#1b1836
+  classDef changed fill:#ff9f5a,stroke:#a84a00,stroke-width:3px,color:#1b1836
+  classDef same fill:#dcdce6,stroke:#77778c,stroke-width:2px,color:#1b1836
+    </pre></div>
+  </figure>
+</section>
+
+<section class="adr">
+  <h2>The decision (ADR)</h2>
+  <dl>
+    <dt>Title</dt><dd>Cut long phrases into pieces by one rule, from the phrase's own words</dd>
+    <dt>Status</dt><dd><span class="badge">Accepted Dec 28, 2026</span></dd>
+    <dt>Context</dt><dd>Pieces need a place to cut. We could write the cut points by hand for every long phrase in every language (about 1,000 choices, none checked by a native speaker), or let one rule decide. The app's rule is that language text is never invented, and tap-a-word already plays words taken from the phrase itself.</dd>
+    <dt>Decision</dt><dd>One rule, the same for every language that writes spaces between words: cut at a comma or other mark inside the phrase when there is one; otherwise near the middle, never leaving a very short word (such as "el", "de", "à") at the end of a piece. Pieces are shown and played from the phrase's own words; nothing new is written. A piece has no meaning line of its own: the English stays whole. The piece is said by the phone's voice, as tapped words are today, until real word timings exist for the recordings.</dd>
+    <dt>Consequences</dt>
+    <dd><div class="sides">
+      <div class="win"><h3>Wins</h3><ul><li>Works in 9 of 10 languages on day one, drafts included</li><li>No unchecked language text is added</li><li>No new screen: it lives inside the "New phrase" and "Build it" steps</li><li>The rule is one small tested file, easy to tune</li></ul></div>
+      <div class="cost"><h3>Costs</h3><ul><li>Some cuts will fall in an unnatural spot; the rule can't know grammar</li><li>In Spanish, French and Portuguese a piece is said by the phone's voice, not the recorded one</li><li>A long new phrase takes two more taps to learn</li><li>Japanese gets nothing yet (no spaces between words)</li></ul></div>
+    </div></dd>
+  </dl>
+</section>
+
+<section>
+  <h2>What is left out</h2>
+  <ul>
+    <li>Hand-written cut points per phrase (a later step, if the rule's cuts bother testers)</li>
+    <li>Recorded clips for pieces (would use ElevenLabs credits)</li>
+    <li>A meaning for each piece or word</li>
+    <li>Pieces on the lookup card's "Practise" sheet; this plan covers sessions only</li>
+    <li>Japanese</li>
+  </ul>
+</section>
+
+<section>
+  <h2>How we'll check it works</h2>
+  <ul>
+    <li>New tests for the piece cutter: commas, short end words, 6, 9 and 11 word phrases, right-to-left text, phrases with a blank.</li>
+    <li>A printed list of every long Spanish and Hebrew phrase with its cuts, to read through for odd ones before release.</li>
+    <li>In the app at phone and laptop size: a long Spanish phrase goes hear, piece, piece, whole; a short one is unchanged; Hebrew lights the right side; "Skip the pieces" works; Finish it marks right and wrong.</li>
+    <li>The app's own tests, the content check and the smoke test still pass.</li>
+    <li>The tester who asked tries the preview and says whether long phrases stick better.</li>
+  </ul>
+</section>
+
+<!-- 7. Keep as is -->
+<section class="review">
+  <h2>Your review: approve, change or drop</h2>
+  <p>No code is written until you answer. Pick one, copy it, and paste it into the chat.</p>
+  <fieldset class="pick">
+    <legend>Your answer</legend>
+    <label><input type="radio" name="a" value="Approve"><b>Approve</b><span>Build it as shown.</span></label>
+    <label><input type="radio" name="a" value="Change"><b>Change</b><span>Say what to change. I redraw it first.</span></label>
+    <label><input type="radio" name="a" value="Drop"><b>Drop</b><span>Don't build it. I note why.</span></label>
+  </fieldset>
+  <label for="note">Notes (optional)</label>
+  <textarea id="note"></textarea>
+  <button type="button" id="copy">Copy my answer</button>
+  <p id="said" role="status"></p>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" integrity="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO" crossorigin="anonymous"></script>
+<script>
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const figs = [...document.querySelectorAll("pre.mermaid")].map(el => ({ box: el.parentElement, src: el.textContent.trim() }));
+async function draw() {
+  for (const [i, f] of figs.entries()) {
+    try {
+      if (!window.mermaid) throw new Error("The drawing tool didn't load. Check your connection and reload.");
+      mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: dark.matches ? "dark" : "default", themeVariables: { fontSize: "18px" }, flowchart: { htmlLabels: true, useMaxWidth: true } });
+      const { svg } = await mermaid.render("fig" + i, f.src);
+      f.box.innerHTML = svg;
+    } catch (e) {
+      const p = document.createElement("p"), pre = document.createElement("pre");
+      p.className = "fail"; p.textContent = "The diagram couldn't be drawn. " + e.message; pre.textContent = f.src;
+      f.box.replaceChildren(p, pre);
+    }
+  }
+}
+draw(); dark.addEventListener("change", draw);
+document.getElementById("copy").addEventListener("click", async () => {
+  const said = document.getElementById("said"), pick = document.querySelector("input[name=a]:checked"), note = document.getElementById("note").value.trim();
+  if (!pick) { said.textContent = "Pick approve, change or drop first."; return; }
+  const text = pick.value + ": " + document.querySelector("h1").textContent + (note ? ". " + note : "");
+  try { await navigator.clipboard.writeText(text); said.textContent = "Copied. Paste it into the chat."; }
+  catch { said.textContent = "Copy this into the chat: " + text; }
+});
+</script>
+</body>
+</html>
