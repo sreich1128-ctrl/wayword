@@ -171,22 +171,27 @@
       "it": {
         "name": "Rossana - Warm Italian Conversational",
         "label": "Rossana",
-        "gender": "female"
+        "gender": "female",
+        "approved": "Owner picked by listening on 2026-12-28 (5 phrases on tests/voice-check.html). Rossana over Tiberio.",
+        "voice_id": "MuTiG4dbrEGYEy3XP4iP"
       },
       "ru": {
         "name": "Maxim - Conversational & Natural",
         "label": "Maxim",
-        "gender": "male"
+        "gender": "male",
+        "approved": "Owner picked by listening on 2026-12-28 (5 phrases on tests/voice-check.html). Maxim over Alisa."
       },
       "ja": {
-        "name": "Takuya - Normal Japanese male",
-        "label": "Takuya",
-        "gender": "male"
+        "name": "Aya - Friendly Casual Japanese Voice",
+        "label": "Aya",
+        "gender": "female",
+        "approved": "Owner picked by listening on 2026-12-28 (5 phrases on tests/voice-check.html). Aya over Takuya."
       },
       "ro": {
         "name": "Claudiu - Professional Romanian",
         "label": "Claudiu",
-        "gender": "male"
+        "gender": "male",
+        "approved": "Owner picked by listening on 2026-12-28 (5 phrases on tests/voice-check.html). Claudiu over Madie."
       }
     }
   }
