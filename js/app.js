@@ -10,7 +10,7 @@ import { ACCOUNTS } from './config.js';
 import { makeAccount } from './account.js';
 import { makeAccountUi } from './account-ui.js';
 import { planSession, requeue, readiness, reviewMode, LADDER, buildTiles, buildIsRight, canBuildPhrase, buildPrompt, buildTokens } from './plan.js';
-import { piecesOf, spokenPiece } from './pieces.js';
+import { piecesOf, spokenPiece, gapIndex, gapBlocks, commonWords } from './pieces.js';
 
 const $app = document.getElementById('app');
 let C = null; // content model
@@ -1092,7 +1092,7 @@ function typeResult(s) {
   }[r.verdict] || '';
   return `<div class="take type-take ${['correct', 'marks'].includes(r.verdict) ? 'good' : r.verdict === 'revealed' ? '' : 'failed'}">
     <p class="take-verdict">${head}</p>
-    ${s.typed ? `<p class="heard">${s.built ? 'You built' : 'You wrote'}: <bdi ${nativeAttrs(L.lang)}>${esc(s.typed)}</bdi></p>` : ''}
+    ${s.typed ? `<p class="heard">${s.built === 'chose' ? 'You chose' : s.built ? 'You built' : 'You wrote'}: <bdi ${nativeAttrs(L.lang)}>${esc(s.typed)}</bdi></p>` : ''}
     ${r.notes.length ? `<ul class="type-notes">${r.notes.map((n) => `<li>${esc(n.text)}</li>`).join('')}</ul>` : ''}
   </div>`;
 }
@@ -1256,7 +1256,7 @@ function drawSession() {
   if (recall && !st.ask) st.ask = askFor(st);
   if (!pl || pl.p !== st.p || pl.where !== 'session') {
     mountPlayer(st.p, 'session', recall ? 'recall' : 'learn');
-    if (recall) Object.assign(pl, { ask: st.ask, reply: st.reply, hear: !!st.hear, finish: !!st.finish });
+    if (recall) Object.assign(pl, { ask: st.ask, reply: st.reply, hear: !!st.hear, finish: !!st.finish, gap: !!st.gap });
   }
   page('home', `${top}<div id="pp" class="pp">${playerInner()}</div>`, { back: home, focus: true });
 }
@@ -1562,6 +1562,8 @@ function askFor(st) {
     const mode = canType && nth % 2 === 1 ? 'type' : 'build';
     // A long phrase, just learned in pieces: its first piece is already in place ("Finish it").
     if (mode === 'build') st.finish = finishWords(st.p).length > 0;
+    // Any other phrase: one word is hidden and you pick the block that fills it ("Fill the gap", ADR 0004).
+    if (mode === 'build' && !st.finish) st.gap = gapWordOf(st.p) >= 0;
     return mode;
   }
   if (st.kind !== 'review' && st.kind !== 'practice') return 'say';
@@ -1650,7 +1652,12 @@ function sessionRate(got) {
   if (st.kind === 'quiz') s.results[p.key] = got ? 'got' : 'again'; // one try each, nothing comes back
   else if (st.kind !== 'again') {
     if (got && !s.missed.has(p.key)) s.results[p.key] = 'got';
-    if (!got) { s.missed.add(p.key); s.results[p.key] = 'again'; requeue(s.steps, s.i, st); }
+    if (!got) {
+      s.missed.add(p.key); s.results[p.key] = 'again'; requeue(s.steps, s.i, st);
+      // A missed Build comes back easier: one gap to fill, not the same wall again.
+      const again = s.steps.find((x, j) => j > s.i && x.kind === 'again' && x.p === p);
+      if (again && again.ask === 'build' && !again.finish && gapWordOf(p) >= 0) Object.assign(again, { gap: true, hear: false });
+    }
   }
   sessionAdvance();
 }
@@ -2325,6 +2332,14 @@ function finishWords(p) {
   const toks = buildTokens(p.target);
   return ps.length && ps[ps.length - 1].to === toks.length ? toks.slice(0, ps[0].to) : [];
 }
+// Fill the gap: the word to hide, as a Build it tile number (-1 = nothing to ask).
+let gapCommon = { code: '', words: null }; // the language's everyday filler words, counted once per language
+function gapWordOf(p) {
+  if (gapCommon.code !== L.lang.code) gapCommon = { code: L.lang.code, words: commonWords(L.phrases.filter((x) => !x.missing).map((x) => x.target)) };
+  const i = gapIndex(p.target, { noSpaces: !!L.lang.meta.no_spaces, common: gapCommon.words });
+  return i >= 0 && displayWordCount(p.target) === buildTokens(p.target).length ? i : -1;
+}
+const displayWordCount = (target) => String(target).split(/\s+/).filter((t) => /[\p{L}\p{N}]/u.test(t)).length;
 // The phrase with its pieces marked. at = the piece being worked on (the others are dimmed);
 // at = -1 only shows where the pieces are.
 function pieceLines(p, ps, at) {
@@ -2401,6 +2416,24 @@ function promptInner() {
     // Build it: tap the words in order; tap a placed word to take it back.
     if (!pl.build) {
       const others = shuffle(L.phrases.filter((x) => !x.missing && x.id !== p.id)).slice(0, 12).map((x) => x.target);
+      const gi = pl.gap && !pl.hear ? gapWordOf(p) : -1;
+      if (gi >= 0) {
+        const toks = buildTokens(p.target);
+        pl.build = { tiles: gapBlocks(toks[gi], toks, others.flatMap(buildTokens)), picked: [], gap: { before: toks.slice(0, gi), after: toks.slice(gi + 1) } };
+      }
+    }
+    if (pl.build?.gap) {
+      const { tiles, gap } = pl.build;
+      const kept = (ws) => ws.map((w) => `<span class="bd-tile placed fixed">${esc(w)}</span>`).join('');
+      return `<article class="pp-phrase pp-prompt">${promptHead(`Fill the gap in ${esc(lang.name)}`)}<p class="fc-en">${withSlots(p.english)}</p>
+        <div class="bd-answer" ${nativeAttrs(lang)} aria-label="The phrase, with one word missing">${kept(gap.before)}<span class="bd-tile gap-slot" aria-label="missing word"></span>${kept(gap.after)}</div>
+        <div class="bd-bank" ${nativeAttrs(lang)}>${tiles.map((t) => `<button class="bd-tile gap-opt" data-action="gap-pick" data-id="${t.id}">${esc(t.text)}</button>`).join('')}</div>
+        <p class="fine center">Tap the word that fits.</p>
+      </article>
+      <button class="more-btn pp-next" data-action="pp-reveal">Show me</button>`;
+    }
+    if (!pl.build) {
+      const others = shuffle(L.phrases.filter((x) => !x.missing && x.id !== p.id)).slice(0, 12).map((x) => x.target);
       const fixed = pl.finish && !pl.hear ? finishWords(p) : [];
       const rest = fixed.length ? buildTokens(p.target).slice(fixed.length).join(' ') : p.target;
       pl.build = { tiles: buildTiles(rest, { decoyFrom: others, decoyAt: fixed.length ? 2 : 3 }), picked: [], fixed };
@@ -2469,6 +2502,22 @@ function plBuildCheck(reveal = false) {
   pl.typed = reveal ? '' : words.join(L.lang.meta.no_spaces ? '' : ' ');
   pl.built = true;
   pl.check = reveal ? { verdict: 'revealed', notes: [] } : ok ? { verdict: 'correct', notes: [] } : { verdict: 'wrong', notes: [{ text: 'Compare the word order with the right version above.' }] };
+  gradeStep(ok);
+  pl.step = 'reveal';
+  drawPlayer();
+  plListen(); // hear the right version straight away
+}
+
+// Fill the gap: one tap answers it. Right word = Got it; anything else comes back sooner.
+function plGapPick(id) {
+  const b = pl?.build;
+  const t = b?.gap && b.tiles.find((x) => x.id === id);
+  if (!t || pl.step !== 'prompt') return;
+  const words = [...b.gap.before, t.text, ...b.gap.after];
+  const ok = buildIsRight(pl.p.target, words);
+  pl.typed = t.text;
+  pl.built = 'chose';
+  pl.check = ok ? { verdict: 'correct', notes: [] } : { verdict: 'wrong', notes: [{ text: 'Compare it with the right version above.' }] };
   gradeStep(ok);
   pl.step = 'reveal';
   drawPlayer();
@@ -3269,6 +3318,8 @@ document.addEventListener('click', (e) => {
     sfx.tap();
     pl.build.picked.splice(Number(btn.dataset.i), 1);
     drawPlayer();
+  } else if (a === 'gap-pick') {
+    plGapPick(btn.dataset.id);
   } else if (a === 'bd-check') {
     plBuildCheck();
   } else if (a === 'pp-ask-build') {
@@ -3351,7 +3402,7 @@ document.addEventListener('keydown', (e) => {
   let btn;
   if (e.key === ' ') btn = shown('main [data-action="pp-piece-play"], main [data-action="speak"], main [data-action="hear-native"]')[0];
   else if (e.key === 'Enter') btn = shown('main .fb-go, main [data-action="ss-next"], main .cta')[0];
-  else if (/^[1-9]$/.test(e.key)) btn = shown('main .lc-opt')[Number(e.key) - 1];
+  else if (/^[1-9]$/.test(e.key)) btn = shown('main .lc-opt, main .gap-opt')[Number(e.key) - 1];
   if (!btn) return;
   e.preventDefault();
   btn.click();
@@ -3391,7 +3442,8 @@ const endDrag = (e, drop) => {
   d.t.classList.remove('dragging');
   document.querySelector('.bd-answer')?.classList.remove('over');
   noClickUntil = Date.now() + 300;
-  if (drop && overAnswer(e) && pl?.build && !pl.build.picked.includes(d.id)) {
+  if (drop && overAnswer(e) && pl?.build?.gap) plGapPick(d.id); // Fill the gap: dropping a block answers it
+  else if (drop && overAnswer(e) && pl?.build && !pl.build.picked.includes(d.id)) {
     pl.build.picked.push(d.id);
     sfx.tap();
     drawPlayer();

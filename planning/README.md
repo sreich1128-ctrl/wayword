@@ -21,7 +21,8 @@ Status words: Draft, Waiting for Steven, Approved, Building, Done, Dropped.
 |---|---|---|
 | Release path: branch, checks, preview, merge: [plans/2026-12-27-ci-cd.html](plans/2026-12-27-ci-cd.html), [ADR 0001](decisions/0001-branch-checks-preview-merge.md) | Done: live since PR 1 | Dec 27, 2026 |
 | Computer layout: side menu, wider pages, keyboard keys: [plans/2026-12-28-desktop-layout.html](plans/2026-12-28-desktop-layout.html), [ADR 0002](decisions/0002-wide-screen-layout.md) | Done: live since PR 3 | Dec 28, 2026 |
-| Long phrases in pieces: hear, say and rebuild a long phrase piece by piece: [plans/2026-12-28-phrases-in-pieces.html](plans/2026-12-28-phrases-in-pieces.html), [ADR 0003](decisions/0003-long-phrases-in-pieces.md) | Building: in a pull request, waiting for the owner to try the preview | Dec 28, 2026 |
+| Long phrases in pieces: hear, say and rebuild a long phrase piece by piece: [plans/2026-12-28-phrases-in-pieces.html](plans/2026-12-28-phrases-in-pieces.html), [ADR 0003](decisions/0003-long-phrases-in-pieces.md) | Done: live since PR 6 | Dec 28, 2026 |
+| Fill the gap: one word missing, pick the block, before building the whole phrase: [plans/2026-12-29-fill-the-gap.html](plans/2026-12-29-fill-the-gap.html), [ADR 0004](decisions/0004-fill-the-gap.md) | Building: in a pull request, waiting for the owner to try the preview | Dec 29, 2026 |
 | Accounts and synced progress: [docs/ACCOUNTS.md](../docs/ACCOUNTS.md) | Building: written and tested, switched off, waiting for an AWS account | Dec 23, 2026 |
 
 **This repo is public.** Write nothing private in this folder: no names, no money, no keys.

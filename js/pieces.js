@@ -80,3 +80,77 @@ export function piecesOf(target, pron = '', opts = {}) {
 // inside stays: it is a pause).
 export const spokenPiece = (target, from, to) => displayWords(target).slice(from, to).join(' ')
   .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+
+/* ---------- Fill the gap (ADR 0004): one word hidden, pick the block that fills it ---------- */
+
+// Which word to hide: the longest one, and the later one when two are equally long, so it is
+// usually a word that carries meaning rather than "el" or "de". Words the language's phrases use
+// again and again (`common`: "por", "favor", "puedo") are passed over when there is another, so
+// "Un café, por favor" hides "café". -1 when there is nothing to ask: one word, a frame with a
+// blank, or a language written without spaces.
+export function gapIndex(target, { noSpaces = false, common = null } = {}) {
+  if (noSpaces || /_{2,}/.test(String(target))) return -1;
+  const words = displayWords(target);
+  if (words.length < 2) return -1;
+  const pick = (ok) => {
+    let best = -1;
+    let len = 0;
+    words.forEach((w, i) => { const n = [...letters(w)].length; if (ok(w) && n >= len) { best = i; len = n; } });
+    return best;
+  };
+  const rare = common ? pick((w) => !common.has(plain(w))) : -1;
+  return rare >= 0 ? rare : pick(() => true);
+}
+
+// The words that `min` or more of a language's phrases use (each phrase counts a word once).
+export function commonWords(targets, min = 5) {
+  const count = new Map();
+  for (const t of targets) for (const k of new Set(displayWords(t).map(plain))) count.set(k, (count.get(k) || 0) + 1);
+  return new Set([...count].filter(([k, n]) => k && n >= min).map(([k]) => k));
+}
+
+const plain = (w) => letters(w).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+function editDistance(a, b) {
+  const x = [...a];
+  const y = [...b];
+  let row = y.map((_, j) => j + 1);
+  for (let i = 0; i < x.length; i++) {
+    let prev = i;
+    const next = [];
+    for (let j = 0; j < y.length; j++) {
+      const v = Math.min((j ? next[j - 1] : i + 1) + 1, row[j] + 1, prev + (x[i] === y[j] ? 0 : 1));
+      prev = row[j];
+      next.push(v);
+    }
+    row = next;
+  }
+  return y.length ? row[y.length - 1] : x.length;
+}
+// Too close to the answer to be offered as a wrong block: the same word, or one that differs by a
+// letter or two ("está" beside "estás" could be right too, and the app can't tell).
+export const tooClose = (answer, word) => {
+  const a = plain(answer);
+  const b = plain(word);
+  return a === b || editDistance(a, b) <= 2;
+};
+
+// The blocks to choose from: the hidden word and up to `n` wrong ones from other phrases' words.
+// Never a near-twin of the answer, never a word that is already in the phrase, no repeats.
+export function gapBlocks(answer, phraseWords, otherWords, { n = 2, rand = Math.random } = {}) {
+  const taken = new Set(phraseWords.map(plain));
+  const pool = [];
+  for (const w of otherWords) {
+    const k = plain(w);
+    if (!k || taken.has(k) || tooClose(answer, w)) continue;
+    taken.add(k);
+    pool.push(w);
+  }
+  // A capital letter must not give the answer away: wrong blocks start the way the answer does.
+  const first = [...answer].find((c) => LETTER.test(c)) || '';
+  const upper = first !== first.toLowerCase();
+  const cased = (w) => w.replace(/[\p{L}]/u, (c) => (upper ? c.toUpperCase() : c.toLowerCase()));
+  const blocks = [{ id: 'ok', text: answer, ok: true }];
+  for (let i = 0; i < n && pool.length; i++) blocks.push({ id: `no${i}`, text: cased(pool.splice(Math.floor(rand() * pool.length), 1)[0]), ok: false });
+  for (let i = blocks.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [blocks[i], blocks[j]] = [blocks[j], blocks[i]]; }
+  return blocks;
+}

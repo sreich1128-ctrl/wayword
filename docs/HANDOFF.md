@@ -187,3 +187,10 @@ From a tester: long sentences don't stick; pieces would work better. Plan and de
 - Answers in checks and reviews show a small bar between pieces and an "In pieces" button.
 - Piece audio: the phone's voice (`tts.playPart`), until a recording has word timings; that cut-from-recording path is untested for lack of timings.
 - Not done: pieces on the lookup card's Practise sheet, hand-tuned cuts, recorded piece clips. To read every cut in a language, loop `piecesOf` over `content/lang/<code>.json` and `content/added/<code>.json`.
+
+## Fill the gap (2026-12-29, v72)
+Plan and decision: `planning/plans/2026-12-29-fill-the-gap.html`, `planning/decisions/0004-fill-the-gap.md`.
+- The quick check after a new phrase (when it would be Build) shows the phrase with one word missing and three blocks; one tap answers (`st.gap`, `plGapPick` in js/app.js). Long phrases keep Finish it.
+- A missed full Build is requeued as a gap (`sessionRate`). Not seen in the app yet: it needs a phrase at the Build rung of its reviews.
+- `gapIndex`, `commonWords`, `gapBlocks`, `tooClose` in `js/pieces.js` (pure, `tests/gap.test.mjs`): longest word that isn't an everyday filler word; wrong blocks from other phrases, never within two letters of the answer, capitals matched to the answer.
+- Keys 1 to 3 pick a block on a computer. Dragging a block onto the phrase answers too.

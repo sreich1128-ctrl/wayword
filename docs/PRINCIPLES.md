@@ -18,3 +18,4 @@ Every change is checked against these. If a feature can't say how it respects al
 
 - **In pieces**: lives inside the "New phrase" step, no new screen, and one tap skips it (5). Chunks, not rules: a piece is some of the phrase's own words, with no grammar and no meanings (3). It ends with the whole phrase said out loud (2).
 - **Finish it**: the existing Build step with the first piece in place (5). Counts only when the rest is built right (4).
+- **Fill the gap**: an easier way of asking the existing Build step, not a new one (5). The whole phrase stays on screen, so the word is learned inside its chunk (3). Counts only when the right block is picked (4).

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Plan: fill the gap</title>
+<style>
+:root{--bg:#f6f4ff;--card:#fff;--ink:#1b1836;--soft:#57536f;--line:#ddd8f3;--violet:#6250d6;--pink:#e0367a;--teal:#007f8c;--green:#0c7d55;--red:#b3341f;
+ --new:#ffd84d;--newline:#a37800;--chg:#ff9f5a;--chgline:#a84a00;--same:#dcdce6;--sameline:#77778c}
+@media(prefers-color-scheme:dark){:root{--bg:#121022;--card:#1d1a33;--ink:#f3f1ff;--soft:#b9b4d6;--line:#39345a;--violet:#a99cff;--pink:#ff86b3;--teal:#55d3e0;--green:#5fdca8;--red:#ff9d88}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 80px;display:grid;gap:26px}
+main>*{min-width:0}
+.hero{background:linear-gradient(135deg,#6250d6,#c22c78);color:#fff;border-radius:28px;padding:34px 32px}
+.hero p{margin:0}.hero .meta{font-size:16px;font-weight:650}
+.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:10px 0 16px;text-wrap:balance}
+.hero .why{font-size:clamp(20px,3vw,25px);line-height:1.4;max-width:34em}
+.ribbon{background:#ffd84d;color:#2c2200;border-radius:16px;padding:12px 18px;font-weight:700}
+section{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 28px}
+h2{font-size:29px;line-height:1.2;margin:0 0 14px}h3{font-size:21px;margin:0 0 6px}
+p{margin:0 0 12px}ul{margin:0;padding-left:1.2em}li{margin:6px 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.tile{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--bg)}
+.tile b{display:block;font-size:16px;color:var(--soft)}.tile strong{display:block;font-size:25px;line-height:1.25;margin:2px 0 4px}
+.tile span{font-size:17px;color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 16px;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:9px;margin:0}
+.sw{width:30px;height:20px;border-radius:6px;border:2px solid}
+.sw.fresh{background:var(--new);border-color:var(--newline)}.sw.changed{background:var(--chg);border-color:var(--chgline)}.sw.same{background:var(--same);border-color:var(--sameline)}
+figure{margin:0 0 22px}figure:last-child{margin:0}figcaption{margin:0 0 10px}
+.draw{overflow-x:auto;border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--bg)}
+.draw pre{margin:0;font-size:15px;white-space:pre-wrap}.draw svg{display:block;margin:0 auto;height:auto}
+.fail{color:var(--red);font-weight:700}
+.adr{border:3px solid var(--violet)}
+.badge{display:inline-block;border-radius:99px;padding:4px 14px;font-size:17px;font-weight:700;background:#ffd84d;color:#2c2200}
+dl{margin:0}dt{font-weight:750;font-size:21px;margin:18px 0 4px}dd{margin:0}
+.sides{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:6px}
+.win,.cost{border-radius:18px;padding:16px 18px;border:2px solid}.win{border-color:var(--green)}.cost{border-color:var(--red)}
+.win h3{color:var(--green)}.cost h3{color:var(--red)}
+.review{border:3px solid var(--pink)}
+.pick{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border:0;padding:0;margin:0 0 16px}
+.pick legend{padding:0;margin:0 0 10px}
+.pick label{display:block;border:2px solid var(--line);border-radius:18px;padding:16px 18px;cursor:pointer;background:var(--bg)}
+.pick label:has(input:checked){border-color:var(--pink);box-shadow:inset 0 0 0 2px var(--pink)}
+.pick b{font-size:23px;margin-left:6px}.pick span{display:block;font-size:17px;color:var(--soft)}
+input[type=radio]{width:20px;height:20px;accent-color:var(--pink)}
+textarea{width:100%;min-height:100px;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+button{font:inherit;font-weight:750;font-size:21px;color:#fff;background:#b02468;border:0;border-radius:16px;padding:14px 26px;cursor:pointer;margin-top:12px}
+:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+#said{min-height:1.6em;margin:12px 0 0;font-weight:650}
+@media(max-width:600px){section,.hero{padding:22px 18px}body{font-size:18px}}
+@media print{button,textarea{display:none}}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <p class="meta">Plan for Wayword · December 29, 2026</p>
+  <h1>Fill the gap</h1>
+  <p class="why">Between "I just heard it" and "build the whole thing" there is a big jump. This adds a smaller step: the phrase is shown with one part missing, and you pick the block that fills it. Help is taken away a little at a time.</p>
+</header>
+
+<section>
+  <h2>What the learner sees</h2>
+  <p>For every phrase of two words or more, short or long. Example: <b>How are you?</b> shows <b>¿Cómo ___?</b> with three blocks to choose from: <b>estás</b> and two that don't belong.</p>
+  <div class="grid">
+    <div class="tile"><b>Today</b><strong>Hear it, say it, then build all of it</strong><span>The quick check right after a new phrase asks for every block at once.</span></div>
+    <div class="tile"><b>With this plan</b><strong>Hear it, say it, then fill one gap</strong><span>The quick check shows the phrase with one word missing. One tap answers it.</span></div>
+  </div>
+  <h3 style="margin-top:20px">The path for one phrase, with help taken away step by step</h3>
+  <div class="grid">
+    <div class="tile"><b>1 · New phrase</b><strong>See, hear, say, compare</strong><span>Unchanged. Long phrases come in pieces first.</span></div>
+    <div class="tile"><b>2 · Quick check</b><strong>Fill the gap</strong><span>New. One word missing, three blocks. Long phrases keep "Finish it": the last piece is missing.</span></div>
+    <div class="tile"><b>3 · First review</b><strong>Pick the meaning</strong><span>Unchanged.</span></div>
+    <div class="tile"><b>4 · Next review</b><strong>Build all of it</strong><span>Unchanged: every block, from the English or from hearing it.</span></div>
+    <div class="tile"><b>5 · Later reviews</b><strong>Say it, then type it</strong><span>Unchanged.</span></div>
+  </div>
+  <p style="margin-top:16px"><b>And when you miss:</b> a missed "Build all of it" comes back a minute later as Fill the gap, so the second try is easier, not the same wall again.</p>
+  <p>Build it is not removed. Fill the gap goes in front of it. If you meant Build should go away completely, choose Change below.</p>
+</section>
+
+<section>
+  <h2>What it costs</h2>
+  <div class="grid">
+    <div class="tile"><b>Money</b><strong>Nothing</strong><span>No recordings, no new service.</span></div>
+    <div class="tile"><b>Time</b><strong>One session</strong><span>A guess. It reuses the Build it blocks and the piece cutter.</span></div>
+    <div class="tile"><b>Upkeep</b><strong>Low</strong><span>One more rule: which word to hide.</span></div>
+    <div class="tile"><b>Risk</b><strong>Low to medium</strong><span>A block that "doesn't belong" could sometimes fit. See the costs below.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>What changes in the picture</h2>
+  <ul class="legend">
+    <li><i class="sw fresh"></i>New</li><li><i class="sw changed"></i>Changed</li><li><i class="sw same"></i>Untouched</li>
+  </ul>
+  <figure>
+    <figcaption><h3>Level 3: inside "Screens and practice"</h3>Levels 1 and 2 are not shown: no new person, outside service or main part. Phrases, recordings, saved progress and the review dates are untouched.</figcaption>
+    <div class="draw"><pre class="mermaid">
+flowchart TB
+  learner(["Traveller&lt;br/&gt;practising a phrase"]):::same
+  subgraph ui["Screens and practice"]
+    session["Session planner&lt;br/&gt;js/plan.js&lt;br/&gt;decides how each step asks"]:::changed
+    gap["Gap picker&lt;br/&gt;in js/pieces.js&lt;br/&gt;chooses the word to hide"]:::fresh
+    build["Build it step&lt;br/&gt;in js/app.js&lt;br/&gt;adds Fill the gap"]:::changed
+    player["Phrase player&lt;br/&gt;in js/app.js&lt;br/&gt;new phrase, say, compare"]:::same
+    voice["Audio player&lt;br/&gt;js/speech.js"]:::same
+  end
+  store[("Progress on this device&lt;br/&gt;js/store.js")]:::same
+  learner --> player
+  player -->|then the quick check| build
+  session -->|says: gap, or all of it| build
+  build -->|asks which word to hide| gap
+  build -->|plays the right answer| voice
+  build -->|saves as today| store
+  style ui fill:transparent,stroke:#77778c,stroke-width:2px
+  classDef fresh fill:#ffd84d,stroke:#a37800,stroke-width:3px,color:#1b1836
+  classDef changed fill:#ff9f5a,stroke:#a84a00,stroke-width:3px,color:#1b1836
+  classDef same fill:#dcdce6,stroke:#77778c,stroke-width:2px,color:#1b1836
+    </pre></div>
+  </figure>
+</section>
+
+<section class="adr">
+  <h2>The decision (ADR)</h2>
+  <dl>
+    <dt>Title</dt><dd>Fill the gap is an easier way of asking Build it, not a new step in the review schedule</dd>
+    <dt>Status</dt><dd><span class="badge">Accepted Dec 29, 2026</span></dd>
+    <dt>Context</dt><dd>Two ways to add it. (a) A new rung in the review ladder between "pick the meaning" and "build": every phrase would then need one more review before it is locked in, and saved progress would have to be moved over. (b) A second, easier way of asking the Build step that already exists, as "Finish it" and "hear it, then build it" already are. The app's rule is that a new feature fits an existing step before it gets a new one.</dd>
+    <dt>Decision</dt><dd>(b). The quick check after a new phrase asks Fill the gap in place of the full Build; long phrases keep Finish it. A missed full Build comes back as Fill the gap. The hidden word is chosen by one rule for every language with spaces between words: the longest word, and the later one when two are equally long, so it is usually a word that carries meaning and not "el" or "de". The two extra blocks come from other phrases in the same language, as Build it's extra block does today. Nothing about review dates or saved progress changes.</dd>
+    <dt>Consequences</dt>
+    <dd><div class="sides">
+      <div class="win"><h3>Wins</h3><ul><li>The first check after learning is one tap and hard to fail for the wrong reason</li><li>Works for two-word phrases, which Build it barely tests</li><li>A miss gets an easier second try</li><li>No change to saved progress, review dates or content</li></ul></div>
+      <div class="cost"><h3>Costs</h3><ul><li>An extra block could sometimes also be correct ("está" beside "estás"); the app would mark it wrong. Blocks that differ from the answer by one or two letters are left out to make this rare, not impossible</li><li>The first check gets easier, so a phrase can enter reviews on less proof than today</li><li>The rule may hide a less useful word in some phrases</li><li>Japanese and one-word phrases get nothing</li></ul></div>
+    </div></dd>
+  </dl>
+</section>
+
+<section>
+  <h2>What is left out</h2>
+  <ul>
+    <li>Removing Build it</li>
+    <li>A gap you type into (typing stays its own later step)</li>
+    <li>More than one gap at a time</li>
+    <li>Fill the gap in the Level 2 test and in conversations</li>
+    <li>Any change to the "Type it" quick check that takes turns with Build today</li>
+  </ul>
+</section>
+
+<section>
+  <h2>How we'll check it works</h2>
+  <ul>
+    <li>New tests for the gap picker: two-word phrases, ties, marks like ¿ and ?, right-to-left text, and that a near-twin of the answer is never offered as a wrong block.</li>
+    <li>A printed list of every Spanish and Hebrew phrase with its hidden word, to read through before release.</li>
+    <li>In the app at phone and laptop size: "¿Cómo estás?" shows "¿Cómo ___?" with three blocks; right and wrong answers are marked; a long phrase still gets Finish it; a missed Build comes back as a gap; keys 1 to 3 pick a block on a computer.</li>
+    <li>The app's own tests, the content check and the smoke test still pass.</li>
+  </ul>
+</section>
+
+<!-- 7. Keep as is -->
+<section class="review">
+  <h2>Your review: approve, change or drop</h2>
+  <p>No code is written until you answer. Pick one, copy it, and paste it into the chat.</p>
+  <fieldset class="pick">
+    <legend>Your answer</legend>
+    <label><input type="radio" name="a" value="Approve"><b>Approve</b><span>Build it as shown.</span></label>
+    <label><input type="radio" name="a" value="Change"><b>Change</b><span>Say what to change. I redraw it first.</span></label>
+    <label><input type="radio" name="a" value="Drop"><b>Drop</b><span>Don't build it. I note why.</span></label>
+  </fieldset>
+  <label for="note">Notes (optional)</label>
+  <textarea id="note"></textarea>
+  <button type="button" id="copy">Copy my answer</button>
+  <p id="said" role="status"></p>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" integrity="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO" crossorigin="anonymous"></script>
+<script>
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const figs = [...document.querySelectorAll("pre.mermaid")].map(el => ({ box: el.parentElement, src: el.textContent.trim() }));
+async function draw() {
+  for (const [i, f] of figs.entries()) {
+    try {
+      if (!window.mermaid) throw new Error("The drawing tool didn't load. Check your connection and reload.");
+      mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: dark.matches ? "dark" : "default", themeVariables: { fontSize: "18px" }, flowchart: { htmlLabels: true, useMaxWidth: true } });
+      const { svg } = await mermaid.render("fig" + i, f.src);
+      f.box.innerHTML = svg;
+    } catch (e) {
+      const p = document.createElement("p"), pre = document.createElement("pre");
+      p.className = "fail"; p.textContent = "The diagram couldn't be drawn. " + e.message; pre.textContent = f.src;
+      f.box.replaceChildren(p, pre);
+    }
+  }
+}
+draw(); dark.addEventListener("change", draw);
+document.getElementById("copy").addEventListener("click", async () => {
+  const said = document.getElementById("said"), pick = document.querySelector("input[name=a]:checked"), note = document.getElementById("note").value.trim();
+  if (!pick) { said.textContent = "Pick approve, change or drop first."; return; }
+  const text = pick.value + ": " + document.querySelector("h1").textContent + (note ? ". " + note : "");
+  try { await navigator.clipboard.writeText(text); said.textContent = "Copied. Paste it into the chat."; }
+  catch { said.textContent = "Copy this into the chat: " + text; }
+});
+</script>
+</body>
+</html>

@@ -1229,6 +1229,7 @@ h1, h2, .row-title, .fc-en, .native { letter-spacing: -.01em; }
 .pc.on { background: color-mix(in srgb, var(--accent) 16%, transparent); }
 .pc.dim { opacity: .32; }
 .pc-cut { display: inline-block; width: 3px; height: .8em; margin: 0 .04em; border-radius: 2px; vertical-align: -.05em; background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.bd-tile.gap-slot { display: inline-flex; min-width: 76px; border: 2px dashed var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); box-shadow: none; }
 .bd-tile.fixed { display: inline-flex; align-items: center; opacity: .75; box-shadow: none; border-style: dashed; }
 @media (prefers-reduced-motion: reduce) { .pc { transition: none; } }
 .kw { border-radius: 6px; transition: background-color .12s, color .12s, box-shadow .12s; }
