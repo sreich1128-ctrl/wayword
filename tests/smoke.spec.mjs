@@ -1,5 +1,6 @@
 // Two smoke checks for the release path (planning/decisions/0001-branch-checks-preview-merge.md).
-// "The app opens" and "The main button works". Each starts with an empty browser, like a new visitor.
+// "The app opens" and "The main button works". Each starts with an empty browser, like a new visitor,
+// and runs at phone size and at laptop size (playwright.config.mjs).
 import { test, expect } from '@playwright/test';
 
 // Files the app asks for that may not exist yet, by design: word timings are made per language by
@@ -47,5 +48,29 @@ test('the main button works', async ({ page }) => {
   await expect(page.getByText(/1 of \d+/).first()).toBeVisible();
   await expect(page.locator('main article').first()).toBeVisible();
   await expect(page.getByRole('button', { name: 'Next' })).toBeVisible();
+  expect(problems, problems.join('\n')).toEqual([]);
+});
+
+// The computer layout (planning/decisions/0002-wide-screen-layout.md): the bottom bar is a side menu.
+test('the app opens: the menu fits the screen size', async ({ page }, info) => {
+  const problems = watch(page);
+  await page.goto('/#/es');
+  const nav = page.getByRole('navigation', { name: 'Sections' });
+  await expect(nav.getByRole('link', { name: 'Phrases' })).toBeVisible();
+  const box = await nav.boundingBox();
+  const view = page.viewportSize();
+  if (info.project.name === 'computer') expect(box.x === 0 && box.height > view.height * 0.9, 'side menu down the left').toBe(true);
+  else expect(box.y > view.height / 2, 'bar along the bottom').toBe(true);
+  expect(problems, problems.join('\n')).toEqual([]);
+});
+
+// On a computer, Enter goes to the next phrase in a lesson.
+test('the main button works: Enter moves a lesson on', async ({ page }, info) => {
+  test.skip(info.project.name !== 'computer', 'keyboard keys are for computers');
+  const problems = watch(page);
+  await page.goto('/#/es/session');
+  await expect(page.getByText(/1 of \d+/).first()).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText(/2 of \d+/).first()).toBeVisible();
   expect(problems, problems.join('\n')).toEqual([]);
 });

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Plan: a computer layout for Wayword</title>
+<!-- Made from ~/My Agents/reference/plan-review-template.html. No secrets, personal notes or money details: this repo is public. -->
+<style>
+:root{--bg:#f6f4ff;--card:#fff;--ink:#1b1836;--soft:#57536f;--line:#ddd8f3;--violet:#6250d6;--pink:#e0367a;--teal:#007f8c;--green:#0c7d55;--red:#b3341f;
+ --new:#ffd84d;--newline:#a37800;--chg:#ff9f5a;--chgline:#a84a00;--same:#dcdce6;--sameline:#77778c;
+ --sk-bg:#f6f4ef;--sk-card:#fffdf9;--sk-line:#d9d3c7;--sk-acc:#e07a5f;--sk-soft:#efe9df}
+@media(prefers-color-scheme:dark){:root{--bg:#121022;--card:#1d1a33;--ink:#f3f1ff;--soft:#b9b4d6;--line:#39345a;--violet:#a99cff;--pink:#ff86b3;--teal:#55d3e0;--green:#5fdca8;--red:#ff9d88;
+ --sk-bg:#16171b;--sk-card:#1f2126;--sk-line:#363944;--sk-soft:#2a2d34}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 80px;display:grid;gap:26px}
+main>*{min-width:0}
+.hero{background:linear-gradient(135deg,#6250d6,#c22c78);color:#fff;border-radius:28px;padding:34px 32px}
+.hero p{margin:0}.hero .meta{font-size:16px;font-weight:650}
+.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:10px 0 16px;text-wrap:balance}
+.hero .why{font-size:clamp(20px,3vw,25px);line-height:1.4;max-width:34em}
+section{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 28px}
+h2{font-size:29px;line-height:1.2;margin:0 0 14px}h3{font-size:21px;margin:0 0 6px}
+p{margin:0 0 12px}ul{margin:0;padding-left:1.2em}li{margin:6px 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.tile{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--bg)}
+.tile b{display:block;font-size:16px;color:var(--soft)}.tile strong{display:block;font-size:25px;line-height:1.25;margin:2px 0 4px}
+.tile span{font-size:17px;color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 16px;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:9px;margin:0}
+.sw{width:30px;height:20px;border-radius:6px;border:2px solid}
+.sw.fresh{background:var(--new);border-color:var(--newline)}.sw.changed{background:var(--chg);border-color:var(--chgline)}.sw.same{background:var(--same);border-color:var(--sameline)}
+figure{margin:0 0 22px}figure:last-child{margin:0}figcaption{margin:0 0 10px}
+.draw{overflow-x:auto;border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--bg)}
+.draw pre{margin:0;font-size:15px;white-space:pre-wrap}.draw svg{display:block;margin:0 auto;height:auto}
+.fail{color:var(--red);font-weight:700}
+.adr{border:3px solid var(--violet)}
+.badge{display:inline-block;border-radius:99px;padding:4px 14px;font-size:17px;font-weight:700;background:#ffd84d;color:#2c2200}
+dl{margin:0}dt{font-weight:750;font-size:21px;margin:18px 0 4px}dd{margin:0}
+.sides{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:6px}
+.win,.cost{border-radius:18px;padding:16px 18px;border:2px solid}.win{border-color:var(--green)}.cost{border-color:var(--red)}
+.win h3{color:var(--green)}.cost h3{color:var(--red)}
+.review{border:3px solid var(--pink)}
+.pick{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border:0;padding:0;margin:0 0 16px}
+.pick legend{padding:0;margin:0 0 10px}
+.pick label{display:block;border:2px solid var(--line);border-radius:18px;padding:16px 18px;cursor:pointer;background:var(--bg)}
+.pick label:has(input:checked){border-color:var(--pink);box-shadow:inset 0 0 0 2px var(--pink)}
+.pick b{font-size:23px;margin-left:6px}.pick span{display:block;font-size:17px;color:var(--soft)}
+input[type=radio]{width:20px;height:20px;accent-color:var(--pink)}
+textarea{width:100%;min-height:100px;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+button{font:inherit;font-weight:750;font-size:21px;color:#fff;background:#b02468;border:0;border-radius:16px;padding:14px 26px;cursor:pointer;margin-top:12px}
+:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+#said{min-height:1.6em;margin:12px 0 0;font-weight:650}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:15px;color:var(--soft);font-weight:750}
+td:first-child{font-weight:700;white-space:nowrap}
+code{font-size:.9em}
+
+/* ---------- sketches: grey boxes, not the real look ---------- */
+.sketches{display:grid;gap:22px}
+.sk{aspect-ratio:16/10;background:var(--sk-bg);border:2px solid var(--sk-line);border-radius:14px;overflow:hidden;position:relative;font-size:12px;line-height:1.3;color:var(--ink)}
+.sk .bar{position:absolute;inset:0 0 auto 0;height:7%;border-bottom:1px solid var(--sk-line);display:flex;align-items:center;gap:6px;padding:0 2%;background:var(--sk-card)}
+.sk .dot{width:9px;height:9px;border-radius:50%;background:var(--sk-line)}
+.sk .body{position:absolute;inset:7% 0 0 0;display:grid}
+.b{background:var(--sk-card);border:1.5px solid var(--sk-line);border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;overflow:hidden}
+.b b{font-size:12px}.b i{font-style:normal;color:var(--soft);font-size:11px}
+.b.acc{background:color-mix(in srgb,var(--sk-acc) 22%,var(--sk-card));border-color:color-mix(in srgb,var(--sk-acc) 50%,var(--sk-line))}
+.b.btn{background:var(--sk-acc);color:#fff;border:0;align-items:center}
+.b.soft{background:var(--sk-soft)}
+.rail{border-right:1.5px solid var(--sk-line);background:var(--sk-card);padding:10px 8px;display:flex;flex-direction:column;gap:6px}
+.rail span{padding:6px 8px;border-radius:7px;font-weight:700;font-size:12px}
+.rail span.on{background:color-mix(in srgb,var(--sk-acc) 22%,var(--sk-card))}
+.rail .brand{font-weight:800;font-size:13px;margin-bottom:6px}
+.col{display:grid;gap:8px;padding:12px;align-content:start;min-width:0}
+.note-new{outline:3px dashed var(--pink);outline-offset:2px}
+.caption{font-size:16px;color:var(--soft);margin-top:8px}
+.tag{display:inline-block;font-size:14px;font-weight:750;border-radius:99px;padding:2px 10px;background:var(--new);color:#2c2200;margin-left:6px;vertical-align:middle}
+@media(max-width:600px){section,.hero{padding:22px 18px}body{font-size:18px}.sk{font-size:9px}.b b,.rail span{font-size:9px}.b i{font-size:8px}}
+@media print{button,textarea{display:none}}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <p class="meta">Plan for Wayword · December 28, 2026 · <b>Approved</b> in chat the same day</p>
+  <h1>A computer layout for Wayword</h1>
+  <p class="why">On a laptop, Wayword uses the screen like a desktop app: a side menu, wider pages and keyboard keys. Phones look exactly as they do today.</p>
+</header>
+
+<section>
+  <h2>What it's like today</h2>
+  <p>Everything sits in a column 640 pixels wide in the middle of the screen, with the Today / Phrases / More bar at the bottom, as on a phone. On a 1440-wide laptop more than half the screen is empty, and the "Need a phrase now?" row scrolls sideways even though there's room to show it all.</p>
+  <p>The only part that already changes on big screens is the pop-up sheets, which open as centred windows.</p>
+</section>
+
+<section>
+  <h2>What it costs</h2>
+  <div class="grid">
+    <div class="tile"><b>Money</b><strong>None</strong><span>Styles and a little screen code. No new services.</span></div>
+    <div class="tile"><b>Time</b><strong>One or two sessions</strong><span>A guess: one for the side menu and the language home, one for Phrases, More and the checks.</span></div>
+    <div class="tile"><b>Upkeep</b><strong>Low to medium</strong><span>Each new screen needs a look at two sizes, phone and computer. The checks cover both.</span></div>
+    <div class="tile"><b>Risk</b><strong>Low</strong><span>Every new rule only applies on screens 1024 pixels or wider, so the phone layout can't change. A check proves it.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>What you'd see</h2>
+  <p>Rough sketches, not the final look. The colours, stamps and mascot stay as they are. The pink dashed outline marks what's new.</p>
+  <div class="sketches">
+
+    <figure>
+      <figcaption><h3>The language home (Today)</h3></figcaption>
+      <div class="sk" role="img" aria-label="Sketch: a side menu on the left with Today, Phrases and More; on the right, the language banner across the top, then Start here and Your level side by side, then a grid of situations.">
+        <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+        <div class="body" style="grid-template-columns:17% 1fr">
+          <div class="rail note-new"><span class="brand">Wayword.</span><span class="on">🏠 Today</span><span>☰ Phrases</span><span>⋯ More</span><span style="margin-top:auto">🌐 Spanish</span></div>
+          <div class="col" style="grid-template-columns:1fr 1fr;padding:14px 5%">
+            <div class="b acc" style="grid-column:1/-1;height:58px"><i>SPANISH</i><b style="font-size:16px">Español</b><i>0 of 155 phrases ready</i></div>
+            <div class="b note-new" style="height:96px"><i>START HERE</i><b>The basics</b><i>5 new · about 4 minutes</i><div class="b btn" style="padding:4px"><b>▶ Start</b></div></div>
+            <div class="b note-new" style="height:96px"><b>Level 1 · Basic</b><i>0 of 155 started</i><i>Level 2 opens when you've started them all</i></div>
+            <div class="note-new" style="grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:6px">
+              <div class="b soft"><b>👋 Basics</b></div><div class="b soft"><b>🆘 Help</b></div><div class="b soft"><b>☕ Café</b></div><div class="b soft"><b>🍽 Restaurant</b></div><div class="b soft"><b>🚆 Transport</b></div><div class="b soft"><b>🧭 Directions</b></div>
+              <div class="b soft"><b>🛎 Hotel</b></div><div class="b soft"><b>🛍 Shopping</b></div><div class="b soft"><b>💬 Small talk</b></div><div class="b soft"><b>🛂 Passport</b></div><div class="b soft"><b>💈 Barber</b></div><div class="b soft"><b>…</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="caption">The bottom bar becomes a side menu. "Start here" and your level sit side by side. All the situations show at once as a grid, with no sideways scrolling.</p>
+    </figure>
+
+    <figure>
+      <figcaption><h3>Phrases</h3></figcaption>
+      <div class="sk" role="img" aria-label="Sketch: side menu; next to it a column of categories (All, Saved, Patterns, Café and so on); then a search box and phrase cards in two columns.">
+        <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+        <div class="body" style="grid-template-columns:17% 17% 1fr">
+          <div class="rail"><span class="brand">Wayword.</span><span>🏠 Today</span><span class="on">☰ Phrases</span><span>⋯ More</span></div>
+          <div class="rail note-new" style="background:transparent"><span class="on">All</span><span>★ Saved</span><span>🧩 Patterns</span><span>👋 Basics</span><span>☕ Café</span><span>🍽 Restaurant</span><span>🛎 Hotel</span><span>…</span></div>
+          <div class="col" style="grid-template-columns:1fr 1fr">
+            <div class="b" style="grid-column:1/-1;height:28px"><i>🔍 Search English, Español or sounds</i></div>
+            <div class="b note-new" style="height:74px"><i>Where is the bathroom?</i><b>¿Dónde está el baño?</b><i>DOHN-deh es-TAH el BAH-nyoh</i></div>
+            <div class="b note-new" style="height:74px"><i>The bill, please</i><b>La cuenta, por favor</b><i>lah KWEN-tah por fah-BOR</i></div>
+            <div class="b" style="height:74px"><i>Do you speak English?</i><b>¿Habla inglés?</b><i>AH-blah een-GLEHS</i></div>
+            <div class="b" style="height:74px"><i>A coffee, please</i><b>Un café, por favor</b><i>oon kah-FEH por fah-BOR</i></div>
+          </div>
+        </div>
+      </div>
+      <p class="caption">The category chips become a list down the side, so you see them all. Phrase cards fill two columns. Each card works as it does today: play, say it, save.</p>
+    </figure>
+
+    <figure>
+      <figcaption><h3>A lesson or a conversation</h3></figcaption>
+      <div class="sk" role="img" aria-label="Sketch: no side menu; one centred column with the counter, the phrase card and the Next button, plus a small hint about keys.">
+        <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+        <div class="body" style="grid-template-columns:1fr 46% 1fr">
+          <div></div>
+          <div class="col" style="padding-top:18px">
+            <div class="b soft" style="height:22px"><i>← Back · 1 of 5</i></div>
+            <div class="b" style="height:120px;align-items:center"><i>Hello</i><b style="font-size:18px">Hola</b><i>OH-lah</i></div>
+            <div class="b btn" style="height:30px"><b>Next</b></div>
+            <div class="b note-new" style="height:22px;align-items:center"><i>Space plays it again · Enter goes to Next</i></div>
+          </div>
+          <div></div>
+        </div>
+      </div>
+      <p class="caption">Lessons, practice and conversations stay in one centred column, a little wider than now. Very wide lines are harder to read, and these screens are for focus. The one new thing is keyboard keys.</p>
+    </figure>
+
+  </div>
+</section>
+
+<section>
+  <h2>Screen by screen</h2>
+  <table>
+    <thead><tr><th>Screen</th><th>On a computer (1024 pixels or wider)</th></tr></thead>
+    <tbody>
+      <tr><td>All languages</td><td>The passport stamps fill 4 across instead of 3. The passport page stays as it is.</td></tr>
+      <tr><td>Today</td><td>A side menu. "Start here" next to your level. Situations as a grid.</td></tr>
+      <tr><td>Phrases</td><td>Categories down the side. Cards in two columns.</td></tr>
+      <tr><td>More, Progress, Badges</td><td>Rows in two columns. Badges fill more across.</td></tr>
+      <tr><td>Lessons, practice, conversations, tests</td><td>One centred column, a little wider (about 720 pixels). Keyboard keys: Space plays, Enter goes on, the number keys pick an answer.</td></tr>
+      <tr><td>Player and messages</td><td>Sit at the bottom of the page area, not under the side menu.</td></tr>
+      <tr><td>Pop-up sheets</td><td>No change: they already open as centred windows.</td></tr>
+      <tr><td>Hebrew and Arabic</td><td>The menu stays on the left, because the app's own words are English. Phrases still read right to left inside their cards.</td></tr>
+      <tr><td>Phones and tablets under 1024</td><td>No change at all.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What changes in the picture</h2>
+  <ul class="legend">
+    <li><i class="sw fresh"></i>New</li><li><i class="sw changed"></i>Changed</li><li><i class="sw same"></i>Untouched</li>
+  </ul>
+  <figure>
+    <figcaption><h3>Level 2: the main parts</h3>Level 1 isn't shown: no new person or outside service is involved.</figcaption>
+    <div class="draw"><pre class="mermaid">
+flowchart TB
+  learner(["Traveller&lt;br/&gt;on a phone or a computer"]):::same
+  subgraph device["In the browser"]
+    css["Styles&lt;br/&gt;css/style.css&lt;br/&gt;adds the computer layout"]:::changed
+    ui["Screens&lt;br/&gt;js/app.js&lt;br/&gt;names each screen, adds keys"]:::changed
+    store[("Progress on this device&lt;br/&gt;js/store.js")]:::same
+    sw["Offline copy&lt;br/&gt;sw.js, new version number"]:::changed
+  end
+  checks["Automatic checks&lt;br/&gt;tests/smoke.spec.mjs&lt;br/&gt;also run at computer size"]:::changed
+  content["Phrases and recordings&lt;br/&gt;content/"]:::same
+  learner --> ui
+  ui -->|drawn with| css
+  ui -->|saves| store
+  ui -->|loads through| sw
+  sw -->|keeps a copy of| content
+  checks -.->|open the app at two sizes| ui
+  style device fill:transparent,stroke:#77778c,stroke-width:2px
+  classDef fresh fill:#ffd84d,stroke:#a37800,stroke-width:3px,color:#1b1836
+  classDef changed fill:#ff9f5a,stroke:#a84a00,stroke-width:3px,color:#1b1836
+  classDef same fill:#dcdce6,stroke:#77778c,stroke-width:2px,color:#1b1836
+    </pre></div>
+  </figure>
+</section>
+
+<section class="adr">
+  <h2>The decision (ADR)</h2>
+  <dl>
+    <dt>Title</dt><dd>One app that rearranges itself on wide screens, not a separate computer version</dd>
+    <dt>Status</dt><dd><span class="badge">Accepted</span> · <code>planning/decisions/0002-wide-screen-layout.md</code></dd>
+    <dt>Context</dt><dd>Wayword was built for phones, and on a computer it looks like a phone. Options weighed:
+      <ul>
+        <li><b>(a) Only widen the column.</b> Quickest, but the cards stretch and the bottom bar still looks like a phone.</li>
+        <li><b>(b) The same screens, rearranged at 1024 pixels and wider.</b> Chosen. The bottom bar is restyled as a side menu, and a few screens get a two-column layout.</li>
+        <li><b>(c) Separate computer screens in the code.</b> The most freedom, but every feature would have to be built twice, and the two would drift apart.</li>
+      </ul></dd>
+    <dt>Decision</dt><dd>Keep one set of screens. Add wide-screen rules to <code>css/style.css</code> that only apply at 1024 pixels and wider. In <code>js/app.js</code>, the only changes are a name on each screen, so the styles know which one is showing, and keyboard keys for lessons. The automatic checks open the app at both a phone size and a computer size.</dd>
+    <dt>Consequences</dt>
+    <dd><div class="sides">
+      <div class="win"><h3>Wins</h3><ul><li>Looks and works like a computer app on a laptop</li><li>Phones can't change: the new rules only apply on wide screens, and a check proves it</li><li>Each feature is still built once</li></ul></div>
+      <div class="cost"><h3>Costs</h3><ul><li>Each new screen needs a look at two sizes</li><li>The checks take about 30 seconds longer</li><li>A tablet held sideways (1024 or wider) gets the computer layout. That's usually right, but it's worth a look on an iPad.</li></ul></div>
+    </div></dd>
+  </dl>
+</section>
+
+<section>
+  <h2>What is left out</h2>
+  <ul>
+    <li>A different look, new colours or new features. Only the layout changes.</li>
+    <li>A downloadable desktop app (it can already be installed from Chrome or Safari as it is).</li>
+    <li>Mouse-only extras like hover previews or dragging.</li>
+    <li>Changes to the phone layout, even small ones I'd like to make. Those would be a separate plan.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>How we'll check it works</h2>
+  <ul>
+    <li><b>Phones unchanged:</b> before and after pictures of every main screen at phone size (390 pixels wide) must match exactly.</li>
+    <li><b>Computer size:</b> the three automatic checks also run at 1440 × 900. The app opens, the side menu shows, and Start opens a lesson.</li>
+    <li>You try the preview on your laptop and your phone before pressing Merge.</li>
+    <li>Pictures at 1024, 1280 and 1440 wide, in light and dark, with Spanish, Hebrew and Japanese.</li>
+    <li>The keys work in a lesson: Space plays the phrase, Enter goes to the next one.</li>
+    <li><code>npm test</code> and <code>npm run validate</code> still pass.</li>
+  </ul>
+</section>
+
+<section class="review">
+  <h2>Your review: approve, change or drop</h2>
+  <p>No code is written until you answer. Pick one, copy it, and paste it into the chat.</p>
+  <fieldset class="pick">
+    <legend>Your answer</legend>
+    <label><input type="radio" name="a" value="Approve"><b>Approve</b><span>Build it as shown.</span></label>
+    <label><input type="radio" name="a" value="Change"><b>Change</b><span>Say what to change. I redraw it first.</span></label>
+    <label><input type="radio" name="a" value="Drop"><b>Drop</b><span>Don't build it. I note why.</span></label>
+  </fieldset>
+  <label for="note">Notes (optional)</label>
+  <textarea id="note"></textarea>
+  <button type="button" id="copy">Copy my answer</button>
+  <p id="said" role="status"></p>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" integrity="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO" crossorigin="anonymous"></script>
+<script>
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const figs = [...document.querySelectorAll("pre.mermaid")].map(el => ({ box: el.parentElement, src: el.textContent.trim() }));
+async function draw() {
+  for (const [i, f] of figs.entries()) {
+    try {
+      if (!window.mermaid) throw new Error("The drawing tool didn't load. Check your connection and reload.");
+      mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: dark.matches ? "dark" : "default", themeVariables: { fontSize: "18px" }, flowchart: { htmlLabels: true, useMaxWidth: true } });
+      const { svg } = await mermaid.render("fig" + i, f.src);
+      f.box.innerHTML = svg;
+    } catch (e) {
+      const p = document.createElement("p"), pre = document.createElement("pre");
+      p.className = "fail"; p.textContent = "The diagram couldn't be drawn. " + e.message; pre.textContent = f.src;
+      f.box.replaceChildren(p, pre);
+    }
+  }
+}
+draw(); dark.addEventListener("change", draw);
+document.getElementById("copy").addEventListener("click", async () => {
+  const said = document.getElementById("said"), pick = document.querySelector("input[name=a]:checked"), note = document.getElementById("note").value.trim();
+  if (!pick) { said.textContent = "Pick approve, change or drop first."; return; }
+  const text = pick.value + ": " + document.querySelector("h1").textContent + (note ? ". " + note : "");
+  try { await navigator.clipboard.writeText(text); said.textContent = "Copied. Paste it into the chat."; }
+  catch { said.textContent = "Copy this into the chat: " + text; }
+});
+</script>
+</body>
+</html>

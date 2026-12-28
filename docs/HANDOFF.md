@@ -8,6 +8,8 @@ A short orientation for whoever picks this up next (human or AI). **Read "Curren
 - **Level 1 · Basic:** 155 phrases in 15 situations, with swap-in variations and replies you'll hear.
 - **Level 2 · Communicative:** 130 phrases and 53 replies as short exchanges (say → hear → follow up). It opens per language when every Level 1 phrase is started, or by a 20-question test the app marks itself (16 right).
 
+**Layout.** Phones get the original layout. At 1024px and wider, a side menu and wider Today, Phrases and More screens; lessons stay centred and take Space / Enter / 1–9 (ADR 0002).
+
 **Deploy.** Through a pull request only (ADR 0001): work on a branch, push it, and the three checks run and Vercel posts a private preview on the PR. The owner merges; merging to `main` updates GitHub Pages and Vercel (git-connected) by itself. `main` refuses direct pushes. Then check `sw.js` VERSION on both sites. Roll back: Vercel Instant Rollback, or a revert PR with a `VERSION` bump.
 
 **Rules that changed since October.**

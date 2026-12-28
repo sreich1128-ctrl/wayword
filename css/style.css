@@ -1344,3 +1344,74 @@ h1, h2, .row-title, .fc-en, .native { letter-spacing: -.01em; }
 .acct-status { margin: 4px 0 14px; font-weight: 600; }
 .cta.danger { background: #c4281c; --lip: #8f1b12; color: #fff; }
 .link-btn { color: var(--accent-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- computer layout (1024px and wider) ----------
+   Phones and tablets under 1024px never see these rules (ADR 0002).
+   The bottom bar becomes a side menu; the language home, Phrases and More use the width;
+   lessons, practice and conversations stay in one centred column. */
+@media (min-width: 1024px) {
+  :root { --rail: 232px; }
+  body:has(.bottomnav) { --nav-h: 0px; }
+
+  /* Screens with the menu: the menu on the left, the page beside it. */
+  #app:has(.bottomnav) { max-width: none; padding-left: var(--rail); }
+  #app:has(.bottomnav) > .topbar,
+  #app:has(.bottomnav) > .main { max-width: 1080px; margin-inline: auto; }
+  #app:has(.bottomnav) > .topbar { padding-inline: 32px; }
+  #app:has(.bottomnav) > .main { padding-inline: 32px; }
+
+  .bottomnav {
+    left: 0; top: 0; bottom: 0; transform: none;
+    width: var(--rail); height: auto;
+    grid-template-columns: 1fr; grid-auto-rows: 48px; align-content: start; gap: 4px;
+    padding: calc(18px + env(safe-area-inset-top)) 14px 18px;
+    border: 0; border-right: 1px solid var(--line); border-radius: 0;
+    box-shadow: none; background: var(--surface);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .bottomnav::before {
+    content: "Wayword."; display: flex; align-items: center; height: 44px; padding: 0 12px 6px;
+    font-weight: 800; font-size: 20px; letter-spacing: -.02em; color: var(--ink);
+  }
+  .bottomnav a { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 0 12px; border-radius: 14px; font-size: 15px; }
+  .bottomnav a:hover { background: var(--surface-2); }
+  .bottomnav a.on:hover { background: var(--tint); }
+
+  /* The player and messages sit over the page, not over the menu. */
+  body:has(.bottomnav) #player { left: calc(50% + var(--rail) / 2); bottom: calc(16px + env(safe-area-inset-bottom)); }
+  body:has(.bottomnav) #toast { left: calc(50% + var(--rail) / 2); }
+
+  /* Lessons, practice, conversations and tests: one centred column, a little wider. */
+  #app:not(:has(.bottomnav)) { max-width: 720px; }
+  .fb { max-width: 720px; }
+
+  /* All languages: four stamps across on a wider passport page. */
+  body[data-view="langs"] #app { max-width: 960px; }
+  body[data-view="langs"] .stamps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  /* Today: Start here beside your level and week; situations as a grid. */
+  body[data-view="today"] .main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; align-content: start; }
+  body[data-view="today"] .main > * { grid-column: 1 / -1; }
+  body[data-view="today"] .main > .next-step { grid-column: 1; grid-row: span 3; align-self: start; }
+  body[data-view="today"] .main > .week-card,
+  body[data-view="today"] .main > .level-card,
+  body[data-view="today"] .main > .backup-nudge { grid-column: 2; }
+  .scen-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; overflow: visible; margin: 0; padding: 2px 0 6px; }
+  .scen-row .scen-btn { width: auto; }
+  .sit-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Phrases: the categories down the side, cards in two columns. */
+  body[data-view="phrases"] .main { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 28px; align-items: start; }
+  body[data-view="phrases"] .main > .search { grid-column: 2; grid-row: 1; }
+  body[data-view="phrases"] .main > .chips {
+    grid-column: 1; grid-row: 1 / span 2; position: sticky; top: 76px;
+    flex-direction: column; overflow-y: auto; max-height: calc(100dvh - 96px); margin: 12px 0 0; padding: 0 0 4px;
+  }
+  body[data-view="phrases"] .main > .chips .chip { justify-content: flex-start; }
+  body[data-view="phrases"] .main > #list { grid-column: 2; grid-row: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  body[data-view="phrases"] #list > :not(.card) { grid-column: 1 / -1; }
+
+  /* More: the groups in two columns. */
+  body[data-view="more"] .main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; align-items: start; }
+  body[data-view="more"] .main > :not(.sect) { grid-column: 1 / -1; }
+}

@@ -3254,6 +3254,22 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && document.body.classList.contains('sheet-open')) { closeSheet(); return; }
 });
 
+// Computer keys in lessons, practice and conversations: Space plays, Enter goes on, 1–9 pick an answer.
+// A focused button, a typing field or an open sheet keeps its own keys.
+document.addEventListener('keydown', (e) => {
+  if (e.defaultPrevented || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!document.querySelector('main.focus') || document.body.matches('.sheet-open, .showit-open, .intro-on')) return;
+  if (e.target.closest?.('input, textarea, select, button, a, [contenteditable="true"]')) return;
+  const shown = (sel) => [...document.querySelectorAll(sel)].filter((el) => !el.disabled && el.getClientRects().length);
+  let btn;
+  if (e.key === ' ') btn = shown('main [data-action="speak"], main [data-action="hear-native"]')[0];
+  else if (e.key === 'Enter') btn = shown('main .fb-go, main [data-action="ss-next"], main .cta')[0];
+  else if (/^[1-9]$/.test(e.key)) btn = shown('main .lc-opt')[Number(e.key) - 1];
+  if (!btn) return;
+  e.preventDefault();
+  btn.click();
+});
+
 /* ---------- Build it: drag a tile into the sentence (tapping works too) ---------- */
 
 let drag = null;
@@ -3313,6 +3329,7 @@ async function route() {
   const { parts, query } = parseRoute();
   if (parts[1] !== 'scene') sfx.stopAmbience();
   const [code, sectionName, arg] = parts;
+  document.body.dataset.view = !code ? 'langs' : sectionName || 'today'; // lets the wide-screen styles lay out each screen
 
   if (!code) {
     L = null;
