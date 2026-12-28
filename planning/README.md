@@ -20,7 +20,7 @@ Status words: Draft, Waiting for Steven, Approved, Building, Done, Dropped.
 | Plan | Status | Since |
 |---|---|---|
 | Release path: branch, checks, preview, merge: [plans/2026-12-27-ci-cd.html](plans/2026-12-27-ci-cd.html), [ADR 0001](decisions/0001-branch-checks-preview-merge.md) | Done: live since PR 1 | Dec 27, 2026 |
-| Computer layout: side menu, wider pages, keyboard keys: [plans/2026-12-28-desktop-layout.html](plans/2026-12-28-desktop-layout.html), [ADR 0002](decisions/0002-wide-screen-layout.md) | Building: in a pull request | Dec 28, 2026 |
+| Computer layout: side menu, wider pages, keyboard keys: [plans/2026-12-28-desktop-layout.html](plans/2026-12-28-desktop-layout.html), [ADR 0002](decisions/0002-wide-screen-layout.md) | Done: live since PR 3 | Dec 28, 2026 |
 | Accounts and synced progress: [docs/ACCOUNTS.md](../docs/ACCOUNTS.md) | Building: written and tested, switched off, waiting for an AWS account | Dec 23, 2026 |
 
 **This repo is public.** Write nothing private in this folder: no names, no money, no keys.
