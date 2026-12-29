@@ -12,7 +12,7 @@ Start with `docs/HANDOFF.md` (current state) and `docs/PRINCIPLES.md`. This repo
 ## Releasing: branch, checks, preview, the owner merges
 See `planning/decisions/0001-branch-checks-preview-merge.md`.
 - Never commit or push to `main`. Make a branch (`fix/…`, `feat/…`, `content/…`), push it, open one pull request.
-- Three checks run on every push (`.github/workflows/checks.yml`): the app opens, the main button works, nothing secret in the code. Run the first two on the Mac with `npm run smoke`.
+- Four checks run on every push (`.github/workflows/checks.yml`): the app opens, the main button works, the small tests pass, nothing secret in the code. On the Mac, `npm run smoke` runs the first two and `npm test` runs the third.
 - Vercel posts a preview link on the PR. It needs the owner's Vercel sign-in and starts with empty progress.
 - **Claude never merges.** The owner merges after trying the preview; merging to `main` updates GitHub Pages and Vercel by itself.
 - If the home screen or the Start button changes, update `tests/smoke.spec.mjs` in the same branch.

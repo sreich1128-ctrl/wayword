@@ -10,7 +10,7 @@ A short orientation for whoever picks this up next (human or AI). **Read "Curren
 
 **Layout.** Phones get the original layout. At 1024px and wider, a side menu and wider Today, Phrases and More screens; lessons stay centred and take Space / Enter / 1–9 (ADR 0002).
 
-**Deploy.** Through a pull request only (ADR 0001): work on a branch, push it, and the three checks run and Vercel posts a private preview on the PR. The owner merges; merging to `main` updates GitHub Pages and Vercel (git-connected) by itself. `main` refuses direct pushes. Then check `sw.js` VERSION on both sites. Roll back: Vercel Instant Rollback, or a revert PR with a `VERSION` bump.
+**Deploy.** Through a pull request only (ADR 0001): work on a branch, push it, and the four checks run and Vercel posts a private preview on the PR. The owner merges; merging to `main` updates GitHub Pages and Vercel (git-connected) by itself. `main` refuses direct pushes. Then check `sw.js` VERSION on both sites. Roll back: Vercel Instant Rollback, or a revert PR with a `VERSION` bump.
 
 **Rules that changed since October.**
 - New content is allowed as **labelled drafts** in `content/added/<code>.json` (the app shows a Draft tag). `content/lang/*.json` (vetted) is still never edited.

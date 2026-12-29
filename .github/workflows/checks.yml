@@ -1,5 +1,5 @@
-# Three checks on every push to every branch. main only takes a change when all three pass.
-# Why: planning/decisions/0001-branch-checks-preview-merge.md
+# Four checks on every push to every branch. main only takes a change when the required ones pass.
+# Why: planning/decisions/0001-branch-checks-preview-merge.md and 0005-unit-tests-on-every-push.md
 name: Checks
 
 on:
@@ -38,6 +38,16 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test -g "the main button works"
+
+  unit-tests:
+    name: The small tests pass
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test # needs no packages, so there is no npm ci here
 
   secrets:
     name: Nothing secret in the code
