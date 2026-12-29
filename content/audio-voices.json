@@ -101,11 +101,9 @@
     ]
   },
   "elevenlabs": {
-    "_doc": "ElevenLabs voices for scripts/generate-audio.mjs (the default engine). 'name' must exactly match a voice in your ElevenLabs account (run --list-voices); 'label' is what the app shows. Hebrew is skipped for now: ElevenLabs Hebrew failed the 2026-10-08 listening test (re-test with the native voices Michal/Tomer before enabling).",
+    "_doc": "ElevenLabs voices for scripts/generate-audio.mjs (the default engine). 'name' must exactly match a voice in your ElevenLabs account (run --list-voices); 'label' is what the app shows. Hebrew failed a 2026-10-08 listening test on the standard model; on 2026-12-28 the owner approved Yael on eleven_v3.",
     "model": "eleven_multilingual_v2",
-    "skip": [
-      "he"
-    ],
+    "skip": [],
     "voices": {
       "pt-PT": {
         "name": "Claudia - Friendly",
@@ -117,9 +115,11 @@
         "_why": "2026-10-08 listening test: eleven_v3 was the only option that kept the European 'esh' (estou, custa). Its 'robust' stability (1.0) dropped sounds in longer phrases."
       },
       "ar-levantine": {
-        "name": "Laloosh – Soothing Arabic Conversational Voice",
+        "name": "Laloosh - Upbeat Arabic Reels Voice",
+        "voice_id": "zAHOVUiYXuxggpSljiCQ",
         "label": "Laloosh",
-        "gender": "female"
+        "gender": "female",
+        "approved": "Owner picked by listening on 2026-12-28 (5 phrases on tests/voice-check.html). The upbeat style over the soothing one."
       },
       "es": [
         {
@@ -192,6 +192,14 @@
         "label": "Claudiu",
         "gender": "male",
         "approved": "Owner picked by listening on 2026-12-28 (5 phrases on tests/voice-check.html). Claudiu over Madie."
+      },
+      "he": {
+        "name": "Yael - Gentle, Confident Ad",
+        "voice_id": "d4eLZ8u5dfBCsjp4YPyz",
+        "label": "Yael",
+        "gender": "female",
+        "model": "eleven_v3",
+        "approved": "Owner picked by listening on 2026-12-28 (5 phrases on tests/voice-check.html). Yael over Michal and Tomer, on eleven_v3 (the standard model doesn't list Hebrew)."
       }
     }
   }

@@ -113,8 +113,9 @@ async function elevenSynth({ key, voiceId, model, text, opts = {} }) {
     }
     if (res.ok) return Buffer.from(await res.arrayBuffer());
     const body = await res.text();
+    // A key's own credit limit comes back as 401 "quota_exceeded", so read the body before blaming the key.
+    if (/quota|credits|limit/i.test(body) && res.status !== 429) throw new Error(`ElevenLabs: out of credits (the account's monthly allowance or this API key's own limit). Finished files are kept; re-run to continue. ${body.slice(0, 200)}`);
     if (res.status === 401) throw new Error('ElevenLabs rejected the key. Check ELEVENLABS_API_KEY in .env.local.');
-    if (/quota|credits|limit/i.test(body) && res.status !== 429) throw new Error(`ElevenLabs: out of characters for this month. ${body.slice(0, 200)}`);
     if (res.status === 429 || res.status >= 500) { await sleep(2000 * attempt); continue; }
     throw new Error(`ElevenLabs error ${res.status}: ${body.slice(0, 300)}`);
   }
