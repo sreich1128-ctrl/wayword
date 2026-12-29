@@ -114,7 +114,8 @@
         "model": "eleven_v3",
         "language_code": "pt",
         "stability": 0.5,
-        "_why": "2026-10-08 listening test: eleven_v3 was the only option that kept the European 'esh' (estou, custa). Its 'robust' stability (1.0) dropped sounds in longer phrases."
+        "_why": "2026-10-08 listening test: eleven_v3 was the only option that kept the European 'esh' (estou, custa). Its 'robust' stability (1.0) dropped sounds in longer phrases.",
+        "approved": "Owner approved by listening on 2026-12-28 (5 phrases on tests/voice-check.html)."
       },
       "ar-levantine": {
         "name": "Laloosh – Soothing Arabic Conversational Voice",
@@ -127,13 +128,15 @@
           "label": "Nelly",
           "gender": "female",
           "level": 1,
-          "_why": "Owner's choice 2026-11-18: Latin American voices to match the text and pronunciation lines; the standard model (eleven_multilingual_v2) beat eleven_v3 in the listening test. Nelly (clearer) speaks Level 1; Camilo (a bit faster) speaks Level 2, so the two levels sound different."
+          "_why": "Owner's choice 2026-11-18: Latin American voices to match the text and pronunciation lines; the standard model (eleven_multilingual_v2) beat eleven_v3 in the listening test. Nelly (clearer) speaks Level 1; Camilo (a bit faster) speaks Level 2, so the two levels sound different.",
+          "approved": "Owner approved by listening on 2026-12-28 (5 phrases on tests/voice-check.html)."
         },
         {
           "name": "Camilo - Spanish Friendly Narrator",
           "label": "Camilo",
           "gender": "male",
-          "level": 2
+          "level": 2,
+          "approved": "Owner approved by listening on 2026-12-28 (5 phrases on tests/voice-check.html)."
         }
       ],
       "fr": [
@@ -142,13 +145,15 @@
           "label": "Nathalie",
           "gender": "female",
           "level": 1,
-          "_why": "Owner's choice 2026-12-05 after a 3-phrase listening test: Nathalie speaks Level 1, Greg speaks Level 2, so the two levels sound different (same split as Spanish)."
+          "_why": "Owner's choice 2026-12-05 after a 3-phrase listening test: Nathalie speaks Level 1, Greg speaks Level 2, so the two levels sound different (same split as Spanish).",
+          "approved": "Owner approved by listening on 2026-12-28 (5 phrases on tests/voice-check.html)."
         },
         {
           "name": "Greg - Authentic French Voice",
           "label": "Greg",
           "gender": "male",
-          "level": 2
+          "level": 2,
+          "approved": "Owner approved by listening on 2026-12-28 (5 phrases on tests/voice-check.html)."
         }
       ],
       "pt-BR": [
@@ -158,14 +163,16 @@
           "label": "Fernanda",
           "gender": "female",
           "level": 1,
-          "_why": "Owner's choice 2026-12-05 after a 3-phrase listening test of Roberta, Fernanda, Davi and Guilherme (Voice Library, Brazilian accent): Fernanda speaks Level 1, Davi speaks Level 2. Used by voice_id because the API key lacks voices_write, so they are not added to the account."
+          "_why": "Owner's choice 2026-12-05 after a 3-phrase listening test of Roberta, Fernanda, Davi and Guilherme (Voice Library, Brazilian accent): Fernanda speaks Level 1, Davi speaks Level 2. Used by voice_id because the API key lacks voices_write, so they are not added to the account.",
+          "approved": "Owner approved by listening on 2026-12-28 (5 phrases on tests/voice-check.html)."
         },
         {
           "name": "Davi - Friendly, Warm and Diplomatic",
           "voice_id": "5p9IbzcK4R8rN1fpGdMF",
           "label": "Davi",
           "gender": "male",
-          "level": 2
+          "level": 2,
+          "approved": "Owner approved by listening on 2026-12-28 (5 phrases on tests/voice-check.html)."
         }
       ],
       "it": {

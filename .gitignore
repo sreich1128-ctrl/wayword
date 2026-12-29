@@ -19,3 +19,6 @@ infra/.build/
 # Smoke test output
 test-results/
 playwright-report/
+
+# Voice test samples (made once to choose voices; not part of the app)
+tests/voice-samples/
