@@ -2387,6 +2387,16 @@ function mountPlayer(p, where, mode = 'learn') {
   return pl;
 }
 
+// Speed, both ways: slower on the left, faster on the right, the speed in between.
+function speedStepper() {
+  const i = tts.SPEEDS.indexOf(tts.speed());
+  return `<span class="speed-step" role="group" aria-label="Speed">
+    <button class="pill-btn speed-btn" data-action="speed-step" data-d="-1" aria-label="Slower" ${i <= 0 ? 'disabled' : ''}>−</button>
+    <span class="speed-now" aria-live="polite">${tts.speed().label}</span>
+    <button class="pill-btn speed-btn" data-action="speed-step" data-d="1" aria-label="Faster" ${i >= tts.SPEEDS.length - 1 ? 'disabled' : ''}>+</button>
+  </span>`;
+}
+
 // Only call from a tap: phones block audio that starts on its own.
 function plListen() {
   if (pl && canSpeak()) speakPhrase((pl.view || pl.p).id);
@@ -2570,7 +2580,7 @@ function playerInner() {
   const small = [
     step !== 'listen' && canSpeak() ? `<button class="pill-btn" data-action="hear-native" data-id="${esc(p.id)}">${icon('play')}<span>${walk ? 'Whole phrase' : 'Hear it'}</span></button>` : '',
     shown.length && canPiece(p) ? `<button class="pill-btn" data-action="pp-pieces">${icon('loop')}<span>In pieces</span></button>` : '',
-    canSpeak() ? `<button class="pill-btn speed-pill" data-action="speed-cycle" aria-label="Speed">${tts.speed().label}</button>` : '',
+    canSpeak() ? speedStepper() : '',
     step === 'listen' && canPracticeAloud() ? `<button class="pill-btn" data-action="pp-to-say">${icon('mic')}<span>Say it</span></button>` : '',
   ].join('');
   const ready = step === 'compare' || step === 'done';
@@ -3076,10 +3086,14 @@ document.addEventListener('click', (e) => {
     if (plStartPieces('reveal')) plPlayPiece();
   } else if (a === 'pp-guide') {
     if (pl && !pl.guide) plGuide();
-  } else if (a === 'speed-cycle') {
-    const i = tts.SPEEDS.indexOf(tts.speed());
-    tts.setSpeed(tts.SPEEDS[(i + 1) % tts.SPEEDS.length].id);
-    btn.textContent = tts.speed().label;
+  } else if (a === 'speed-step') {
+    const i = Math.min(tts.SPEEDS.length - 1, Math.max(0, tts.SPEEDS.indexOf(tts.speed()) + Number(btn.dataset.d)));
+    tts.setSpeed(tts.SPEEDS[i].id);
+    document.querySelectorAll('.speed-step').forEach((g) => {
+      g.querySelector('.speed-now').textContent = tts.speed().label;
+      g.querySelector('[data-d="-1"]').disabled = i <= 0;
+      g.querySelector('[data-d="1"]').disabled = i >= tts.SPEEDS.length - 1;
+    });
   } else if (a === 'hear-native') {
     takeAudio?.pause();
     if (pl?.guide) { pl.guide = null; drawPlayer(); }
